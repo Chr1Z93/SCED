@@ -16,7 +16,7 @@
     "ImageURL": "https://steamusercontent-a.akamaihd.net/ugc/2018214163835858903/EECF1C00C9A0C837DD40D7B5A3456B88DF0CEC08/",
     "WidthScale": 0
   },
-  "Description": "Left-Click: Add token\nRight-Click: Remove token\n\nContextmenu allows resetting the current state or removing all bless/curse tokens from play.\n\nCheck cards that seal tokens for a context menu.",
+  "Description": "Left-Click: Add token\nRight-Click: Remove token\n\nContext menu allows resetting the current state or removing all bless/curse tokens from play.\n\nCheck cards that seal tokens for a context menu.",
   "GUID": "5933fb",
   "Hands": false,
   "HideWhenFaceDown": false,
