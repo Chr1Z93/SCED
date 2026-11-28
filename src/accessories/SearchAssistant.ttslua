@@ -1,8 +1,16 @@
 local DeckLib          = require("util/DeckLib")
 local GlobalApi        = require("Global/GlobalApi")
 local GUIDReferenceApi = require("core/GUIDReferenceApi")
+local i18nApi          = require("Global/i18nApi")
 local MythosAreaApi    = require("mythos/MythosAreaApi")
 local PlayermatApi     = require("playermat/PlayermatApi")
+
+local BUTTON_LABELS    = {
+  { label = 3,  position = { -0.5, 0.11, -0.5 } },
+  { label = 6,  position = { 0.5, 0.11, -0.5 } },
+  { label = 9,  position = { -0.5, 0.11, 0.5 } },
+  { label = 12, position = { 0.5, 0.11, 0.5 } }
+}
 
 -- forward declaration of variables that are used across functions
 local matColor, handColor, drawDeckPosition, topCardDetected
@@ -17,13 +25,6 @@ local quickParameters  = {
   scale          = Vector(0.3, 1, 0.3)
 }
 
-local buttonLabels     = {
-  { label = 3,  position = { -0.5, 0.11, -0.5 } },
-  { label = 6,  position = { 0.5, 0.11, -0.5 } },
-  { label = 9,  position = { -0.5, 0.11, 0.5 } },
-  { label = 12, position = { 0.5, 0.11, 0.5 } }
-}
-
 function onLoad()
   createClickFunctions()
   createContextMenu()
@@ -31,9 +32,13 @@ function onLoad()
   self.max_typed_number = 99
 end
 
+function localizedBroadcast(playerColor, textColor, strId, strVars)
+  broadcastToColor(i18nApi.getDynamicStr(strId, strVars), playerColor, textColor)
+end
+
 function createClickFunctions()
-  for _, data in ipairs(buttonLabels) do
-    _G["search" .. data.label] = function(_, playerColor, isRightClick) startSearch(playerColor, data.label) end
+  for _, data in ipairs(BUTTON_LABELS) do
+    _G["search" .. data.label] = function(_, playerColor) startSearch(playerColor, data.label) end
   end
 end
 
@@ -46,7 +51,7 @@ function createContextMenu()
 
       local deckAreaObjects = PlayermatApi.getDeckAreaObjects(matColor)
       if not deckAreaObjects.draw then
-        broadcastToColor("Couldn't find your deck.", triggeringColor, "Red")
+        localizedBroadcast(triggeringColor, "Red", "SA_broadcast_missingDeck", { owner = owner })
         return
       end
 
@@ -59,16 +64,14 @@ function createContextMenu()
         if md.starting then
           count = count + 1
           deckAreaObjects.draw.takeObject({ index = i - 1 }).deal(1, handColor)
-          broadcastToColor("Starting: Added " .. cardInfo.Nickname .. " to the hand.", triggeringColor)
+          localizedBroadcast(triggeringColor, nil, "SA_broadcast_startingFeedback", { cardName = cardInfo.Nickname })
         end
       end
 
       if count == 0 then
-        broadcastToColor("Your deck does not contain any starting cards.", triggeringColor, "Orange")
+        localizedBroadcast(triggeringColor, "Orange", "SA_broadcast_noStarting")
       elseif count > 1 then
-        broadcastToColor(
-          "Choose one card among the starting cards that were added by this to your hand and return the others to your deck.",
-          triggeringColor, "Green")
+        localizedBroadcast(triggeringColor, "Green", "SA_broadcast_chooseStarting")
       end
     end)
   end
@@ -80,7 +83,7 @@ function normalView()
   self.clearButtons()
 
   -- create buttons to search 3, 6 or 9 cards
-  for _, data in ipairs(buttonLabels) do
+  for _, data in ipairs(BUTTON_LABELS) do
     quickParameters.click_function = "search" .. data.label
     quickParameters.label          = data.label
     quickParameters.position       = data.position
@@ -105,7 +108,7 @@ function getColors(messageColor)
   owner = GUIDReferenceApi.getOwnerOfObject(self)
   if owner == "Mythos" then
     if messageColor == "Black" then
-      broadcastToColor("This does not work when playing as black.", messageColor, "Red")
+      localizedBroadcast(messageColor, "Red", "SA_broadcast_errorBlack")
       return
     end
     matColor  = PlayermatApi.getMatColor(messageColor)
@@ -134,22 +137,21 @@ function startSearch(messageColor, number)
   end
 
   if deckAreaObjects.draw == nil and deckAreaObjects.topCard == nil then
-    broadcastToColor(owner .. " draw deck could not be found!", messageColor, "Red")
+    localizedBroadcast(messageColor, "Red", "SA_broadcast_missingDeck", { owner = owner })
     return
   end
 
   if owner ~= "Mythos" then
-    -- check for harbinger
     local harbinger
     if deckAreaObjects.topCard then
       harbinger = isHarbinger(deckAreaObjects.topCard.getGMNotes())
     elseif deckAreaObjects.draw and not deckAreaObjects.draw.is_face_down then
       local cards = deckAreaObjects.draw.getObjects()
-      harbinger = isHarbinger(cards[#cards].gm_notes)
+      harbinger   = isHarbinger(cards[#cards].gm_notes)
     end
 
     if harbinger then
-      broadcastToColor("The Harbinger is on top of your deck, searching isn't allowed.", messageColor)
+      localizedBroadcast(messageColor, nil, "SA_broadcast_errorHarbinger")
       return
     end
   end
@@ -164,20 +166,19 @@ function startSearch(messageColor, number)
 
   drawDeckPosition = bounds.center + Vector(0, bounds.size.y / 2 + 0.2, 0)
 
-  local handData = Player[handColor].getHandTransform()
-
   -- create an additional hand zone
-  local handZone = GUIDReferenceApi.getObjectByOwnerAndType(matColor, "HandZone")
-  local data = handZone.getData()
-  handCount = Player[handColor].getHandCount() + 1
+  local handData   = Player[handColor].getHandTransform()
+  local handZone   = GUIDReferenceApi.getObjectByOwnerAndType(matColor, "HandZone")
+  local data       = handZone.getData()
+  handCount        = Player[handColor].getHandCount() + 1
 
   local position
   if owner == "Mythos" then
     handZoneName = "HandZoneMythos"
-    position = (self.getPosition() - handData.forward * 7.5):setAt("y", data.Transform.posY)
+    position     = (self.getPosition() - handData.forward * 7.5):setAt("y", data.Transform.posY)
   else
     handZoneName = "HandZone2"
-    position = handZone.getPosition() + handData.forward * 7.5
+    position     = handZone.getPosition() + handData.forward * 7.5
   end
 
   data.Transform.scaleX = data.Transform.scaleX * 0.8
@@ -186,56 +187,26 @@ function startSearch(messageColor, number)
   local newHand = spawnObjectData({ data = data, position = position })
   GUIDReferenceApi.editIndex(matColor, handZoneName, newHand.getGUID())
 
-  -- add XML labels
+  -- add XML labels / buttons
   newHand.UI.setXmlTable({
     {
       tag = "Panel",
       attributes = {
-        height = 120,
-        width = 1500,
-        scale = ".03125 .167 1",
+        height   = 120,
+        width    = 1700,
+        scale    = ".03125 .167 1",
         position = "0 64 30",
       },
       children = {
         {
           tag = "TableLayout",
-          attributes = { cellSpacing = "250" },
+          attributes = { cellSpacing = 250 },
           children = {
             {
               tag = "Row",
               children = {
-                {
-                  tag = "Cell",
-                  children = {
-                    {
-                      tag = "Panel",
-                      attributes = { color = "#b6e2f099" },
-                      children = {
-                        {
-                          tag = "Text",
-                          attributes = { font = "font_teutonic-arkham", fontSize = "100" },
-                          value = "← Top"
-                        }
-                      }
-                    }
-                  }
-                },
-                {
-                  tag = "Cell",
-                  children = {
-                    {
-                      tag = "Panel",
-                      attributes = { color = "#b6e2f099" },
-                      children = {
-                        {
-                          tag = "Text",
-                          attributes = { font = "font_teutonic-arkham", fontSize = "100" },
-                          value = "Bottom →"
-                        }
-                      }
-                    }
-                  }
-                }
+                makeCell(nil, "SA_hand_top_text", 130),
+                makeCell(nil, "SA_hand_bottom_text", 130)
               }
             }
           }
@@ -245,63 +216,21 @@ function startSearch(messageColor, number)
     {
       tag = "Panel",
       attributes = {
-        height = 170,
-        width = 1500,
-        scale = ".03125 .167 1",
+        height   = 170,
+        width    = 1700,
+        scale    = ".03125 .167 1",
         position = "0 -67 30",
       },
       children = {
         {
           tag = "TableLayout",
-          attributes = { cellSpacing = "250", cellBackgroundColor = "#b6e2f0" },
+          attributes = { cellSpacing = 250 },
           children = {
             {
               tag = "Row",
               children = {
-                {
-                  tag = "Cell",
-                  children = {
-                    {
-                      tag = "Panel",
-                      attributes = { color = "#b6e2f0D9" },
-                      children = {
-                        {
-                          tag = "Button",
-                          attributes = {
-                            color      = "#ffffff00",
-                            fontSize   = "150",
-                            onClick    = self.getGUID() .. "/endSearch(true)",
-                            font       = "font_teutonic-arkham",
-                            textColors = "#000000|#009acb|#005a77"
-                          },
-                          value = "Shuffle in"
-                        }
-                      }
-                    }
-                  }
-                },
-                {
-                  tag = "Cell",
-                  children = {
-                    {
-                      tag = "Panel",
-                      attributes = { color = "#b6e2f0D9" },
-                      children = {
-                        {
-                          tag = "Button",
-                          attributes = {
-                            color      = "#ffffff00",
-                            fontSize   = "150",
-                            onClick    = self.getGUID() .. "/endSearch(false)",
-                            font       = "font_teutonic-arkham",
-                            textColors = "#000000|#009acb|#005a77"
-                          },
-                          value = "Keep Order"
-                        }
-                      }
-                    }
-                  }
-                }
+                makeCell("endSearch(true)", "SA_hand_shuffle_text", 160),
+                makeCell("endSearch(false)", "SA_hand_keep_text", 160)
               }
             }
           }
@@ -396,4 +325,31 @@ function endSearch(_, shuffle)
       end
     end
   end, 1.5)
+end
+
+function makeCell(clickFunc, strId, maxSize)
+  return {
+    tag      = "Cell",
+    children = {
+      {
+        tag      = "Panel",
+        children = {
+          {
+            tag        = "Button",
+            attributes = {
+              color                = clickFunc and "#b6e2f0D9" or "#b6e2f099",
+              padding              = "20 20 20 20",
+              resizeTextForBestFit = true,
+              resizeTextMaxSize    = maxSize,
+              onClick              = clickFunc and (self.getGUID() .. "/" .. clickFunc) or nil,
+              raycastTarget        = clickFunc ~= nil,
+              font                 = i18nApi.getFont(),
+              textColors           = clickFunc and "#000000|#009acb|#005a77" or nil,
+              text                 = i18nApi.getStrById(strId)
+            }
+          }
+        }
+      }
+    }
+  }
 end

@@ -36,21 +36,54 @@ SPECIAL_FONT_PREFIXES = {
 
 i18n = {}
 
---- Fetches a translated string from the I18N_DATA table.
+--- Fetches a translated string from the I18N_DATA table
 --- 1. Try to get the string in the currently selected UI language
 --- 2. If not found or empty, fall back to the English ('en') translation
 --- 3. If the English translation is also missing, fall back to the ID itself
 ---@param id string The msgid of the string to retrieve
 ---@return string: The translated string or the id if no translation is found
 function i18n.getStrById(id)
-  if I18N_DATA[id] then
-    local val = I18N_DATA[id][optionPanel.uiLanguage]
+  local data = I18N_DATA[id]
+  if data then
+    local val = data[optionPanel.uiLanguage]
     if val and val ~= "" then
       return val
     end
-    return I18N_DATA[id].en or id
+    return data.en or id
   end
   return id
+end
+
+--- Fetches a translated string from the I18N_DATA table
+---@param params table Parameters:
+---  id string The msgid of the string to retrieve
+---  vars? table Optional table containing placeholder values
+---@return string: The translated string or the id if no translation is found
+function i18n.getDynamicStr(params)
+  local id   = params.id
+  local vars = params.vars
+  local data = I18N_DATA[id]
+
+  -- initialize text with fallback
+  local text = id
+  if data then
+    local val = data[optionPanel.uiLanguage]
+    if val and val ~= "" then
+      text = val
+    else
+      text = data.en or id
+    end
+  end
+
+  -- replace named placeholders
+  if vars then
+    text = text:gsub("{([%w_]+)}", function(key)
+      local value = vars[key]
+      return value ~= nil and tostring(value) or "{" .. key .. "}"
+    end)
+  end
+
+  return text
 end
 
 --- Gets the appropriate special font for a given language code

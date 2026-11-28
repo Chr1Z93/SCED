@@ -10,6 +10,16 @@ do
     })
   end
 
+  ---@param id string The msgid of the string to retrieve
+  ---@param vars? table Optional table containing placeholder values
+  ---@return string: The translated string or the id if no translation is found
+  function i18nApi.getDynamicStr(id, vars)
+    return Global.call("callTable", {
+      { "i18n",  "getDynamicStr" },
+      { id = id, vars = vars }
+    })
+  end
+
   ---@param code? string Language code
   ---@return string: The name of the font to use
   function i18nApi.getFont(code)

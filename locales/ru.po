@@ -782,6 +782,39 @@ msgstr "Продвинуть ↪"
 msgid "MA_copyReference_text"
 msgstr "Скопировать на планшеты игроков"
 
+# Search Assistant
+msgid "SA_hand_top_text"
+msgstr "← Top"
+
+msgid "SA_hand_bottom_text"
+msgstr "Bottom →"
+
+msgid "SA_hand_shuffle_text"
+msgstr "Shuffle In"
+
+msgid "SA_hand_keep_text"
+msgstr "Keep Order"
+
+msgid "SA_broadcast_missingDeck"
+msgstr "{owner} draw deck could not be found!"
+
+msgid "SA_broadcast_noStarting"
+msgstr "Your deck does not contain any starting cards."
+
+msgid "SA_broadcast_chooseStarting"
+msgstr ""
+"Choose one card among the starting cards that were added by this to your "
+"hand and return the others to your deck."
+
+msgid "SA_broadcast_startingFeedback"
+msgstr "Starting: Added {cardName} to the hand."
+
+msgid "SA_broadcast_errorBlack"
+msgstr "This does not work when playing as black."
+
+msgid "SA_broadcast_errorHarbinger"
+msgstr "The Harbinger is on top of your deck, searching isn't allowed."
+
 # Clue Spending Menu
 msgid "CS_title"
 msgstr "НЕОБХОДИМО УЛИК"
