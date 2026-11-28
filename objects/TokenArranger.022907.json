@@ -16,7 +16,7 @@
     "ImageURL": "https://steamusercontent-a.akamaihd.net/ugc/13695050401469156189/4AF1F993FD6D4A7A88C1D54B5A2DE96AE50AE6EE/",
     "WidthScale": 0
   },
-  "Description": "Displays the content of the chaos bag in tabular fashion.\n\nSee context menu for additional information.",
+  "Description": "Displays the content of the chaos bag in tabular fashion.\n\nCheck the context menu for additional features.",
   "GUID": "022907",
   "Hands": false,
   "HideWhenFaceDown": false,

@@ -16,7 +16,7 @@
     "ImageURL": "https://steamusercontent-a.akamaihd.net/ugc/1910115722579978285/38E3156A777396FF8C96D2191720790162749C40/",
     "WidthScale": 0
   },
-  "Description": "Displays the stats of your investigator and can be clicked to increase / decrease the stats.\n\nSee context menu for additional information.",
+  "Description": "Displays the stats of your investigator and can be clicked to increase / decrease the stats.\n\nCheck the context menu for additional features.",
   "GUID": "e598c2",
   "Hands": false,
   "HideWhenFaceDown": false,

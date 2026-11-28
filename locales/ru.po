@@ -12,7 +12,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 3.6\n"
+"X-Generator: Poedit 3.9\n"
 
 # Header: Options
 msgid "OP_Header"
@@ -242,23 +242,23 @@ msgstr ""
 "Отображаются цвета по умолчанию."
 
 # Dropdown Option: Remove Playermat 1
-msgid "OP_removePlayermat_option_select"
+msgid "OP_removePlayermat_dropdown_select"
 msgstr "Выбрать"
 
 # Dropdown Option: Remove Playermat 2
-msgid "OP_removePlayermat_option_white"
+msgid "OP_removePlayermat_dropdown_white"
 msgstr "1: Белый"
 
 # Dropdown Option: Remove Playermat 3
-msgid "OP_removePlayermat_option_orange"
+msgid "OP_removePlayermat_dropdown_orange"
 msgstr "2: Оранжевый"
 
 # Dropdown Option: Remove Playermat 4
-msgid "OP_removePlayermat_option_green"
+msgid "OP_removePlayermat_dropdown_green"
 msgstr "3: Зеленый"
 
 # Dropdown Option: Remove Playermat 5
-msgid "OP_removePlayermat_option_red"
+msgid "OP_removePlayermat_dropdown_red"
 msgstr "4: Красный"
 
 # Option: choose a table setup
@@ -270,31 +270,31 @@ msgid "OP_tableSetup_tooltip"
 msgstr "Выберите предустановленную раскладку стола."
 
 # Dropdown Option: Table Setup
-msgid "OP_tableSetup_option_classic4"
+msgid "OP_tableSetup_dropdown_classic4"
 msgstr "Классика (4И)"
 
 # Dropdown Option: Table Setup
-msgid "OP_tableSetup_option_classic2"
+msgid "OP_tableSetup_dropdown_classic2"
 msgstr "Классика (2И)"
 
 # Dropdown Option: Table Setup
-msgid "OP_tableSetup_option_upright4"
+msgid "OP_tableSetup_dropdown_upright4"
 msgstr "Вертикальная (4И)"
 
 # Dropdown Option: Table Setup
-msgid "OP_tableSetup_option_upright3"
+msgid "OP_tableSetup_dropdown_upright3"
 msgstr "Вертикальная (3И)"
 
 # Dropdown Option: Table Setup
-msgid "OP_tableSetup_option_sides4"
+msgid "OP_tableSetup_dropdown_sides4"
 msgstr "По сторонам (4И)"
 
 # Dropdown Option: Table Setup
-msgid "OP_tableSetup_option_solo"
+msgid "OP_tableSetup_dropdown_solo"
 msgstr "Cоло (1И)"
 
 # Dropdown Option: Table Setup
-msgid "OP_tableSetup_option_rotated2"
+msgid "OP_tableSetup_dropdown_rotated2"
 msgstr "Повёрнутая (2И)"
 
 # Option: customize Table Setup
@@ -401,6 +401,26 @@ msgstr "Накопительный"
 msgid "OP_tokenArrangerOdds_full"
 msgstr "Полный"
 
+# Option: Token Stats Reset Mode
+msgid "OP_tokenStatsResetMode"
+msgstr "Режим сброса статистики жетонов"
+
+# Tooltip: Token Stats Reset Mode
+msgid "OP_tokenStatsResetMode_tooltip"
+msgstr "Определяет, когда сбрасывается статистика жетонов хаоса."
+
+# Dropdown Option: Token Stats Reset Mode 1
+msgid "OP_tokenStatsResetMode_session"
+msgstr "За сеанс"
+
+# Dropdown Option: Token Stats Reset Mode 2
+msgid "OP_tokenStatsResetMode_scenario"
+msgstr "За сценарий"
+
+# Dropdown Option: Token Stats Reset Mode 3
+msgid "OP_tokenStatsResetMode_never"
+msgstr "Никогда"
+
 # Button: Defaults
 msgid "OP_button_defaults"
 msgstr "По умолчанию"
@@ -495,7 +515,7 @@ msgstr "Другие изображения"
 
 # Bottom Bar: Tooltips
 msgid "BB_togglePhaseTracker_tooltip"
-msgstr "Phase Tracker"
+msgstr "Трекер фаз"
 
 msgid "BB_toggleActionTracker_tooltip"
 msgstr "Трекер действий"
@@ -578,10 +598,22 @@ msgid "CT_tokens_drawn_text"
 msgstr "Вытянутые жетоны"
 
 msgid "CT_scope_label"
-msgstr "Scope:"
+msgstr "Область:"
+
+msgid "CT_scope_overall"
+msgstr "Общая"
+
+msgid "CT_filter_tokens_in_bag"
+msgstr "Жетоны в мешке"
+
+msgid "CT_filter_drawn_tokens"
+msgstr "Вытянутые жетоны"
+
+msgid "CT_filter_all_tokens"
+msgstr "Все жетоны"
 
 msgid "CT_button_export"
-msgstr "Export Stats"
+msgstr "Экспортировать статистику"
 
 # Clean Up Helper: Options
 msgid "CUH_title"
@@ -641,7 +673,7 @@ msgid "CARD_TheRedClock_place_text"
 msgstr "Положить"
 
 msgid "CARD_StartingReminder_text"
-msgstr "Search Starting Cards"
+msgstr "Искать стартовые карты"
 
 # Playermat: Option Panel
 msgid "PM_title_text"
@@ -750,6 +782,39 @@ msgstr "Продвинуть ↪"
 msgid "MA_copyReference_text"
 msgstr "Скопировать на планшеты игроков"
 
+# Search Assistant
+msgid "SA_hand_top_text"
+msgstr "← Вверх"
+
+msgid "SA_hand_bottom_text"
+msgstr "Вниз →"
+
+msgid "SA_hand_shuffle_text"
+msgstr "Замешать"
+
+msgid "SA_hand_keep_text"
+msgstr "Сохранить порядок"
+
+msgid "SA_broadcast_missingDeck"
+msgstr "Колода {owner} для добора не найдена!"
+
+msgid "SA_broadcast_noStarting"
+msgstr "В вашей колоде нет стартовых карт."
+
+msgid "SA_broadcast_chooseStarting"
+msgstr ""
+"Выберите одну из стартовых карт, добавленных в руку, и верните остальные в "
+"колоду."
+
+msgid "SA_broadcast_startingFeedback"
+msgstr "Старт: {cardName} добавлена в руку."
+
+msgid "SA_broadcast_errorBlack"
+msgstr "Это не работает, когда вы играете за чёрного."
+
+msgid "SA_broadcast_errorHarbinger"
+msgstr "Предвестник лежит сверху вашей колоды; поиск запрещён."
+
 # Clue Spending Menu
 msgid "CS_title"
 msgstr "НЕОБХОДИМО УЛИК"
@@ -777,7 +842,7 @@ msgid "ClueRequirement"
 msgstr "Введите кол-во улик, которые хотите потратить (i = за сыщика):"
 
 msgid "SetupAlreadyRunning"
-msgstr "Setup already running. Do you want to restart it?"
+msgstr "Подготовка уже запущена. Начать заново?"
 
 # Tour
 msgid "TOUR_Roland_introduction"

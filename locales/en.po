@@ -12,7 +12,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 3.6\n"
+"X-Generator: Poedit 3.9\n"
 
 # Header: Options
 msgid "OP_Header"
@@ -203,23 +203,23 @@ msgid "OP_removePlayermat_tooltip"
 msgstr "Remove an unused playermat for more table space.\nDisplayed are the default colors."
 
 # Dropdown Option: Remove Playermat 1
-msgid "OP_removePlayermat_option_select"
+msgid "OP_removePlayermat_dropdown_select"
 msgstr "Click to select"
 
 # Dropdown Option: Remove Playermat 2
-msgid "OP_removePlayermat_option_white"
+msgid "OP_removePlayermat_dropdown_white"
 msgstr "1: White"
 
 # Dropdown Option: Remove Playermat 3
-msgid "OP_removePlayermat_option_orange"
+msgid "OP_removePlayermat_dropdown_orange"
 msgstr "2: Orange"
 
 # Dropdown Option: Remove Playermat 4
-msgid "OP_removePlayermat_option_green"
+msgid "OP_removePlayermat_dropdown_green"
 msgstr "3: Green"
 
 # Dropdown Option: Remove Playermat 5
-msgid "OP_removePlayermat_option_red"
+msgid "OP_removePlayermat_dropdown_red"
 msgstr "4: Red"
 
 # Option: choose a table setup
@@ -231,31 +231,31 @@ msgid "OP_tableSetup_tooltip"
 msgstr "Choose a predetermined table layout."
 
 # Dropdown Option: Table Setup
-msgid "OP_tableSetup_option_classic4"
+msgid "OP_tableSetup_dropdown_classic4"
 msgstr "Classic (4P)"
 
 # Dropdown Option: Table Setup
-msgid "OP_tableSetup_option_classic2"
+msgid "OP_tableSetup_dropdown_classic2"
 msgstr "Classic (2P)"
 
 # Dropdown Option: Table Setup
-msgid "OP_tableSetup_option_upright4"
+msgid "OP_tableSetup_dropdown_upright4"
 msgstr "Upright (4P)"
 
 # Dropdown Option: Table Setup
-msgid "OP_tableSetup_option_upright3"
+msgid "OP_tableSetup_dropdown_upright3"
 msgstr "Upright (3P)"
 
 # Dropdown Option: Table Setup
-msgid "OP_tableSetup_option_sides4"
+msgid "OP_tableSetup_dropdown_sides4"
 msgstr "Sides (4P)"
 
 # Dropdown Option: Table Setup
-msgid "OP_tableSetup_option_solo"
+msgid "OP_tableSetup_dropdown_solo"
 msgstr "True Solo (1P)"
 
 # Dropdown Option: Table Setup
-msgid "OP_tableSetup_option_rotated2"
+msgid "OP_tableSetup_dropdown_rotated2"
 msgstr "Rotated (2P)"
 
 # Option: customize Table Setup
@@ -345,6 +345,26 @@ msgstr "Cumulative"
 # Dropdown Option: Token Arranger 4
 msgid "OP_tokenArrangerOdds_full"
 msgstr "Full"
+
+# Option: Token Stats Reset Mode
+msgid "OP_tokenStatsResetMode"
+msgstr "Token Stats Reset Mode"
+
+# Tooltip: Token Stats Reset Mode
+msgid "OP_tokenStatsResetMode_tooltip"
+msgstr "Controls when chaos token stats are reset."
+
+# Dropdown Option: Token Stats Reset Mode 1
+msgid "OP_tokenStatsResetMode_session"
+msgstr "Per Session"
+
+# Dropdown Option: Token Stats Reset Mode 2
+msgid "OP_tokenStatsResetMode_scenario"
+msgstr "Per Scenario"
+
+# Dropdown Option: Token Stats Reset Mode 3
+msgid "OP_tokenStatsResetMode_never"
+msgstr "Never"
 
 # Button: Defaults
 msgid "OP_button_defaults"
@@ -515,6 +535,18 @@ msgstr "Tokens Drawn"
 msgid "CT_scope_label"
 msgstr "Scope:"
 
+msgid "CT_scope_overall"
+msgstr "Overall"
+
+msgid "CT_filter_tokens_in_bag"
+msgstr "Tokens In Bag"
+
+msgid "CT_filter_drawn_tokens"
+msgstr "Drawn Tokens"
+
+msgid "CT_filter_all_tokens"
+msgstr "All Tokens"
+
 msgid "CT_button_export"
 msgstr "Export Stats"
 
@@ -675,6 +707,37 @@ msgstr "Advance ↪"
 
 msgid "MA_copyReference_text"
 msgstr "Copy to Playermats"
+
+# Search Assistant
+msgid "SA_hand_top_text"
+msgstr "← Top"
+
+msgid "SA_hand_bottom_text"
+msgstr "Bottom →"
+
+msgid "SA_hand_shuffle_text"
+msgstr "Shuffle In"
+
+msgid "SA_hand_keep_text"
+msgstr "Keep Order"
+
+msgid "SA_broadcast_missingDeck"
+msgstr "{owner} draw deck could not be found!"
+
+msgid "SA_broadcast_noStarting"
+msgstr "Your deck does not contain any starting cards."
+
+msgid "SA_broadcast_chooseStarting"
+msgstr "Choose one card among the starting cards that were added by this to your hand and return the others to your deck."
+
+msgid "SA_broadcast_startingFeedback"
+msgstr "Starting: Added {cardName} to the hand."
+
+msgid "SA_broadcast_errorBlack"
+msgstr "This does not work when playing as black."
+
+msgid "SA_broadcast_errorHarbinger"
+msgstr "The Harbinger is on top of your deck, searching isn't allowed."
 
 # Clue Spending Menu
 msgid "CS_title"

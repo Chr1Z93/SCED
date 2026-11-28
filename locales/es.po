@@ -12,7 +12,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 3.8\n"
+"X-Generator: Poedit 3.9\n"
 
 # Header: Options
 msgid "OP_Header"
@@ -243,23 +243,23 @@ msgstr ""
 "Los colores mostrados son los predeterminados."
 
 # Dropdown Option: Remove Playermat 1
-msgid "OP_removePlayermat_option_select"
+msgid "OP_removePlayermat_dropdown_select"
 msgstr "Haz clic para seleccionar"
 
 # Dropdown Option: Remove Playermat 2
-msgid "OP_removePlayermat_option_white"
+msgid "OP_removePlayermat_dropdown_white"
 msgstr "1: Blanco"
 
 # Dropdown Option: Remove Playermat 3
-msgid "OP_removePlayermat_option_orange"
+msgid "OP_removePlayermat_dropdown_orange"
 msgstr "2: Naranja"
 
 # Dropdown Option: Remove Playermat 4
-msgid "OP_removePlayermat_option_green"
+msgid "OP_removePlayermat_dropdown_green"
 msgstr "3: Verde"
 
 # Dropdown Option: Remove Playermat 5
-msgid "OP_removePlayermat_option_red"
+msgid "OP_removePlayermat_dropdown_red"
 msgstr "4: Rojo"
 
 # Option: choose a table setup
@@ -271,31 +271,31 @@ msgid "OP_tableSetup_tooltip"
 msgstr "Elige una disposición de mesa predeterminada."
 
 # Dropdown Option: Table Setup
-msgid "OP_tableSetup_option_classic4"
+msgid "OP_tableSetup_dropdown_classic4"
 msgstr "Clásico (4J)"
 
 # Dropdown Option: Table Setup
-msgid "OP_tableSetup_option_classic2"
+msgid "OP_tableSetup_dropdown_classic2"
 msgstr "Clásico (2J)"
 
 # Dropdown Option: Table Setup
-msgid "OP_tableSetup_option_upright4"
+msgid "OP_tableSetup_dropdown_upright4"
 msgstr "Vertical (4J)"
 
 # Dropdown Option: Table Setup
-msgid "OP_tableSetup_option_upright3"
+msgid "OP_tableSetup_dropdown_upright3"
 msgstr "Vertical (3J)"
 
 # Dropdown Option: Table Setup
-msgid "OP_tableSetup_option_sides4"
+msgid "OP_tableSetup_dropdown_sides4"
 msgstr "A los Lados (4J)"
 
 # Dropdown Option: Table Setup
-msgid "OP_tableSetup_option_solo"
+msgid "OP_tableSetup_dropdown_solo"
 msgstr "Solitario (1J)"
 
 # Dropdown Option: Table Setup
-msgid "OP_tableSetup_option_rotated2"
+msgid "OP_tableSetup_dropdown_rotated2"
 msgstr "Rotado (2J)"
 
 # Option: customize Table Setup
@@ -401,6 +401,26 @@ msgstr "Acumulativo"
 # Dropdown Option: Token Arranger 4
 msgid "OP_tokenArrangerOdds_full"
 msgstr "Completo"
+
+# Option: Token Stats Reset Mode
+msgid "OP_tokenStatsResetMode"
+msgstr "Modo de reinicio de estadísticas de fichas"
+
+# Tooltip: Token Stats Reset Mode
+msgid "OP_tokenStatsResetMode_tooltip"
+msgstr "Controla cuándo se reinician las estadísticas de las fichas de caos."
+
+# Dropdown Option: Token Stats Reset Mode 1
+msgid "OP_tokenStatsResetMode_session"
+msgstr "Por sesión"
+
+# Dropdown Option: Token Stats Reset Mode 2
+msgid "OP_tokenStatsResetMode_scenario"
+msgstr "Por escenario"
+
+# Dropdown Option: Token Stats Reset Mode 3
+msgid "OP_tokenStatsResetMode_never"
+msgstr "Nunca"
 
 # Button: Defaults
 msgid "OP_button_defaults"
@@ -579,10 +599,22 @@ msgid "CT_tokens_drawn_text"
 msgstr "Fichas extraídas"
 
 msgid "CT_scope_label"
-msgstr "Scope:"
+msgstr "Ámbito:"
+
+msgid "CT_scope_overall"
+msgstr "General"
+
+msgid "CT_filter_tokens_in_bag"
+msgstr "Fichas en la bolsa"
+
+msgid "CT_filter_drawn_tokens"
+msgstr "Fichas robadas"
+
+msgid "CT_filter_all_tokens"
+msgstr "Todas las fichas"
 
 msgid "CT_button_export"
-msgstr "Export Stats"
+msgstr "Exportar estadísticas"
 
 # Clean Up Helper: Options
 msgid "CUH_title"
@@ -751,6 +783,39 @@ msgstr "Avanzar ↪"
 msgid "MA_copyReference_text"
 msgstr "Copiar a los tapetes de jugador"
 
+# Search Assistant
+msgid "SA_hand_top_text"
+msgstr "← Arriba"
+
+msgid "SA_hand_bottom_text"
+msgstr "Abajo →"
+
+msgid "SA_hand_shuffle_text"
+msgstr "Añadir al mazo"
+
+msgid "SA_hand_keep_text"
+msgstr "Conservar el orden"
+
+msgid "SA_broadcast_missingDeck"
+msgstr "¡No se encontró el mazo de robo de {owner}!"
+
+msgid "SA_broadcast_noStarting"
+msgstr "Tu mazo no contiene cartas iniciales."
+
+msgid "SA_broadcast_chooseStarting"
+msgstr ""
+"Elige una carta entre las cartas iniciales que se añadieron a tu mano y "
+"devuelve las demás a tu mazo."
+
+msgid "SA_broadcast_startingFeedback"
+msgstr "Inicio: Se añadió {cardName} a la mano."
+
+msgid "SA_broadcast_errorBlack"
+msgstr "Esto no funciona jugando como negro."
+
+msgid "SA_broadcast_errorHarbinger"
+msgstr "El Presagio está encima de tu mazo; no está permitido buscar."
+
 # Clue Spending Menu
 msgid "CS_title"
 msgstr "GASTAR PISTAS"
@@ -778,7 +843,7 @@ msgid "ClueRequirement"
 msgstr "Indica el número de pistas a gastar (i = por investigador):"
 
 msgid "SetupAlreadyRunning"
-msgstr "Setup already running. Do you want to restart it?"
+msgstr "La preparación ya está en curso. ¿Quieres reiniciar?"
 
 # Tour
 msgid "TOUR_Roland_introduction"

@@ -39,7 +39,7 @@ ID_URL_MAP               = {
 }
 
 -- online functionality related variables
-MOD_VERSION              = "4.9.3"
+MOD_VERSION              = "4.10.0"
 SOURCE_REPO              = "https://github.com/Chr1Z93/SCED-downloads/releases/latest/download/"
 --SOURCE_REPO            = "https://github.com/Chr1Z93/SCED-downloads/releases/download/v1.0.1/"
 
@@ -52,18 +52,20 @@ FALLBACK_MIRRORS         = {
 -- these can be loaded by right-clicking the option panel button
 OPTION_PRESETS           = {
   Chr1Z = {
-    changePlayAreaImage  = true,
-    defaultHardExpert    = true,
-    highlightMinicards   = true,
-    showAttachmentHelper = true,
-    showDisplacementTool = true,
-    showDrawButton       = true,
-    showHandHelper       = true,
-    showSearchAssistant  = true,
-    skipTour             = true,
-    tokenArrangerOdds    = "Full",
-    useResourceCounters  = "custom",
-    NavigationOverlay    = { pitch = 90, distance = 110 }
+    changePlayAreaImage     = true,
+    defaultHardExpert       = true,
+    highlightMinicards      = true,
+    playAreaConnectionColor = { a = 1, b = 1, g = 1, r = 1 },
+    showAttachmentHelper    = true,
+    showDisplacementTool    = true,
+    showDrawButton          = true,
+    showHandHelper          = true,
+    showSearchAssistant     = true,
+    skipTour                = true,
+    tokenArrangerOdds       = "Full",
+    tokenStatsResetMode     = "Per Scenario",
+    useResourceCounters     = "custom",
+    NavigationOverlay       = { pitch = 90, distance = 110 }
   },
   Daniel = {
     showAttachmentHelper = true,
@@ -119,6 +121,7 @@ OPTION_PRESETS           = {
     skipTour             = true,
     tableSetup           = "Rotated (2P)",
     tokenArrangerOdds    = "Full",
+    tokenStatsResetMode  = "Never",
     useClueClickers      = true
   }
 }

@@ -16,7 +16,7 @@
     "ImageURL": "https://steamusercontent-a.akamaihd.net/ugc/13257375294956813335/E1B092DA72F2E32EFB986D9D33D22BAF5287C38E/",
     "WidthScale": 0
   },
-  "Description": "Adds/removes the desired token from the chaos bag.\n\nSee context menu for additional information.",
+  "Description": "Adds/removes the desired token from the chaos bag.",
   "GUID": "023240",
   "Hands": false,
   "HideWhenFaceDown": false,

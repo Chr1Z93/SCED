@@ -244,23 +244,23 @@ msgstr ""
 "Les couleurs affichées sont les couleurs par défaut."
 
 # Dropdown Option: Remove Playermat 1
-msgid "OP_removePlayermat_option_select"
+msgid "OP_removePlayermat_dropdown_select"
 msgstr "Cliquer pour sélectionner"
 
 # Dropdown Option: Remove Playermat 2
-msgid "OP_removePlayermat_option_white"
+msgid "OP_removePlayermat_dropdown_white"
 msgstr "1: Blanc"
 
 # Dropdown Option: Remove Playermat 3
-msgid "OP_removePlayermat_option_orange"
+msgid "OP_removePlayermat_dropdown_orange"
 msgstr "2: Orange"
 
 # Dropdown Option: Remove Playermat 4
-msgid "OP_removePlayermat_option_green"
+msgid "OP_removePlayermat_dropdown_green"
 msgstr "3: Vert"
 
 # Dropdown Option: Remove Playermat 5
-msgid "OP_removePlayermat_option_red"
+msgid "OP_removePlayermat_dropdown_red"
 msgstr "4: Rouge"
 
 # Option: choose a table setup
@@ -272,31 +272,31 @@ msgid "OP_tableSetup_tooltip"
 msgstr "Choisissez une disposition de table prédéterminée."
 
 # Dropdown Option: Table Setup
-msgid "OP_tableSetup_option_classic4"
+msgid "OP_tableSetup_dropdown_classic4"
 msgstr "Classique (4J)"
 
 # Dropdown Option: Table Setup
-msgid "OP_tableSetup_option_classic2"
+msgid "OP_tableSetup_dropdown_classic2"
 msgstr "Classique (2J)"
 
 # Dropdown Option: Table Setup
-msgid "OP_tableSetup_option_upright4"
+msgid "OP_tableSetup_dropdown_upright4"
 msgstr "Verticale (4J)"
 
 # Dropdown Option: Table Setup
-msgid "OP_tableSetup_option_upright3"
+msgid "OP_tableSetup_dropdown_upright3"
 msgstr "Verticale (3J)"
 
 # Dropdown Option: Table Setup
-msgid "OP_tableSetup_option_sides4"
+msgid "OP_tableSetup_dropdown_sides4"
 msgstr "Côtés (4J)"
 
 # Dropdown Option: Table Setup
-msgid "OP_tableSetup_option_solo"
+msgid "OP_tableSetup_dropdown_solo"
 msgstr "Vrai Solo (1J)"
 
 # Dropdown Option: Table Setup
-msgid "OP_tableSetup_option_rotated2"
+msgid "OP_tableSetup_dropdown_rotated2"
 msgstr "Tournée (2J)"
 
 # Option: customize Table Setup
@@ -405,6 +405,27 @@ msgstr "Cumulatif"
 msgid "OP_tokenArrangerOdds_full"
 msgstr "Complet"
 
+# Option: Token Stats Reset Mode
+msgid "OP_tokenStatsResetMode"
+msgstr "Mode de réinitialisation des statistiques des jetons"
+
+# Tooltip: Token Stats Reset Mode
+msgid "OP_tokenStatsResetMode_tooltip"
+msgstr ""
+"Contrôle quand les statistiques des jetons de chaos sont réinitialisées."
+
+# Dropdown Option: Token Stats Reset Mode 1
+msgid "OP_tokenStatsResetMode_session"
+msgstr "Par session"
+
+# Dropdown Option: Token Stats Reset Mode 2
+msgid "OP_tokenStatsResetMode_scenario"
+msgstr "Par scénario"
+
+# Dropdown Option: Token Stats Reset Mode 3
+msgid "OP_tokenStatsResetMode_never"
+msgstr "Jamais"
+
 # Button: Defaults
 msgid "OP_button_defaults"
 msgstr "Charger les valeurs par défaut"
@@ -499,7 +520,7 @@ msgstr "Autres Images"
 
 # Bottom Bar: Tooltips
 msgid "BB_togglePhaseTracker_tooltip"
-msgstr "Phase Tracker"
+msgstr "Suivi des phases"
 
 msgid "BB_toggleActionTracker_tooltip"
 msgstr "Compteur d'actions"
@@ -582,10 +603,22 @@ msgid "CT_tokens_drawn_text"
 msgstr "Jetons tirés"
 
 msgid "CT_scope_label"
-msgstr "Scope:"
+msgstr "Portée:"
+
+msgid "CT_scope_overall"
+msgstr "Global"
+
+msgid "CT_filter_tokens_in_bag"
+msgstr "Jetons dans le sac"
+
+msgid "CT_filter_drawn_tokens"
+msgstr "Jetons tirés"
+
+msgid "CT_filter_all_tokens"
+msgstr "Tous les jetons"
 
 msgid "CT_button_export"
-msgstr "Export Stats"
+msgstr "Exporter les statistiques"
 
 # Clean Up Helper: Options
 msgid "CUH_title"
@@ -645,7 +678,7 @@ msgid "CARD_TheRedClock_place_text"
 msgstr "Placer"
 
 msgid "CARD_StartingReminder_text"
-msgstr "Search Starting Cards"
+msgstr "Chercher les cartes de départ"
 
 # Playermat: Option Panel
 msgid "PM_title_text"
@@ -753,6 +786,41 @@ msgstr "Faire avancer ↪"
 msgid "MA_copyReference_text"
 msgstr "Copier vers les plateaux joueur"
 
+# Search Assistant
+msgid "SA_hand_top_text"
+msgstr "← Haut"
+
+msgid "SA_hand_bottom_text"
+msgstr "Bas →"
+
+msgid "SA_hand_shuffle_text"
+msgstr "Mélanger dans le paquet"
+
+msgid "SA_hand_keep_text"
+msgstr "Conserver l’ordre"
+
+msgid "SA_broadcast_missingDeck"
+msgstr "Impossible de trouver le paquet de pioche de {owner} !"
+
+msgid "SA_broadcast_noStarting"
+msgstr "Votre paquet ne contient aucune carte de départ."
+
+msgid "SA_broadcast_chooseStarting"
+msgstr ""
+"Choisissez une carte parmi les cartes de départ ajoutées à votre main et "
+"renvoyez les autres dans votre paquet."
+
+msgid "SA_broadcast_startingFeedback"
+msgstr "Départ : {cardName} ajouté à la main."
+
+msgid "SA_broadcast_errorBlack"
+msgstr "Cela ne fonctionne pas lorsque vous jouez en noir."
+
+msgid "SA_broadcast_errorHarbinger"
+msgstr ""
+"Le Présage est au sommet de votre paquet ; les recherches ne sont pas "
+"autorisées."
+
 # Clue Spending Menu
 msgid "CS_title"
 msgstr "DÉPENSER LES INDICES"
@@ -780,7 +848,7 @@ msgid "ClueRequirement"
 msgstr "Entrer la quantité d'indices à dépenser (i = par investigateur):"
 
 msgid "SetupAlreadyRunning"
-msgstr "Setup already running. Do you want to restart it?"
+msgstr "La préparation est déjà en cours. Voulez-vous redémarrer ?"
 
 # Tour
 msgid "TOUR_Roland_introduction"

@@ -12,7 +12,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 3.8\n"
+"X-Generator: Poedit 3.9\n"
 
 # Header: Options
 msgid "OP_Header"
@@ -231,23 +231,23 @@ msgstr ""
 "当前展示的是默认颜色。"
 
 # Dropdown Option: Remove Playermat 1
-msgid "OP_removePlayermat_option_select"
+msgid "OP_removePlayermat_dropdown_select"
 msgstr "点击选择"
 
 # Dropdown Option: Remove Playermat 2
-msgid "OP_removePlayermat_option_white"
+msgid "OP_removePlayermat_dropdown_white"
 msgstr "1: 白色"
 
 # Dropdown Option: Remove Playermat 3
-msgid "OP_removePlayermat_option_orange"
+msgid "OP_removePlayermat_dropdown_orange"
 msgstr "2: 橙色"
 
 # Dropdown Option: Remove Playermat 4
-msgid "OP_removePlayermat_option_green"
+msgid "OP_removePlayermat_dropdown_green"
 msgstr "3: 绿色"
 
 # Dropdown Option: Remove Playermat 5
-msgid "OP_removePlayermat_option_red"
+msgid "OP_removePlayermat_dropdown_red"
 msgstr "4: 红色"
 
 # Option: choose a table setup
@@ -259,31 +259,31 @@ msgid "OP_tableSetup_tooltip"
 msgstr "选择一种预设的桌面布局。"
 
 # Dropdown Option: Table Setup
-msgid "OP_tableSetup_option_classic4"
+msgid "OP_tableSetup_dropdown_classic4"
 msgstr "经典 (4名玩家)"
 
 # Dropdown Option: Table Setup
-msgid "OP_tableSetup_option_classic2"
+msgid "OP_tableSetup_dropdown_classic2"
 msgstr "经典 (2名玩家)"
 
 # Dropdown Option: Table Setup
-msgid "OP_tableSetup_option_upright4"
+msgid "OP_tableSetup_dropdown_upright4"
 msgstr "竖向 (4名玩家)"
 
 # Dropdown Option: Table Setup
-msgid "OP_tableSetup_option_upright3"
+msgid "OP_tableSetup_dropdown_upright3"
 msgstr "竖向 (3名玩家)"
 
 # Dropdown Option: Table Setup
-msgid "OP_tableSetup_option_sides4"
+msgid "OP_tableSetup_dropdown_sides4"
 msgstr "侧向 (4名玩家)"
 
 # Dropdown Option: Table Setup
-msgid "OP_tableSetup_option_solo"
+msgid "OP_tableSetup_dropdown_solo"
 msgstr "单人 (1名玩家)"
 
 # Dropdown Option: Table Setup
-msgid "OP_tableSetup_option_rotated2"
+msgid "OP_tableSetup_dropdown_rotated2"
 msgstr "旋转 (2名玩家)"
 
 # Option: customize Table Setup
@@ -390,6 +390,26 @@ msgstr "累积"
 msgid "OP_tokenArrangerOdds_full"
 msgstr "完整"
 
+# Option: Token Stats Reset Mode
+msgid "OP_tokenStatsResetMode"
+msgstr "混乱标记统计重置模式"
+
+# Tooltip: Token Stats Reset Mode
+msgid "OP_tokenStatsResetMode_tooltip"
+msgstr "控制何时重置混乱标记统计。"
+
+# Dropdown Option: Token Stats Reset Mode 1
+msgid "OP_tokenStatsResetMode_session"
+msgstr "每局游戏"
+
+# Dropdown Option: Token Stats Reset Mode 2
+msgid "OP_tokenStatsResetMode_scenario"
+msgstr "每个冒险"
+
+# Dropdown Option: Token Stats Reset Mode 3
+msgid "OP_tokenStatsResetMode_never"
+msgstr "从不"
+
 # Button: Defaults
 msgid "OP_button_defaults"
 msgstr "载入预设"
@@ -446,15 +466,13 @@ msgid "DW_download_button"
 msgstr "下载"
 
 msgid "DW_arkhambuild_tooltip"
-msgstr ""
-"arkham.build - linked: This content can be\n"
-"automatically loaded when used in decks."
+msgstr "arkham.build - 已关联：此内容在牌组中使用时可自动加载。"
 
 msgid "DW_scenarios"
-msgstr "Scenarios"
+msgstr "冒险"
 
 msgid "DW_by"
-msgstr "by"
+msgstr "作者"
 
 # Play Area Gallery: Title
 msgid "PAG_title"
@@ -535,8 +553,8 @@ msgstr "占用“红色”座位"
 
 msgid "NO_claim+tooltip"
 msgstr ""
-"Clicking this seat in the Navigation Overlay\n"
-"will now only swap the playercolor for you."
+"在导航面板中点击此座位\n"
+"现在只会为你切换玩家颜色。"
 
 msgid "NO_load_defaults"
 msgstr "载入预设"
@@ -567,10 +585,22 @@ msgid "CT_tokens_drawn_text"
 msgstr "已抽取标记"
 
 msgid "CT_scope_label"
-msgstr "Scope:"
+msgstr "范围："
+
+msgid "CT_scope_overall"
+msgstr "总体"
+
+msgid "CT_filter_tokens_in_bag"
+msgstr "袋中标记"
+
+msgid "CT_filter_drawn_tokens"
+msgstr "抽出的标记"
+
+msgid "CT_filter_all_tokens"
+msgstr "所有标记"
 
 msgid "CT_button_export"
-msgstr "Export Stats"
+msgstr "导出统计"
 
 # Clean Up Helper: Options
 msgid "CUH_title"
@@ -598,7 +628,7 @@ msgstr "控制是否要清除所有的绘制的线条。"
 
 # Cards
 msgid "CARD_BorrowedTime_remove_text"
-msgstr "Remove Clicks"
+msgstr "移除点击次数"
 
 msgid "CARD_DarkHorse_text"
 msgstr "☐ 不获得资源"
@@ -627,7 +657,7 @@ msgid "CARD_TheRedClock_place_text"
 msgstr "放置"
 
 msgid "CARD_StartingReminder_text"
-msgstr "Search Starting Cards"
+msgstr "搜索起始卡牌"
 
 # Playermat: Option Panel
 msgid "PM_title_text"
@@ -734,6 +764,37 @@ msgstr "推进 ↪"
 msgid "MA_copyReference_text"
 msgstr "复制至玩家桌垫"
 
+# Search Assistant
+msgid "SA_hand_top_text"
+msgstr "← 顶部"
+
+msgid "SA_hand_bottom_text"
+msgstr "底部 →"
+
+msgid "SA_hand_shuffle_text"
+msgstr "洗入牌堆"
+
+msgid "SA_hand_keep_text"
+msgstr "保持顺序"
+
+msgid "SA_broadcast_missingDeck"
+msgstr "找不到 {owner} 的抽牌堆！"
+
+msgid "SA_broadcast_noStarting"
+msgstr "你的牌组中没有起始卡牌。"
+
+msgid "SA_broadcast_chooseStarting"
+msgstr "从因此效果加入手牌的起始卡牌中选择一张，将其余卡牌放回牌组。"
+
+msgid "SA_broadcast_startingFeedback"
+msgstr "起始：已将 {cardName} 加入手牌。"
+
+msgid "SA_broadcast_errorBlack"
+msgstr "扮演黑色时此操作无效。"
+
+msgid "SA_broadcast_errorHarbinger"
+msgstr "预兆者在牌堆顶，不能进行搜索。"
+
 # Clue Spending Menu
 msgid "CS_title"
 msgstr "要花费的线索"
@@ -761,7 +822,7 @@ msgid "ClueRequirement"
 msgstr "输入要花费的线索数量（i = 每位调查员）："
 
 msgid "SetupAlreadyRunning"
-msgstr "Setup already running. Do you want to restart it?"
+msgstr "准备已经在进行中。是否重新开始？"
 
 # Tour
 msgid "TOUR_Roland_introduction"

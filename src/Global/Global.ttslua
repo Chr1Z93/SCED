@@ -84,6 +84,11 @@ local DROPDOWN_DATA               = {
     "Cumulative",
     "Full"
   },
+  tokenStatsResetMode = {
+    "Per Session",
+    "Per Scenario",
+    "Never"
+  },
   useResourceCounters = {
     "enabled",
     "custom",
@@ -173,7 +178,8 @@ local RESOURCE_STATES             = {
   ["evidence"] = 5,
   ["secret"]   = 6,
   ["supply"]   = 7,
-  ["offering"] = 8
+  ["offering"] = 8,
+  ["dream"]    = 9
 }
 
 ---------------------------------------------------------
@@ -189,7 +195,7 @@ function onSave()
     end
   end
 
-  return JSON.encode({
+  local dataToPersist = {
     acknowledgedUpgradeVersions = acknowledgedUpgradeVersions,
     actionTrackerVisibility     = actionTrackerVisibility,
     phaseTrackerVisibility      = phaseTrackerVisibility,
@@ -200,7 +206,14 @@ function onSave()
     optionPanel                 = optionPanel,
     customTableSetupData        = TABLE_SETUP_DATA["Custom"],
     googleAppsScriptUrl         = googleAppsScriptUrl
-  })
+  }
+
+  if optionPanel["tokenStatsResetMode"] ~= "Per Session" then
+    dataToPersist.tokenDrawingStats = tokenDrawingStats
+    dataToPersist.lastDrawnTokens   = lastDrawnTokens
+  end
+
+  return JSON.encode(dataToPersist)
 end
 
 function onLoad(savedData)
@@ -214,6 +227,8 @@ function onLoad(savedData)
     handVisibility              = loadedData.handVisibility
     optionPanel                 = loadedData.optionPanel
     TABLE_SETUP_DATA["Custom"]  = loadedData.customTableSetupData
+    tokenDrawingStats           = loadedData.tokenDrawingStats or {}
+    lastDrawnTokens             = loadedData.lastDrawnTokens or {}
 
     -- restore saved state for drawn chaos tokens
     for _, guid in ipairs(loadedData.chaosTokensGUID or {}) do
@@ -238,8 +253,6 @@ function onLoad(savedData)
   -- these things update the Global XML and thus need to happen with delays
   Wait.time(createGlobalXml, getXmlDelay())
   Wait.time(updateBlurseVisibility, getXmlDelay())
-  Wait.time(NavigationOverlayApi.createXmlButtons, getXmlDelay())
-  Wait.time(NavigationOverlayApi.updateVisibility, getXmlDelay())
   Wait.time(PlayAreaApi.updatePlayAreaGallery, getXmlDelay()) -- also selects the first item after 0.1s
   Wait.time(i18n.updateGlobalUiLanguage, getXmlDelay())
 
@@ -252,8 +265,8 @@ function onLoad(savedData)
         attributes = {
           onClick  = "Global/handleStatTrackerClick",
           position = "0 0 -11",
-          width    = "135",
-          height   = "135",
+          width    = 135,
+          height   = 135,
           color    = "#00000000"
         }
       }
@@ -796,8 +809,8 @@ function onObjectDrop(playerColor, obj)
     if #searchResult == 0 then return end
 
     -- track dynamic tokens per card
-    local card = searchResult[1]
-    local cardGuid = card.getGUID()
+    local card                 = searchResult[1]
+    local cardGuid             = card.getGUID()
     dynamicTokensPerCard[card] = dynamicTokensPerCard[card] or {}
     table.insert(dynamicTokensPerCard[card], obj)
 
@@ -812,8 +825,8 @@ function onObjectDrop(playerColor, obj)
     waitIds["addToken" .. cardGuid] = Wait.time(function()
       if card ~= nil then
         local result = TokenManager.addUseToCard({
-          card = card,
-          useType = "resource",
+          card            = card,
+          useType         = "resource",
           additionalCount = #dynamicTokensPerCard[card]
         })
         for _, token in ipairs(dynamicTokensPerCard[card]) do
@@ -1702,12 +1715,16 @@ end
 function resetChaosTokenStatTracker(player)
   player.showConfirmDialog("Are you sure you want to reset the Chaos Token stats?",
     function()
-      printToAll("Chaos Token stats have been reset.")
-      tokenDrawingStats = {}
-      lastDrawnTokens   = {}
+      resetChaosTokenStats()
       UI.setAttribute("chaosStatTrackerWindow", "active", false)
     end
   )
+end
+
+function resetChaosTokenStats()
+  printToAll("Chaos Token stats have been reset.")
+  tokenDrawingStats = {}
+  lastDrawnTokens   = {}
 end
 
 function onClick_exportChaosTokenStats(player)
@@ -1874,6 +1891,7 @@ function setChaosBagState(tokenList)
 
   -- reset bless / curse manager
   BlessCurseManagerApi.removeTakenTokensAndReset()
+  TokenArrangerApi.layout()
 end
 
 -- spawns the specified chaos token and puts it into the chaos bag
@@ -2186,7 +2204,7 @@ end
 -- spawns a placeholder box for the selected object
 function onClick_spawnPlaceholder(player)
   -- get object references
-  local item = library[contentToShow][currentListItem]
+  local item  = library[contentToShow][currentListItem]
   local dummy = GUIDReferenceApi.getObjectByOwnerAndType("Mythos", "PlaceholderBoxDummy")
 
   -- error handling
@@ -2354,7 +2372,7 @@ end
 
 -- wrapper for the real function to unpack arguments
 function changeWindowVisibilityForColorWrapper(params)
-  changeWindowVisibilityForColor(params.color, params.windowId, params.overrideState, params.owner)
+  return changeWindowVisibilityForColor(params.color, params.windowId, params.overrideState, params.owner)
 end
 
 -- toggles the visibility of the specific window for the specified color
@@ -2422,9 +2440,9 @@ end
 --- owner? tts__Object Object that owns the XML (or nil if Global)
 --- time? number Time in seconds for the fade (defaults to 2)
 function fadeXml(params)
-  stopFade = nil -- A global value to allow stopping the animation
+  stopFade         = nil -- A global value to allow stopping the animation
 
-  local targetUi = params.owner and params.owner.UI or UI
+  local targetUi   = params.owner and params.owner.UI or UI
   local xmlElement = getXmlTableElementById(targetUi.getXmlTable(), params.id)
   if not xmlElement then return end
 
@@ -2643,7 +2661,7 @@ function downloadCustomCycle(cycleId)
       end
     end
   end
-  print("Requested content couldn't be found in library.")
+  print("Requested content couldn't be found in library (ID: " .. cycleId .. ").", "Orange")
   return false
 end
 
@@ -2673,7 +2691,7 @@ function updateDownloadItemList(skipAuthorUpdate)
   if not library then return end
 
   -- addition of list items according to library file
-  local globalXml = Global.UI.getXmlTable() or {}
+  local globalXml   = Global.UI.getXmlTable() or {}
   local contentList = getXmlTableElementById(globalXml, 'contentList')
 
   -- reset the list of authors unless skipping
@@ -3105,14 +3123,370 @@ function createGlobalXml()
   local globalXml = Global.UI.getXmlTable() or {}
 
   -- add additional XML to it
+  table.insert(globalXml, createOptionPanelXml())
   table.insert(globalXml, createActionTrackerUI())
   table.insert(globalXml, createPhaseTrackerUI())
   table.insert(globalXml, createChaosTokenSplashUI())
   table.insert(globalXml, ChaosTokenStatsUi.buildXml())
   table.insert(globalXml, createClueSpendingUI())
+  for _, element in ipairs(NavigationOverlayApi.getXml()) do
+    table.insert(globalXml, element)
+  end
 
   -- finally, apply the updated XML
   updateGlobalXml(globalXml)
+end
+
+function createOptionPanelXml()
+  local groups = {
+    {
+      id      = "general",
+      image   = "header_acolyte",
+      options = {
+        { id = "uiLanguage",                type = "dropdown", languages = true },
+        { id = "defaultHardExpert",         type = "toggle" },
+        { id = "showTitleSplash",           type = "toggle" },
+        { id = "showTokenSplash",           type = "toggle" },
+        { id = "enableCardHelpers",         type = "toggle" },
+        { id = "makeDamageHorrorClickable", type = "toggle" },
+        { id = "showOneDamageHorror",       type = "toggle" },
+        {
+          id      = "tokenStatsResetMode",
+          type    = "dropdown",
+          options = { "session", "scenario", "never" }
+        }
+      }
+    },
+    {
+      id      = "playarea",
+      image   = "header_compass",
+      options = {
+        { id = "playAreaSnapTags",        type = "toggle" },
+        { id = "playAreaConnections",     type = "toggle" },
+        { id = "playAreaConnectionColor", type = "color" },
+        { id = "changePlayAreaImage",     type = "toggle" },
+        { id = "highlightMinicards",      type = "toggle" }
+      }
+    },
+    {
+      id      = "playermat",
+      image   = "header_cover",
+      options = {
+        { id = "useSnapTags",             type = "toggle" },
+        { id = "enableCounterLogging",    type = "toggle" },
+        { id = "showDrawButton",          type = "toggle" },
+        { id = "useClassTexture",         type = "toggle" },
+        { id = "useClueClickers",         type = "toggle" },
+        { id = "useCustomResourceImages", type = "toggle" },
+        {
+          id      = "useResourceCounters",
+          type    = "dropdown",
+          options = { "option1", "option2", "option3" }
+        },
+        {
+          id      = "removePlayermat",
+          type    = "dropdown",
+          options = {
+            "dropdown_select",
+            "dropdown_white",
+            "dropdown_orange",
+            "dropdown_green",
+            "dropdown_red"
+          }
+        },
+        {
+          id      = "tableSetup",
+          type    = "dropdown",
+          options = {
+            "dropdown_classic4",
+            "dropdown_classic2",
+            "dropdown_upright4",
+            "dropdown_upright3",
+            "dropdown_sides4",
+            "dropdown_solo",
+            "dropdown_rotated2"
+          }
+        },
+        { id = "customTableSetup", type = "button" }
+      }
+    },
+    {
+      id      = "accessories",
+      image   = "header_olive",
+      options = {
+        { id = "showAttachmentHelper",   type = "toggle" },
+        { id = "showCYOA",               type = "toggle" },
+        { id = "showDisplacementTool",   type = "toggle" },
+        { id = "showHandHelper",         type = "toggle" },
+        { id = "showPlayermatExtension", type = "toggle" },
+        { id = "showSearchAssistant",    type = "toggle" },
+        {
+          id      = "tokenArrangerOdds",
+          type    = "dropdown",
+          options = { "no", "basic", "cumulative", "full" }
+        }
+      }
+    }
+  }
+
+  local function createGroupHeader(group)
+    return {
+      tag        = "Row",
+      attributes = { class = "group-header" },
+      children   = {
+        {
+          tag        = "Cell",
+          attributes = { class = "group-header" },
+          children   = {
+            {
+              tag        = "Panel",
+              attributes = {
+                class = "group-header",
+                image = group.image
+              },
+              children   = {
+                {
+                  tag        = "Text",
+                  attributes = {
+                    id    = "OP_group_" .. group.id,
+                    class = "group-header"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  end
+
+  local function createOptionLabel(option)
+    return {
+      tag        = "Cell",
+      attributes = {
+        class = option.type == "toggle" and "option-text" or "option-singleColumn"
+      },
+      children   = {
+        {
+          tag        = "Panel",
+          attributes = { class = "singleColumn-wrapper" },
+          children   = {
+            {
+              tag        = "Text",
+              attributes = {
+                id    = "OP_" .. option.id,
+                class = "option-header"
+              }
+            }
+          }
+        }
+      }
+    }
+  end
+
+  local function createOptionControl(option)
+    if option.type == "toggle" then
+      return {
+        tag        = "Cell",
+        attributes = { class = "option-button" },
+        children   = {
+          {
+            tag        = "Button",
+            attributes = {
+              class = "optionToggle",
+              id    = option.id
+            }
+          }
+        }
+      }
+    end
+
+    local control
+    if option.type == "dropdown" then
+      local choices = {}
+      if option.languages then
+        for _, language in ipairs(LANGUAGES) do
+          table.insert(choices, { value = language.name })
+        end
+      else
+        for _, suffix in ipairs(option.options) do
+          local choiceId = "OP_" .. option.id .. "_" .. suffix
+          table.insert(choices, {
+            id    = choiceId,
+            value = i18n.getStrById(choiceId)
+          })
+        end
+      end
+
+      control = {
+        tag        = "Dropdown",
+        attributes = { id = option.id },
+        children   = {}
+      }
+      for _, choice in ipairs(choices) do
+        table.insert(control.children, {
+          tag        = "Option",
+          value      = choice.value,
+          attributes = { id = choice.id }
+        })
+      end
+    elseif option.type == "color" then
+      control = {
+        tag = "Button",
+        attributes = {
+          id      = option.id,
+          onClick = "onClick_playAreaConnectionColor"
+        }
+      }
+    elseif option.type == "button" then
+      control = {
+        tag = "Button",
+        attributes = {
+          id      = option.id .. "Button",
+          onClick = "onClick_" .. option.id,
+          text    = "Customize"
+        }
+      }
+    else
+      error("Unsupported Option Panel control type: " .. tostring(option.type))
+    end
+
+    return {
+      tag        = "Cell",
+      attributes = { class = "option-doubleColumn" },
+      children   = {
+        {
+          tag        = "Panel",
+          attributes = { class = "doubleColumn-wrapper" },
+          children   = { control }
+        }
+      }
+    }
+  end
+
+  local optionTable = {
+    tag        = "TableLayout",
+    attributes = {
+      columnWidths         = "0 100 75",
+      autoCalculateHeight  = 1,
+      useGlobalCellPadding = false
+    },
+    children   = {}
+  }
+  local panel = {
+    tag        = "TableLayout",
+    attributes = {
+      id            = "optionPanel",
+      class         = "window",
+      rectAlignment = "LowerRight",
+      offsetXY      = "-50 80",
+      raycastTarget = true
+    },
+    children   = {
+      {
+        tag        = "Row",
+        attributes = { preferredHeight = 60 },
+        children   = {
+          {
+            tag      = "Cell",
+            children = {
+              {
+                tag        = "Panel",
+                attributes = { padding = "10 0 0 0" },
+                children   = {
+                  {
+                    tag        = "Text",
+                    attributes = {
+                      id       = "OP_Header",
+                      font     = "font_teutonic-arkham",
+                      fontSize = 35
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        tag = "Row",
+        children = {
+          {
+            tag = "Cell",
+            children = {
+              {
+                tag = "VerticalScrollView",
+                attributes = {
+                  horizontalScrollbarVisibility = "AutohideAndExpandViewport",
+                  scrollSensitivity             = 30,
+                  raycastTarget                 = true
+                },
+                children = { optionTable }
+              }
+            }
+          }
+        }
+      },
+      {
+        tag = "Row",
+        attributes = { preferredHeight = 50 },
+        children = {
+          {
+            tag = "Cell",
+            children = {
+              {
+                tag = "HorizontalLayout",
+                attributes = {
+                  minHeight      = 55,
+                  flexibleHeight = 0,
+                  padding        = "10 10 5 10",
+                  spacing        = 225
+                },
+                children = {
+                  {
+                    tag = "Button",
+                    attributes = {
+                      id      = "OP_button_defaults",
+                      class   = "bottomButtons",
+                      onClick = "onClick_defaultSettings"
+                    }
+                  },
+                  {
+                    tag = "Button",
+                    attributes = {
+                      id      = "OP_button_close",
+                      class   = "bottomButtons",
+                      onClick = "onClick_toggleUi(optionPanel)"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  for _, group in ipairs(groups) do
+    table.insert(optionTable.children, createGroupHeader(group))
+    for _, option in ipairs(group.options) do
+      local row = {
+        tag = "Row",
+        attributes = {
+          id = "OP_" .. option.id .. "_tooltip",
+          class = "option-text"
+        },
+        children = {
+          createOptionLabel(option),
+          createOptionControl(option)
+        }
+      }
+      table.insert(optionTable.children, row)
+    end
+  end
+
+  return panel
 end
 
 function createChaosTokenSplashUI()
@@ -3573,7 +3947,7 @@ function updateGlobalXml(newXml)
   for _, windowId in ipairs(windowIdList) do
     local element = getXmlTableElementById(newXml, windowId)
     if element and element.attributes then
-      element.attributes.active = UI.getAttribute(windowId, "active")
+      element.attributes.active     = UI.getAttribute(windowId, "active")
       element.attributes.visibility = UI.getAttribute(windowId, "visibility")
     end
   end
@@ -3617,9 +3991,16 @@ function contentDownloadCallback(request, params)
     if referenceObjectType then
       local referenceObject = GUIDReferenceApi.getObjectByOwnerAndType("Mythos", referenceObjectType)
       if referenceObject then
-        spawnTable.position = referenceObject.getPosition() + Vector(0, 2, 0)
+        spawnTable.position = referenceObject.getPosition() + Vector(0, 0.5, 0)
         spawnTable.rotation = referenceObject.getRotation()
-        printToAll("Requested Content was automatically placed in the correct container.")
+
+        if waitIds["CONTENT_PLACEMENT"] then
+          Wait.stop(waitIds["CONTENT_PLACEMENT"])
+        end
+
+        waitIds["CONTENT_PLACEMENT"] = Wait.time(function()
+          printToAll("Requested Content was automatically placed in the correct container.")
+        end, 0.5)
       end
     else
       -- if position is undefined, get empty position
@@ -3635,7 +4016,18 @@ function contentDownloadCallback(request, params)
   end
 
   spawnTable["callback_function"] = function(obj)
-    Wait.time(function()
+    -- add memo to identify custom content with the AllCardsBag
+    if params.cycle_code then
+      obj.setMemo(params.cycle_code)
+    end
+
+    -- add gmnotes for "reloading"
+    local md    = JSON.decode(obj.getGMNotes()) or {}
+    md.filename = params.filename
+    obj.setGMNotes(JSON.encode(md))
+    obj.addTag("Reloadable")
+
+    Wait.frames(function()
       -- if spawned from menu, move the camera and/or ping the table
       if params.name and not params.keepOpen then
         -- move camera
@@ -3655,20 +4047,9 @@ function contentDownloadCallback(request, params)
         end
       end
 
-      -- add memo to identify custom content with the AllCardsBag
-      if params.cycle_code then
-        obj.setMemo(params.cycle_code)
-      end
-
-      -- add gmnotes for "reloading"
-      local md = JSON.decode(obj.getGMNotes()) or {}
-      md.filename = params.filename
-      obj.setGMNotes(JSON.encode(md))
-      obj.addTag("Reloadable")
-
-      -- trigger event
+      -- trigger event (to pick up on added tag)
       onObjectSpawn(obj)
-    end, 0.1)
+    end, 5)
   end
 
   if not pcall(function() spawnObjectJSON(spawnTable) end) then
@@ -4057,13 +4438,13 @@ function spawnPlayermat(matColor, transformData)
     updateTransformData(spawnData.Playermat, transformData.position, transformData.rotation)
 
     -- update color data of mat
-    spawnData.Playermat.Memo = matColor
-    local scriptState = JSON.decode(spawnData.Playermat.LuaScriptState)
-    scriptState.playerColor = matColor
+    local scriptState                  = JSON.decode(spawnData.Playermat.LuaScriptState)
+    scriptState.playerColor            = matColor
     spawnData.Playermat.LuaScriptState = JSON.encode(scriptState)
+    spawnData.Playermat.Memo           = matColor
 
     -- spawn the mat
-    local playermat = spawnObjectData({ data = spawnData.Playermat })
+    local playermat                    = spawnObjectData({ data = spawnData.Playermat })
     CoroutineLib.yieldFrames(5)
     GUIDReferenceApi.editIndex(matColor, "Playermat", playermat.getGUID())
 
@@ -4227,12 +4608,12 @@ end
 
 function moveObjectWithObjectsOnTop(mainObject, position, rotationY, positionOffset)
   -- get current transform data
-  local currentPos = mainObject.getPosition()
+  local currentPos  = mainObject.getPosition()
   local currentRotY = mainObject.getRotation().y
 
   -- use current values if undefined
-  position = Vector(position or currentPos)
-  rotationY = rotationY or currentRotY
+  position          = Vector(position or currentPos)
+  rotationY         = rotationY or currentRotY
 
   if positionOffset then
     position = position + positionOffset
@@ -4411,8 +4792,8 @@ function spawnOrRemoveHelperForPlayermats(helperName, state)
   -- also spawn/remove the search assistant for the encounter deck
   if helperName == "Search Assistant" then
     local MythosArea = GUIDReferenceApi.getObjectByOwnerAndType("Mythos", "MythosArea")
-    local pos = MythosArea.positionToWorld(Vector(0.880, 0.1, 0.868))
-    local rot = MythosArea.getRotation()
+    local pos        = MythosArea.positionToWorld(Vector(0.880, 0.1, 0.868))
+    local rot        = MythosArea.getRotation()
     spawnOrRemoveHelper(state, "Encounter Search Assistant", pos, rot, "Mythos")
   end
 end
@@ -4547,6 +4928,7 @@ function onClick_defaultSettings()
     showTokenSplash           = false,
     tableSetup                = "Classic (4P)",
     tokenArrangerOdds         = "No Odds",
+    tokenStatsResetMode       = "Per Session",
     useClassTexture           = true,
     useClueClickers           = false,
     useCustomResourceImages   = true,
@@ -5306,8 +5688,8 @@ end
 
 -- adds a use to a card
 function TokenManager.addUseToCard(params)
-  local card = params.card
-  local useType = params.useType
+  local card            = params.card
+  local useType         = params.useType
   local additionalCount = params.additionalCount or 1
 
   -- only allow 1 trigger per 5 frames for the same card
@@ -5337,15 +5719,27 @@ function TokenManager.addUseToCard(params)
   end
 
   local match = false
-  for _, useInfo in ipairs(metadata.uses or {}) do
-    if useInfo.token == useType then
-      -- artificially create replenish data to re-use that existing functionality
-      useInfo.count = 999
-      useInfo.replenish = additionalCount
-      match = true
-    else
-      -- artificially disable other uses from replenishing
-      useInfo.replenish = nil
+  if card.is_face_down and metadata.dreaming and useType == "resource" then
+    match         = true
+    metadata.uses = {
+      {
+        count     = 999,
+        type      = "Dream",
+        token     = "resource",
+        replenish = additionalCount
+      }
+    }
+  else
+    for _, useInfo in ipairs(metadata.uses or {}) do
+      if useInfo.token == useType then
+        -- artificially create replenish data to re-use that existing functionality
+        useInfo.count     = 999
+        useInfo.replenish = additionalCount
+        match             = true
+      else
+        -- artificially disable other uses from replenishing
+        useInfo.replenish = nil
+      end
     end
   end
 
@@ -5373,12 +5767,12 @@ function TokenManager.getDataForInfiniteBag(params)
     Nickname = properTypeName .. " Bag",
     ContainedObjects = { tokenTemplate },
     Transform = {
-      posX = params.position.x,
-      posY = params.position.y,
-      posZ = params.position.z,
-      rotX = params.rotation.x,
-      rotY = params.rotation.y,
-      rotZ = params.rotation.z,
+      posX   = params.position.x,
+      posY   = params.position.y,
+      posZ   = params.position.z,
+      rotX   = params.rotation.x,
+      rotY   = params.rotation.y,
+      rotZ   = params.rotation.z,
       scaleX = 1,
       scaleY = 1,
       scaleZ = 1
@@ -5530,8 +5924,8 @@ end
 -- allows calling a function inside of a table (like the TokenManager)
 function callTable(params)
   local keys = params[1] or {}
-  local arg = params[2] or nil
-  local var = _G
+  local arg  = params[2] or nil
+  local var  = _G
   for _, key in ipairs(keys) do
     var = var[key]
     if type(var) ~= "table" then break end

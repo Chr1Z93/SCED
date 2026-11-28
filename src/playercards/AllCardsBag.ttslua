@@ -12,6 +12,7 @@ local string_lower          = string.lower
 local string_startsWith     = string.startsWith
 local table_insert          = table.insert
 local LOCALIZATION_FIELDS   = { "Nickname", "Description", "LuaScript", "LuaScriptState", "XmlUI", "CustomUIAssets" }
+local METADATA_SORT_OPTIONS = { "class", "cardType", "level", "name" }
 
 local debugSpawnData        = {
   --{ id = "11050", pos = { -55.21, 1.6, 14.96 }, rot = { 0, 270, 0 }, moveCam = true }
@@ -92,6 +93,15 @@ local CHAPTER_MAP           = {
   -- Chapter 2 - Evergreen
   ["core 2026"]                         = 2,
   ["starters 2026"]                     = 2,
+
+  -- Chapter 2 - Player Card Expansions (rotating)
+  ["power of the dreamlands"]           = 2,
+
+  -- Chapter 2 - Campaigns
+  ["children of blood"]                 = 2,
+
+  -- Chapter 2 - Standalones
+  ["traces to nowhere"]                 = 2,
 
   -- Other
   ["beta"]                              = 0,
@@ -251,11 +261,11 @@ function processContainedObjects(containedObjects, customDeck)
     elseif objData.Name == "Card" or objData.Name == "CardCustom" then
       if customDeck then
         -- we might need to fix the "CustomDeck" entry for cards inside decks since TTS doesn't update it while they are in bags
-        local wantedCustomDeckIdStr = tostring(objData.CardID):sub(1, -3)
+        local wantedCustomDeckIdStr  = tostring(objData.CardID):sub(1, -3)
         local presentCustomDeckIdNum = next(objData.CustomDeck)
 
         -- type conversion (TTS seems to store these as strings, but reads them as numbers)
-        local wantedCustomDeckIdNum = tonumber(wantedCustomDeckIdStr)
+        local wantedCustomDeckIdNum  = tonumber(wantedCustomDeckIdStr)
         if wantedCustomDeckIdNum ~= presentCustomDeckIdNum then
           if customDeck[wantedCustomDeckIdNum] then
             objData.CustomDeck = {}
@@ -580,7 +590,7 @@ end
 
 -- Sort by class, cardType, level and then name
 function metadataSortFunction(id1, id2)
-  return generalizedCardComparator(id1, id2, { "class", "cardType", "level", "name" })
+  return generalizedCardComparator(id1, id2, METADATA_SORT_OPTIONS)
 end
 
 -- Attempt to sort by ID first if reasonable

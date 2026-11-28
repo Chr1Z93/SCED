@@ -22,6 +22,7 @@
   "Locked": true,
   "Name": "Custom_Tile",
   "Nickname": "Content Indicator",
+  "Tooltip": false,
   "Transform": {
     "posX": 22.5,
     "posY": 1.481,
