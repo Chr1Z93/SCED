@@ -787,6 +787,37 @@ msgstr "Vorrücken ↪"
 msgid "MA_copyReference_text"
 msgstr "Zu Spielermatten kopieren"
 
+# Search Assistant
+msgid "SA_hand_top_text"
+msgstr "← Oben"
+
+msgid "SA_hand_bottom_text"
+msgstr "Unten →"
+
+msgid "SA_hand_shuffle_text"
+msgstr "Zurückmischen"
+
+msgid "SA_hand_keep_text"
+msgstr "Reihenfolge beibehalten"
+
+msgid "SA_broadcast_missingDeck"
+msgstr "Das Deck von {owner} konnte nicht gefunden werden!"
+
+msgid "SA_broadcast_noStarting"
+msgstr "Dein Deck enthält keine Karten mit 'Startend'."
+
+msgid "SA_broadcast_chooseStarting"
+msgstr "Wähle eine der Karten mit 'Startend', die deiner Hand hinzugefügt wurden, und lege die übrigen zurück in dein Deck."
+
+msgid "SA_broadcast_startingFeedback"
+msgstr "Startend: {cardName} wurde der Hand hinzugefügt."
+
+msgid "SA_broadcast_errorBlack"
+msgstr "Dies funktioniert nicht, wenn du als Schwarz spielst."
+
+msgid "SA_broadcast_errorHarbinger"
+msgstr "Der Vorbote liegt oben auf deinem Deck. Durchsuchen ist nicht erlaubt."
+
 # Clue Spending Menu
 msgid "CS_title"
 msgstr "HINWEISE AUSGEBEN"

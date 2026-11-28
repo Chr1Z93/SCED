@@ -5926,8 +5926,8 @@ end
 -- allows calling a function inside of a table (like the TokenManager)
 function callTable(params)
   local keys = params[1] or {}
-  local arg = params[2] or nil
-  local var = _G
+  local arg  = params[2] or nil
+  local var  = _G
   for _, key in ipairs(keys) do
     var = var[key]
     if type(var) ~= "table" then break end
