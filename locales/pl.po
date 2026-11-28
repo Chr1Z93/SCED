@@ -404,23 +404,23 @@ msgstr "Pełny"
 
 # Option: Token Stats Reset Mode
 msgid "OP_tokenStatsResetMode"
-msgstr "Token Stats Reset Mode"
+msgstr "Tryb resetowania statystyk żetonów"
 
 # Tooltip: Token Stats Reset Mode
 msgid "OP_tokenStatsResetMode_tooltip"
-msgstr "Controls when chaos token stats are reset."
+msgstr "Określa, kiedy resetowane są statystyki żetonów chaosu."
 
 # Dropdown Option: Token Stats Reset Mode 1
 msgid "OP_tokenStatsResetMode_session"
-msgstr "Per Session"
+msgstr "Na sesję"
 
 # Dropdown Option: Token Stats Reset Mode 2
 msgid "OP_tokenStatsResetMode_scenario"
-msgstr "Per Scenario"
+msgstr "Na scenariusz"
 
 # Dropdown Option: Token Stats Reset Mode 3
 msgid "OP_tokenStatsResetMode_never"
-msgstr "Never"
+msgstr "Nigdy"
 
 # Button: Defaults
 msgid "OP_button_defaults"
@@ -479,14 +479,14 @@ msgstr "Pobierz"
 
 msgid "DW_arkhambuild_tooltip"
 msgstr ""
-"arkham.build - linked: This content can be\n"
-"automatically loaded when used in decks."
+"arkham.build — połączone: ta zawartość może być\n"
+"automatycznie wczytywana podczas używania w talii."
 
 msgid "DW_scenarios"
-msgstr "Scenarios"
+msgstr "Scenariusze"
 
 msgid "DW_by"
-msgstr "by"
+msgstr "autorstwa"
 
 # Play Area Gallery: Title
 msgid "PAG_title"
@@ -516,7 +516,7 @@ msgstr "Inne"
 
 # Bottom Bar: Tooltips
 msgid "BB_togglePhaseTracker_tooltip"
-msgstr "Phase Tracker"
+msgstr "Śledzenie faz"
 
 msgid "BB_toggleActionTracker_tooltip"
 msgstr "Wskaźnik Akcji"
@@ -567,8 +567,8 @@ msgstr "Zajmij \"Czerwone\" miejsce"
 
 msgid "NO_claim+tooltip"
 msgstr ""
-"Clicking this seat in the Navigation Overlay\n"
-"will now only swap the playercolor for you."
+"Kliknięcie tego miejsca w nakładce nawigacyjnej\n"
+"spowoduje teraz zamianę koloru gracza tylko dla ciebie."
 
 msgid "NO_load_defaults"
 msgstr "Ust. domyślne"
@@ -599,22 +599,22 @@ msgid "CT_tokens_drawn_text"
 msgstr "Wylosowane żetony"
 
 msgid "CT_scope_label"
-msgstr "Scope:"
+msgstr "Zakres:"
 
 msgid "CT_scope_overall"
-msgstr "Overall"
+msgstr "Ogólnie"
 
 msgid "CT_filter_tokens_in_bag"
-msgstr "Tokens In Bag"
+msgstr "Żetony w woreczku"
 
 msgid "CT_filter_drawn_tokens"
-msgstr "Drawn Tokens"
+msgstr "Wylosowane żetony"
 
 msgid "CT_filter_all_tokens"
-msgstr "All Tokens"
+msgstr "Wszystkie żetony"
 
 msgid "CT_button_export"
-msgstr "Export Stats"
+msgstr "Eksportuj statystyki"
 
 # Clean Up Helper: Options
 msgid "CUH_title"
@@ -645,7 +645,7 @@ msgstr "Kontroluje, czy wszystkie narysowane linie mają zostać usunięte."
 
 # Cards
 msgid "CARD_BorrowedTime_remove_text"
-msgstr "Remove Clicks"
+msgstr "Usuń kliknięcia"
 
 # Cards
 msgid "CARD_DarkHorse_text"
@@ -675,7 +675,7 @@ msgid "CARD_TheRedClock_place_text"
 msgstr "Umieść"
 
 msgid "CARD_StartingReminder_text"
-msgstr "Search Starting Cards"
+msgstr "Wyszukaj karty początkowe"
 
 # Playermat: Option Panel
 msgid "PM_title_text"
@@ -753,8 +753,8 @@ msgstr "Odrzuć / ➜"
 
 msgid "PMB_discardMove_button+tooltiptext"
 msgstr ""
-"Right-click to move\n"
-"card to threat area"
+"Kliknij prawym przyciskiem, aby przenieść\n"
+"kartę na strefę zagrożenia"
 
 msgid "PMB_discard_button"
 msgstr "Odrzuć"
@@ -763,7 +763,7 @@ msgid "PMB_discard1_button"
 msgstr "Odrzuć 1"
 
 msgid "PMB_discard1_button+tooltiptext"
-msgstr "Discard one random card from hand (hidden cards are excluded)"
+msgstr "Odrzuć jedną losową kartę z ręki (ukryte karty są wykluczone)"
 
 msgid "PMB_draw1_button"
 msgstr "Dobierz 1"
@@ -772,7 +772,8 @@ msgid "PMB_upkeep_button"
 msgstr "Utrzymanie"
 
 msgid "PMB_upkeep_button+tooltiptext"
-msgstr "Right-click to skip resource gain and card draw"
+msgstr ""
+"Kliknij prawym przyciskiem, aby pominąć zdobycie zasobów i dobranie karty"
 
 # Mythos Area
 msgid "MA_reshuffleEncounterDeck_text"
@@ -786,36 +787,37 @@ msgstr "Umieść na planszach graczy"
 
 # Search Assistant
 msgid "SA_hand_top_text"
-msgstr "← Top"
+msgstr "← Góra"
 
 msgid "SA_hand_bottom_text"
-msgstr "Bottom →"
+msgstr "Dół →"
 
 msgid "SA_hand_shuffle_text"
-msgstr "Shuffle In"
+msgstr "Wtasuj do talii"
 
 msgid "SA_hand_keep_text"
-msgstr "Keep Order"
+msgstr "Zachowaj kolejność"
 
 msgid "SA_broadcast_missingDeck"
-msgstr "{owner} draw deck could not be found!"
+msgstr "Nie znaleziono talii dobierania {owner}!"
 
 msgid "SA_broadcast_noStarting"
-msgstr "Your deck does not contain any starting cards."
+msgstr "Twoja talia nie zawiera kart początkowych."
 
 msgid "SA_broadcast_chooseStarting"
 msgstr ""
-"Choose one card among the starting cards that were added by this to your "
-"hand and return the others to your deck."
+"Wybierz jedną kartę spośród kart początkowych dodanych do ręki i odłóż "
+"pozostałe z powrotem do talii."
 
 msgid "SA_broadcast_startingFeedback"
-msgstr "Starting: Added {cardName} to the hand."
+msgstr "Start: dodano {cardName} do ręki."
 
 msgid "SA_broadcast_errorBlack"
-msgstr "This does not work when playing as black."
+msgstr "Nie działa to podczas gry czarnym."
 
 msgid "SA_broadcast_errorHarbinger"
-msgstr "The Harbinger is on top of your deck, searching isn't allowed."
+msgstr ""
+"Zapowiedź znajduje się na wierzchu talii; wyszukiwanie jest niedozwolone."
 
 # Clue Spending Menu
 msgid "CS_title"
@@ -844,7 +846,7 @@ msgid "ClueRequirement"
 msgstr "Wprowadz liczbę wskazówek do wydania (i = na badacza):"
 
 msgid "SetupAlreadyRunning"
-msgstr "Setup already running. Do you want to restart it?"
+msgstr "Przygotowanie już trwa. Czy chcesz rozpocząć ponownie?"
 
 # Tour
 msgid "TOUR_Roland_introduction"

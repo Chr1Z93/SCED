@@ -34,13 +34,11 @@ msgstr ""
 
 # Option: set default difficulty to Hard/Expert
 msgid "OP_defaultHardExpert"
-msgstr "Set difficulty to Hard/Expert"
+msgstr "난이도를 어려움/전문가로 설정"
 
 # Tooltip: set default difficulty to Hard/Expert
 msgid "OP_defaultHardExpert_tooltip"
-msgstr ""
-"Set the scenario reference card\n"
-"to Hard/Expert by default."
+msgstr "시나리오 참조 카드의 기본 난이도를 어려움/전문가로 설정합니다."
 
 # Option: splash scenario name on setup
 msgid "OP_showTitleSplash"
@@ -394,23 +392,23 @@ msgstr "기본/누적 확률"
 
 # Option: Token Stats Reset Mode
 msgid "OP_tokenStatsResetMode"
-msgstr "Token Stats Reset Mode"
+msgstr "혼돈 토큰 통계 초기화 모드"
 
 # Tooltip: Token Stats Reset Mode
 msgid "OP_tokenStatsResetMode_tooltip"
-msgstr "Controls when chaos token stats are reset."
+msgstr "혼돈 토큰 통계를 언제 초기화할지 설정합니다."
 
 # Dropdown Option: Token Stats Reset Mode 1
 msgid "OP_tokenStatsResetMode_session"
-msgstr "Per Session"
+msgstr "세션마다"
 
 # Dropdown Option: Token Stats Reset Mode 2
 msgid "OP_tokenStatsResetMode_scenario"
-msgstr "Per Scenario"
+msgstr "시나리오마다"
 
 # Dropdown Option: Token Stats Reset Mode 3
 msgid "OP_tokenStatsResetMode_never"
-msgstr "Never"
+msgstr "초기화하지 않음"
 
 # Button: Defaults
 msgid "OP_button_defaults"
@@ -507,7 +505,7 @@ msgstr "다른 이미지"
 
 # Bottom Bar: Tooltips
 msgid "BB_togglePhaseTracker_tooltip"
-msgstr "Phase Tracker"
+msgstr "단계 추적기"
 
 msgid "BB_toggleActionTracker_tooltip"
 msgstr "행동 추적기"
@@ -590,22 +588,22 @@ msgid "CT_tokens_drawn_text"
 msgstr "뽑은 토큰"
 
 msgid "CT_scope_label"
-msgstr "Scope:"
+msgstr "범위:"
 
 msgid "CT_scope_overall"
-msgstr "Overall"
+msgstr "전체"
 
 msgid "CT_filter_tokens_in_bag"
-msgstr "Tokens In Bag"
+msgstr "주머니 속 토큰"
 
 msgid "CT_filter_drawn_tokens"
-msgstr "Drawn Tokens"
+msgstr "뽑힌 토큰"
 
 msgid "CT_filter_all_tokens"
-msgstr "All Tokens"
+msgstr "모든 토큰"
 
 msgid "CT_button_export"
-msgstr "Export Stats"
+msgstr "통계 내보내기"
 
 # Clean Up Helper: Options
 msgid "CUH_title"
@@ -662,7 +660,7 @@ msgid "CARD_TheRedClock_place_text"
 msgstr "놓기"
 
 msgid "CARD_StartingReminder_text"
-msgstr "Search Starting Cards"
+msgstr "시작 카드 찾기"
 
 # Playermat: Option Panel
 msgid "PM_title_text"
@@ -771,36 +769,34 @@ msgstr "플레이어 매트에 복사"
 
 # Search Assistant
 msgid "SA_hand_top_text"
-msgstr "← Top"
+msgstr "← 위"
 
 msgid "SA_hand_bottom_text"
-msgstr "Bottom →"
+msgstr "아래 →"
 
 msgid "SA_hand_shuffle_text"
-msgstr "Shuffle In"
+msgstr "덱에 섞기"
 
 msgid "SA_hand_keep_text"
-msgstr "Keep Order"
+msgstr "순서 유지"
 
 msgid "SA_broadcast_missingDeck"
-msgstr "{owner} draw deck could not be found!"
+msgstr "{owner}의 뽑기 덱을 찾을 수 없습니다!"
 
 msgid "SA_broadcast_noStarting"
-msgstr "Your deck does not contain any starting cards."
+msgstr "덱에 시작 카드가 없습니다."
 
 msgid "SA_broadcast_chooseStarting"
-msgstr ""
-"Choose one card among the starting cards that were added by this to your "
-"hand and return the others to your deck."
+msgstr "손에 추가된 시작 카드 중 한 장을 선택하고 나머지는 덱으로 되돌리세요."
 
 msgid "SA_broadcast_startingFeedback"
-msgstr "Starting: Added {cardName} to the hand."
+msgstr "시작: {cardName}을(를) 손에 추가했습니다."
 
 msgid "SA_broadcast_errorBlack"
-msgstr "This does not work when playing as black."
+msgstr "검은색으로 플레이할 때는 작동하지 않습니다."
 
 msgid "SA_broadcast_errorHarbinger"
-msgstr "The Harbinger is on top of your deck, searching isn't allowed."
+msgstr "선구자가 덱 맨 위에 있어 찾기를 사용할 수 없습니다."
 
 # Clue Spending Menu
 msgid "CS_title"
@@ -829,7 +825,7 @@ msgid "ClueRequirement"
 msgstr "소모할 단서 갯수를 입력해 주세요 (i = 조사자당):"
 
 msgid "SetupAlreadyRunning"
-msgstr "Setup already running. Do you want to restart it?"
+msgstr "준비가 이미 진행 중입니다. 다시 시작하시겠습니까?"
 
 # Tour
 msgid "TOUR_Roland_introduction"

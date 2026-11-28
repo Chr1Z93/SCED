@@ -392,23 +392,23 @@ msgstr "完整"
 
 # Option: Token Stats Reset Mode
 msgid "OP_tokenStatsResetMode"
-msgstr "Token Stats Reset Mode"
+msgstr "混亂標記統計重置模式"
 
 # Tooltip: Token Stats Reset Mode
 msgid "OP_tokenStatsResetMode_tooltip"
-msgstr "Controls when chaos token stats are reset."
+msgstr "控制何時重置混亂標記統計。"
 
 # Dropdown Option: Token Stats Reset Mode 1
 msgid "OP_tokenStatsResetMode_session"
-msgstr "Per Session"
+msgstr "每局遊戲"
 
 # Dropdown Option: Token Stats Reset Mode 2
 msgid "OP_tokenStatsResetMode_scenario"
-msgstr "Per Scenario"
+msgstr "每個冒險"
 
 # Dropdown Option: Token Stats Reset Mode 3
 msgid "OP_tokenStatsResetMode_never"
-msgstr "Never"
+msgstr "從不"
 
 # Button: Defaults
 msgid "OP_button_defaults"
@@ -466,15 +466,13 @@ msgid "DW_download_button"
 msgstr "下載"
 
 msgid "DW_arkhambuild_tooltip"
-msgstr ""
-"arkham.build - linked: This content can be\n"
-"automatically loaded when used in decks."
+msgstr "arkham.build - 已連結：此內容在牌組中使用時可自動載入。"
 
 msgid "DW_scenarios"
-msgstr "Scenarios"
+msgstr "冒險"
 
 msgid "DW_by"
-msgstr "by"
+msgstr "作者"
 
 # Play Area Gallery: Title
 msgid "PAG_title"
@@ -555,8 +553,8 @@ msgstr "佔用「紅色」座位"
 
 msgid "NO_claim+tooltip"
 msgstr ""
-"Clicking this seat in the Navigation Overlay\n"
-"will now only swap the playercolor for you."
+"在導航面板中點擊此座位\n"
+"現在只會為你切換玩家顏色。"
 
 msgid "NO_load_defaults"
 msgstr "載入預設"
@@ -587,22 +585,22 @@ msgid "CT_tokens_drawn_text"
 msgstr "已抽取標記"
 
 msgid "CT_scope_label"
-msgstr "Scope:"
+msgstr "範圍："
 
 msgid "CT_scope_overall"
-msgstr "Overall"
+msgstr "總體"
 
 msgid "CT_filter_tokens_in_bag"
-msgstr "Tokens In Bag"
+msgstr "袋中標記"
 
 msgid "CT_filter_drawn_tokens"
-msgstr "Drawn Tokens"
+msgstr "抽出的標記"
 
 msgid "CT_filter_all_tokens"
-msgstr "All Tokens"
+msgstr "所有標記"
 
 msgid "CT_button_export"
-msgstr "Export Stats"
+msgstr "匯出統計"
 
 # Clean Up Helper: Options
 msgid "CUH_title"
@@ -630,7 +628,7 @@ msgstr "控制是否要清除所有的繪製的綫條。"
 
 # Cards
 msgid "CARD_BorrowedTime_remove_text"
-msgstr "Remove Clicks"
+msgstr "移除點擊次數"
 
 msgid "CARD_DarkHorse_text"
 msgstr "☐ 不獲得資源"
@@ -659,7 +657,7 @@ msgid "CARD_TheRedClock_place_text"
 msgstr "放置"
 
 msgid "CARD_StartingReminder_text"
-msgstr "Search Starting Cards"
+msgstr "搜尋起始卡牌"
 
 # Playermat: Option Panel
 msgid "PM_title_text"
@@ -768,36 +766,34 @@ msgstr "複製至玩家桌墊"
 
 # Search Assistant
 msgid "SA_hand_top_text"
-msgstr "← Top"
+msgstr "← 頂部"
 
 msgid "SA_hand_bottom_text"
-msgstr "Bottom →"
+msgstr "底部 →"
 
 msgid "SA_hand_shuffle_text"
-msgstr "Shuffle In"
+msgstr "洗入牌堆"
 
 msgid "SA_hand_keep_text"
-msgstr "Keep Order"
+msgstr "保持順序"
 
 msgid "SA_broadcast_missingDeck"
-msgstr "{owner} draw deck could not be found!"
+msgstr "找不到 {owner} 的抽牌堆！"
 
 msgid "SA_broadcast_noStarting"
-msgstr "Your deck does not contain any starting cards."
+msgstr "你的牌組中沒有起始卡牌。"
 
 msgid "SA_broadcast_chooseStarting"
-msgstr ""
-"Choose one card among the starting cards that were added by this to your "
-"hand and return the others to your deck."
+msgstr "從因此效果加入手牌的起始卡牌中選擇一張，將其餘卡牌放回牌組。"
 
 msgid "SA_broadcast_startingFeedback"
-msgstr "Starting: Added {cardName} to the hand."
+msgstr "起始：已將 {cardName} 加入手牌。"
 
 msgid "SA_broadcast_errorBlack"
-msgstr "This does not work when playing as black."
+msgstr "扮演黑色時此操作無效。"
 
 msgid "SA_broadcast_errorHarbinger"
-msgstr "The Harbinger is on top of your deck, searching isn't allowed."
+msgstr "預兆者在牌堆頂，不能進行搜尋。"
 
 # Clue Spending Menu
 msgid "CS_title"
@@ -826,7 +822,7 @@ msgid "ClueRequirement"
 msgstr "輸入要花費的線索數量（i = 每位調查員）："
 
 msgid "SetupAlreadyRunning"
-msgstr "Setup already running. Do you want to restart it?"
+msgstr "準備已經在進行中。是否重新開始？"
 
 # Tour
 msgid "TOUR_Roland_introduction"

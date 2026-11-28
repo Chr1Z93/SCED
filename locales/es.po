@@ -404,23 +404,23 @@ msgstr "Completo"
 
 # Option: Token Stats Reset Mode
 msgid "OP_tokenStatsResetMode"
-msgstr "Token Stats Reset Mode"
+msgstr "Modo de reinicio de estadísticas de fichas"
 
 # Tooltip: Token Stats Reset Mode
 msgid "OP_tokenStatsResetMode_tooltip"
-msgstr "Controls when chaos token stats are reset."
+msgstr "Controla cuándo se reinician las estadísticas de las fichas de caos."
 
 # Dropdown Option: Token Stats Reset Mode 1
 msgid "OP_tokenStatsResetMode_session"
-msgstr "Per Session"
+msgstr "Por sesión"
 
 # Dropdown Option: Token Stats Reset Mode 2
 msgid "OP_tokenStatsResetMode_scenario"
-msgstr "Per Scenario"
+msgstr "Por escenario"
 
 # Dropdown Option: Token Stats Reset Mode 3
 msgid "OP_tokenStatsResetMode_never"
-msgstr "Never"
+msgstr "Nunca"
 
 # Button: Defaults
 msgid "OP_button_defaults"
@@ -599,22 +599,22 @@ msgid "CT_tokens_drawn_text"
 msgstr "Fichas extraídas"
 
 msgid "CT_scope_label"
-msgstr "Scope:"
+msgstr "Ámbito:"
 
 msgid "CT_scope_overall"
-msgstr "Overall"
+msgstr "General"
 
 msgid "CT_filter_tokens_in_bag"
-msgstr "Tokens In Bag"
+msgstr "Fichas en la bolsa"
 
 msgid "CT_filter_drawn_tokens"
-msgstr "Drawn Tokens"
+msgstr "Fichas robadas"
 
 msgid "CT_filter_all_tokens"
-msgstr "All Tokens"
+msgstr "Todas las fichas"
 
 msgid "CT_button_export"
-msgstr "Export Stats"
+msgstr "Exportar estadísticas"
 
 # Clean Up Helper: Options
 msgid "CUH_title"
@@ -785,36 +785,36 @@ msgstr "Copiar a los tapetes de jugador"
 
 # Search Assistant
 msgid "SA_hand_top_text"
-msgstr "← Top"
+msgstr "← Arriba"
 
 msgid "SA_hand_bottom_text"
-msgstr "Bottom →"
+msgstr "Abajo →"
 
 msgid "SA_hand_shuffle_text"
-msgstr "Shuffle In"
+msgstr "Añadir al mazo"
 
 msgid "SA_hand_keep_text"
-msgstr "Keep Order"
+msgstr "Conservar el orden"
 
 msgid "SA_broadcast_missingDeck"
-msgstr "{owner} draw deck could not be found!"
+msgstr "¡No se encontró el mazo de robo de {owner}!"
 
 msgid "SA_broadcast_noStarting"
-msgstr "Your deck does not contain any starting cards."
+msgstr "Tu mazo no contiene cartas iniciales."
 
 msgid "SA_broadcast_chooseStarting"
 msgstr ""
-"Choose one card among the starting cards that were added by this to your "
-"hand and return the others to your deck."
+"Elige una carta entre las cartas iniciales que se añadieron a tu mano y "
+"devuelve las demás a tu mazo."
 
 msgid "SA_broadcast_startingFeedback"
-msgstr "Starting: Added {cardName} to the hand."
+msgstr "Inicio: Se añadió {cardName} a la mano."
 
 msgid "SA_broadcast_errorBlack"
-msgstr "This does not work when playing as black."
+msgstr "Esto no funciona jugando como negro."
 
 msgid "SA_broadcast_errorHarbinger"
-msgstr "The Harbinger is on top of your deck, searching isn't allowed."
+msgstr "El Presagio está encima de tu mazo; no está permitido buscar."
 
 # Clue Spending Menu
 msgid "CS_title"
@@ -843,7 +843,7 @@ msgid "ClueRequirement"
 msgstr "Indica el número de pistas a gastar (i = por investigador):"
 
 msgid "SetupAlreadyRunning"
-msgstr "Setup already running. Do you want to restart it?"
+msgstr "La preparación ya está en curso. ¿Quieres reiniciar?"
 
 # Tour
 msgid "TOUR_Roland_introduction"

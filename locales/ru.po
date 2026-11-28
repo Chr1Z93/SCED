@@ -403,23 +403,23 @@ msgstr "Полный"
 
 # Option: Token Stats Reset Mode
 msgid "OP_tokenStatsResetMode"
-msgstr "Token Stats Reset Mode"
+msgstr "Режим сброса статистики жетонов"
 
 # Tooltip: Token Stats Reset Mode
 msgid "OP_tokenStatsResetMode_tooltip"
-msgstr "Controls when chaos token stats are reset."
+msgstr "Определяет, когда сбрасывается статистика жетонов хаоса."
 
 # Dropdown Option: Token Stats Reset Mode 1
 msgid "OP_tokenStatsResetMode_session"
-msgstr "Per Session"
+msgstr "За сеанс"
 
 # Dropdown Option: Token Stats Reset Mode 2
 msgid "OP_tokenStatsResetMode_scenario"
-msgstr "Per Scenario"
+msgstr "За сценарий"
 
 # Dropdown Option: Token Stats Reset Mode 3
 msgid "OP_tokenStatsResetMode_never"
-msgstr "Never"
+msgstr "Никогда"
 
 # Button: Defaults
 msgid "OP_button_defaults"
@@ -515,7 +515,7 @@ msgstr "Другие изображения"
 
 # Bottom Bar: Tooltips
 msgid "BB_togglePhaseTracker_tooltip"
-msgstr "Phase Tracker"
+msgstr "Трекер фаз"
 
 msgid "BB_toggleActionTracker_tooltip"
 msgstr "Трекер действий"
@@ -598,22 +598,22 @@ msgid "CT_tokens_drawn_text"
 msgstr "Вытянутые жетоны"
 
 msgid "CT_scope_label"
-msgstr "Scope:"
+msgstr "Область:"
 
 msgid "CT_scope_overall"
-msgstr "Overall"
+msgstr "Общая"
 
 msgid "CT_filter_tokens_in_bag"
-msgstr "Tokens In Bag"
+msgstr "Жетоны в мешке"
 
 msgid "CT_filter_drawn_tokens"
-msgstr "Drawn Tokens"
+msgstr "Вытянутые жетоны"
 
 msgid "CT_filter_all_tokens"
-msgstr "All Tokens"
+msgstr "Все жетоны"
 
 msgid "CT_button_export"
-msgstr "Export Stats"
+msgstr "Экспортировать статистику"
 
 # Clean Up Helper: Options
 msgid "CUH_title"
@@ -673,7 +673,7 @@ msgid "CARD_TheRedClock_place_text"
 msgstr "Положить"
 
 msgid "CARD_StartingReminder_text"
-msgstr "Search Starting Cards"
+msgstr "Искать стартовые карты"
 
 # Playermat: Option Panel
 msgid "PM_title_text"
@@ -784,36 +784,36 @@ msgstr "Скопировать на планшеты игроков"
 
 # Search Assistant
 msgid "SA_hand_top_text"
-msgstr "← Top"
+msgstr "← Вверх"
 
 msgid "SA_hand_bottom_text"
-msgstr "Bottom →"
+msgstr "Вниз →"
 
 msgid "SA_hand_shuffle_text"
-msgstr "Shuffle In"
+msgstr "Замешать"
 
 msgid "SA_hand_keep_text"
-msgstr "Keep Order"
+msgstr "Сохранить порядок"
 
 msgid "SA_broadcast_missingDeck"
-msgstr "{owner} draw deck could not be found!"
+msgstr "Колода {owner} для добора не найдена!"
 
 msgid "SA_broadcast_noStarting"
-msgstr "Your deck does not contain any starting cards."
+msgstr "В вашей колоде нет стартовых карт."
 
 msgid "SA_broadcast_chooseStarting"
 msgstr ""
-"Choose one card among the starting cards that were added by this to your "
-"hand and return the others to your deck."
+"Выберите одну из стартовых карт, добавленных в руку, и верните остальные в "
+"колоду."
 
 msgid "SA_broadcast_startingFeedback"
-msgstr "Starting: Added {cardName} to the hand."
+msgstr "Старт: {cardName} добавлена в руку."
 
 msgid "SA_broadcast_errorBlack"
-msgstr "This does not work when playing as black."
+msgstr "Это не работает, когда вы играете за чёрного."
 
 msgid "SA_broadcast_errorHarbinger"
-msgstr "The Harbinger is on top of your deck, searching isn't allowed."
+msgstr "Предвестник лежит сверху вашей колоды; поиск запрещён."
 
 # Clue Spending Menu
 msgid "CS_title"
@@ -842,7 +842,7 @@ msgid "ClueRequirement"
 msgstr "Введите кол-во улик, которые хотите потратить (i = за сыщика):"
 
 msgid "SetupAlreadyRunning"
-msgstr "Setup already running. Do you want to restart it?"
+msgstr "Подготовка уже запущена. Начать заново?"
 
 # Tour
 msgid "TOUR_Roland_introduction"

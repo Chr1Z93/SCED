@@ -403,23 +403,23 @@ msgstr "Completo"
 
 # Option: Token Stats Reset Mode
 msgid "OP_tokenStatsResetMode"
-msgstr "Token Stats Reset Mode"
+msgstr "Modo de redefinição das estatísticas de fichas"
 
 # Tooltip: Token Stats Reset Mode
 msgid "OP_tokenStatsResetMode_tooltip"
-msgstr "Controls when chaos token stats are reset."
+msgstr "Controla quando as estatísticas das fichas de caos são redefinidas."
 
 # Dropdown Option: Token Stats Reset Mode 1
 msgid "OP_tokenStatsResetMode_session"
-msgstr "Per Session"
+msgstr "Por sessão"
 
 # Dropdown Option: Token Stats Reset Mode 2
 msgid "OP_tokenStatsResetMode_scenario"
-msgstr "Per Scenario"
+msgstr "Por cenário"
 
 # Dropdown Option: Token Stats Reset Mode 3
 msgid "OP_tokenStatsResetMode_never"
-msgstr "Never"
+msgstr "Nunca"
 
 # Button: Defaults
 msgid "OP_button_defaults"
@@ -456,7 +456,7 @@ msgid "DW_tab5"
 msgstr "Cartas de Jogador Feitas por Fãs"
 
 msgid "DW_tab6"
-msgstr "Language Packs"
+msgstr "Pacotes de idiomas"
 
 # Download Window: Buttons
 msgid "DW_downloadAll"
@@ -515,7 +515,7 @@ msgstr "Outras Imagens"
 
 # Bottom Bar: Tooltips
 msgid "BB_togglePhaseTracker_tooltip"
-msgstr "Phase Tracker"
+msgstr "Rastreador de fases"
 
 msgid "BB_toggleActionTracker_tooltip"
 msgstr "Rastreador de Ações"
@@ -598,22 +598,22 @@ msgid "CT_tokens_drawn_text"
 msgstr "Fichas sorteadas"
 
 msgid "CT_scope_label"
-msgstr "Scope:"
+msgstr "Escopo:"
 
 msgid "CT_scope_overall"
-msgstr "Overall"
+msgstr "Geral"
 
 msgid "CT_filter_tokens_in_bag"
-msgstr "Tokens In Bag"
+msgstr "Fichas na bolsa"
 
 msgid "CT_filter_drawn_tokens"
-msgstr "Drawn Tokens"
+msgstr "Fichas retiradas"
 
 msgid "CT_filter_all_tokens"
-msgstr "All Tokens"
+msgstr "Todas as fichas"
 
 msgid "CT_button_export"
-msgstr "Export Stats"
+msgstr "Exportar estatísticas"
 
 # Clean Up Helper: Options
 msgid "CUH_title"
@@ -784,36 +784,36 @@ msgstr "Copiar para Tabuleiros do Jogador"
 
 # Search Assistant
 msgid "SA_hand_top_text"
-msgstr "← Top"
+msgstr "← Superior"
 
 msgid "SA_hand_bottom_text"
-msgstr "Bottom →"
+msgstr "Inferior →"
 
 msgid "SA_hand_shuffle_text"
-msgstr "Shuffle In"
+msgstr "Embaralhar no maço"
 
 msgid "SA_hand_keep_text"
-msgstr "Keep Order"
+msgstr "Manter a ordem"
 
 msgid "SA_broadcast_missingDeck"
-msgstr "{owner} draw deck could not be found!"
+msgstr "Não foi possível encontrar o baralho de compra de {owner}!"
 
 msgid "SA_broadcast_noStarting"
-msgstr "Your deck does not contain any starting cards."
+msgstr "Seu baralho não contém cartas iniciais."
 
 msgid "SA_broadcast_chooseStarting"
 msgstr ""
-"Choose one card among the starting cards that were added by this to your "
-"hand and return the others to your deck."
+"Escolha uma carta entre as cartas iniciais adicionadas à sua mão e devolva "
+"as outras ao seu baralho."
 
 msgid "SA_broadcast_startingFeedback"
-msgstr "Starting: Added {cardName} to the hand."
+msgstr "Início: {cardName} foi adicionada à mão."
 
 msgid "SA_broadcast_errorBlack"
-msgstr "This does not work when playing as black."
+msgstr "Isso não funciona ao jogar como preto."
 
 msgid "SA_broadcast_errorHarbinger"
-msgstr "The Harbinger is on top of your deck, searching isn't allowed."
+msgstr "O Arauto está no topo do seu baralho; procurar não é permitido."
 
 # Clue Spending Menu
 msgid "CS_title"
@@ -842,7 +842,7 @@ msgid "ClueRequirement"
 msgstr "Digite a quantidade de pistas a gastar (i = por investigador):"
 
 msgid "SetupAlreadyRunning"
-msgstr "Setup already running. Do you want to restart it?"
+msgstr "A preparação já está em execução. Deseja reiniciar?"
 
 # Tour
 msgid "TOUR_Roland_introduction"

@@ -407,23 +407,24 @@ msgstr "Complet"
 
 # Option: Token Stats Reset Mode
 msgid "OP_tokenStatsResetMode"
-msgstr "Token Stats Reset Mode"
+msgstr "Mode de réinitialisation des statistiques des jetons"
 
 # Tooltip: Token Stats Reset Mode
 msgid "OP_tokenStatsResetMode_tooltip"
-msgstr "Controls when chaos token stats are reset."
+msgstr ""
+"Contrôle quand les statistiques des jetons de chaos sont réinitialisées."
 
 # Dropdown Option: Token Stats Reset Mode 1
 msgid "OP_tokenStatsResetMode_session"
-msgstr "Per Session"
+msgstr "Par session"
 
 # Dropdown Option: Token Stats Reset Mode 2
 msgid "OP_tokenStatsResetMode_scenario"
-msgstr "Per Scenario"
+msgstr "Par scénario"
 
 # Dropdown Option: Token Stats Reset Mode 3
 msgid "OP_tokenStatsResetMode_never"
-msgstr "Never"
+msgstr "Jamais"
 
 # Button: Defaults
 msgid "OP_button_defaults"
@@ -519,7 +520,7 @@ msgstr "Autres Images"
 
 # Bottom Bar: Tooltips
 msgid "BB_togglePhaseTracker_tooltip"
-msgstr "Phase Tracker"
+msgstr "Suivi des phases"
 
 msgid "BB_toggleActionTracker_tooltip"
 msgstr "Compteur d'actions"
@@ -602,22 +603,22 @@ msgid "CT_tokens_drawn_text"
 msgstr "Jetons tirés"
 
 msgid "CT_scope_label"
-msgstr "Scope:"
+msgstr "Portée:"
 
 msgid "CT_scope_overall"
-msgstr "Overall"
+msgstr "Global"
 
 msgid "CT_filter_tokens_in_bag"
-msgstr "Tokens In Bag"
+msgstr "Jetons dans le sac"
 
 msgid "CT_filter_drawn_tokens"
-msgstr "Drawn Tokens"
+msgstr "Jetons tirés"
 
 msgid "CT_filter_all_tokens"
-msgstr "All Tokens"
+msgstr "Tous les jetons"
 
 msgid "CT_button_export"
-msgstr "Export Stats"
+msgstr "Exporter les statistiques"
 
 # Clean Up Helper: Options
 msgid "CUH_title"
@@ -677,7 +678,7 @@ msgid "CARD_TheRedClock_place_text"
 msgstr "Placer"
 
 msgid "CARD_StartingReminder_text"
-msgstr "Search Starting Cards"
+msgstr "Chercher les cartes de départ"
 
 # Playermat: Option Panel
 msgid "PM_title_text"
@@ -787,36 +788,38 @@ msgstr "Copier vers les plateaux joueur"
 
 # Search Assistant
 msgid "SA_hand_top_text"
-msgstr "← Top"
+msgstr "← Haut"
 
 msgid "SA_hand_bottom_text"
-msgstr "Bottom →"
+msgstr "Bas →"
 
 msgid "SA_hand_shuffle_text"
-msgstr "Shuffle In"
+msgstr "Mélanger dans le paquet"
 
 msgid "SA_hand_keep_text"
-msgstr "Keep Order"
+msgstr "Conserver l’ordre"
 
 msgid "SA_broadcast_missingDeck"
-msgstr "{owner} draw deck could not be found!"
+msgstr "Impossible de trouver le paquet de pioche de {owner} !"
 
 msgid "SA_broadcast_noStarting"
-msgstr "Your deck does not contain any starting cards."
+msgstr "Votre paquet ne contient aucune carte de départ."
 
 msgid "SA_broadcast_chooseStarting"
 msgstr ""
-"Choose one card among the starting cards that were added by this to your "
-"hand and return the others to your deck."
+"Choisissez une carte parmi les cartes de départ ajoutées à votre main et "
+"renvoyez les autres dans votre paquet."
 
 msgid "SA_broadcast_startingFeedback"
-msgstr "Starting: Added {cardName} to the hand."
+msgstr "Départ : {cardName} ajouté à la main."
 
 msgid "SA_broadcast_errorBlack"
-msgstr "This does not work when playing as black."
+msgstr "Cela ne fonctionne pas lorsque vous jouez en noir."
 
 msgid "SA_broadcast_errorHarbinger"
-msgstr "The Harbinger is on top of your deck, searching isn't allowed."
+msgstr ""
+"Le Présage est au sommet de votre paquet ; les recherches ne sont pas "
+"autorisées."
 
 # Clue Spending Menu
 msgid "CS_title"
@@ -845,7 +848,7 @@ msgid "ClueRequirement"
 msgstr "Entrer la quantité d'indices à dépenser (i = par investigateur):"
 
 msgid "SetupAlreadyRunning"
-msgstr "Setup already running. Do you want to restart it?"
+msgstr "La préparation est déjà en cours. Voulez-vous redémarrer ?"
 
 # Tour
 msgid "TOUR_Roland_introduction"
