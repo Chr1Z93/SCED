@@ -87,22 +87,43 @@ end
 function removeDreams(player)
   local dreamRemoved = false
   for _, snap in ipairs(self.getSnapPoints()) do
-    local pos    = self.positionToWorld(snap.position):setAt("y", self.getPosition().y + 0.5)
-    local card   = nil
-    local tokens = {}
+    local pos              = self.positionToWorld(snap.position):setAt("y", self.getPosition().y + 0.5)
+    local card             = nil
+    local dreamTokens      = {}
+    local clickableCounter = nil
 
     for _, obj in ipairs(SearchLib.inArea(pos, self.getRotation(), SearchLib.CARD_SIZE)) do
       if obj.type == "Card" then
         card = obj
       elseif obj ~= self and (obj.type == "Tile" or obj.type == "Generic") then
-        table.insert(tokens, obj)
+        local memo = obj.getMemo()
+        local name = string.lower(obj.getName())
+        if memo == "dream" or name == "dream" then
+          table.insert(dreamTokens, obj)
+        elseif memo == "resourceCounter" and name == "dream counter" then
+          clickableCounter = obj
+        end
       end
     end
 
-    if #tokens > 0 then
-      GlobalApi.discardObjects(tokens[1], owner)
+    local dreamCount = #dreamTokens
+    if clickableCounter then
+      dreamCount = clickableCounter.getVar("val")
+    end
+
+    if dreamCount > 0 then
+      if clickableCounter then
+        if dreamCount == 1 then
+          clickableCounter.destruct()
+        else
+          clickableCounter.call("modifyValue", -1)
+        end
+      else
+        GlobalApi.discardObjects(dreamTokens[1], owner)
+      end
+
       dreamRemoved = true
-      if #tokens == 1 and card.is_face_down then
+      if dreamCount == 1 and card.is_face_down then
         card.flip()
         currentlyFlipping[card] = true
         Wait.frames(function() currentlyFlipping[card] = nil end, 3)
