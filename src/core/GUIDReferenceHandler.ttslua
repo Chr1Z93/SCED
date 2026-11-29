@@ -94,7 +94,6 @@ local GuidReferences = {
     RulesReference           = "d99993",
     SoundCube                = "3c988f",
     StatTracker              = "766620",
-    TokenArranger            = "022907",
     TokenRemover             = "0a5a29",
     TokenSource              = "124381",
     TokenSpawnTracker        = "e3ffc9",
