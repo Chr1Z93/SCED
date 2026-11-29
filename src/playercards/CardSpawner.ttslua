@@ -129,17 +129,7 @@ do
       table.insert(dataList, spawnCard.data)
     end
 
-    if dataList[1].SidewaysCard then
-      rot = Vector(rot) - Vector(0, 90, 0)
-    end
-
     local deckData = DeckLib.generateDeckData(dataList, pos, rot)
-
-    -- handle sideways decks
-    if dataList[1].SidewaysCard then
-      deckData.SidewaysCard = true
-    end
-
     return spawnObjectData({ data = deckData, callback_function = callback })
   end
 
