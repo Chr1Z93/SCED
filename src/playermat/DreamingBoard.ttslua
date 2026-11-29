@@ -16,6 +16,111 @@ local collisionEnabled  = false
 local collisionTable    = {}
 local currentlyFlipping = {}
 
+------------------------------------------------------
+-- MARK: TTS Events
+------------------------------------------------------
+
+function onLoad()
+  createXmlAndSnaps()
+  owner = GUIDReferenceApi.getOwnerOfObject(self)
+  Wait.time(function() collisionEnabled = true end, 0.1)
+end
+
+function onCollisionEnter(collisionInfo)
+  local object = collisionInfo.collision_object
+  if not collisionEnabled or object.type ~= "Card" then return end
+
+  if collisionTable[object] ~= nil then return end
+  collisionTable[object] = true
+  Wait.frames(function() collisionTable[object] = nil end, 1)
+
+  local localZ = self.positionToLocal(object.getPosition()).z
+  if localZ < -0.55 or localZ > 0.25 then return end
+
+  object.setLock(true)
+  if next(object.getAttachments()) == nil then
+    handleDreamSpawning(object)
+  else
+    Wait.time(function() handleDreamSpawning(object) end, 1)
+  end
+
+  updateCellLabel(object, "enter")
+end
+
+function onCollisionExit(collisionInfo)
+  local object = collisionInfo.collision_object
+  if not collisionEnabled or object.type ~= "Card" then return end
+
+  if currentlyFlipping[object] then return end
+
+  local localZ = self.positionToLocal(object.getPosition()).z
+  if localZ < -0.55 or localZ > 0.25 then return end
+
+  updateCellLabel(object, "exit")
+end
+
+------------------------------------------------------
+-- MARK: Dreaming
+------------------------------------------------------
+
+function handleDreamSpawning(card)
+  if card == nil then return end
+  card.setLock(false)
+
+  local md = JSON.decode(card.getGMNotes()) or {}
+  if md.dreaming and card.is_face_down then
+    local foundDream = false
+    for _, token in ipairs(SearchLib.onObject(card, "isTileOrToken")) do
+      if token.getName() == "Dream" then
+        foundDream = true
+      else
+        GlobalApi.discardObjects(token, owner)
+      end
+    end
+
+    if not foundDream then
+      TokenManagerApi.spawnTokenGroup(card, "resource", md.dreaming, nil, "Dream")
+    end
+  end
+end
+
+function removeDreams(player)
+  local dreamRemoved = false
+  for _, snap in ipairs(self.getSnapPoints()) do
+    local pos    = self.positionToWorld(snap.position):setAt("y", self.getPosition().y + 0.5)
+    local card   = nil
+    local tokens = {}
+
+    for _, obj in ipairs(SearchLib.inArea(pos, self.getRotation(), SearchLib.CARD_SIZE)) do
+      if obj.type == "Card" then
+        card = obj
+      elseif obj ~= self and (obj.type == "Tile" or obj.type == "Generic") then
+        table.insert(tokens, obj)
+      end
+    end
+
+    if #tokens > 0 then
+      GlobalApi.discardObjects(tokens[1], owner)
+      dreamRemoved = true
+      if #tokens == 1 and card.is_face_down then
+        card.flip()
+        currentlyFlipping[card] = true
+        Wait.frames(function() currentlyFlipping[card] = nil end, 3)
+      end
+    end
+  end
+
+  if dreamRemoved then
+    broadcastToColor("Removed a dream from each dreaming card.", player.color, "Green")
+  else
+    broadcastToColor("Didn't find any dreams to remove.", player.color, "Orange")
+  end
+end
+
+------------------------------------------------------
+-- MARK: XML Creation
+------------------------------------------------------
+
 local function createCorner(x, y, rotation, color)
   return {
     tag = "Panel",
@@ -90,6 +195,10 @@ local function createGridCell(x, y, color, index)
 
   return { tag = "Panel", children = children }
 end
+
+------------------------------------------------------
+-- MARK: XML Applying
+------------------------------------------------------
 
 function createXmlAndSnaps()
   local children   = {
@@ -179,44 +288,9 @@ function createXmlAndSnaps()
   })
 end
 
-function onLoad()
-  createXmlAndSnaps()
-  owner = GUIDReferenceApi.getOwnerOfObject(self)
-  Wait.time(function() collisionEnabled = true end, 0.1)
-end
-
-function onCollisionEnter(collisionInfo)
-  local object = collisionInfo.collision_object
-  if not collisionEnabled or object.type ~= "Card" then return end
-
-  if collisionTable[object] ~= nil then return end
-  collisionTable[object] = true
-  Wait.frames(function() collisionTable[object] = nil end, 1)
-
-  local localZ = self.positionToLocal(object.getPosition()).z
-  if localZ < -0.55 or localZ > 0.25 then return end
-
-  object.setLock(true)
-  if next(object.getAttachments()) == nil then
-    handleDreamSpawning(object)
-  else
-    Wait.time(function() handleDreamSpawning(object) end, 1)
-  end
-
-  updateCellLabel(object, "enter")
-end
-
-function onCollisionExit(collisionInfo)
-  local object = collisionInfo.collision_object
-  if not collisionEnabled or object.type ~= "Card" then return end
-
-  if currentlyFlipping[object] then return end
-
-  local localZ = self.positionToLocal(object.getPosition()).z
-  if localZ < -0.55 or localZ > 0.25 then return end
-
-  updateCellLabel(object, "exit")
-end
+------------------------------------------------------
+-- MARK: XML Updating
+------------------------------------------------------
 
 function updateCellLabel(object, mode)
   -- figure out which spot this card was placed in
@@ -236,58 +310,4 @@ function updateCellLabel(object, mode)
     end
   end
   self.UI.setAttribute("dreamCardName" .. index, "text", mode == "enter" and object.getName() or "")
-end
-
-function handleDreamSpawning(card)
-  if card == nil then return end
-  card.setLock(false)
-
-  local md = JSON.decode(card.getGMNotes()) or {}
-  if md.dreaming and card.is_face_down then
-    local foundDream = false
-    for _, token in ipairs(SearchLib.onObject(card, "isTileOrToken")) do
-      if token.getName() == "Dream" then
-        foundDream = true
-      else
-        GlobalApi.discardObjects(token, owner)
-      end
-    end
-
-    if not foundDream then
-      TokenManagerApi.spawnTokenGroup(card, "resource", md.dreaming, nil, "Dream")
-    end
-  end
-end
-
-function removeDreams(player)
-  local dreamRemoved = false
-  for _, snap in ipairs(self.getSnapPoints()) do
-    local pos    = self.positionToWorld(snap.position):setAt("y", self.getPosition().y + 0.5)
-    local card   = nil
-    local tokens = {}
-
-    for _, obj in ipairs(SearchLib.inArea(pos, self.getRotation(), SearchLib.CARD_SIZE)) do
-      if obj.type == "Card" then
-        card = obj
-      elseif obj ~= self and (obj.type == "Tile" or obj.type == "Generic") then
-        table.insert(tokens, obj)
-      end
-    end
-
-    if #tokens > 0 then
-      GlobalApi.discardObjects(tokens[1], owner)
-      dreamRemoved = true
-      if #tokens == 1 and card.is_face_down then
-        card.flip()
-        currentlyFlipping[card] = true
-        Wait.frames(function() currentlyFlipping[card] = nil end, 3)
-      end
-    end
-  end
-
-  if dreamRemoved then
-    broadcastToColor("Removed a dream from each dreaming card.", player.color, "Green")
-  else
-    broadcastToColor("Didn't find any dreams to remove.", player.color, "Orange")
-  end
 end
