@@ -139,7 +139,11 @@ local VALID_MATCOLORS             = {
   Red    = true
 }
 
-local SEAL_TOKEN_PICKER_SLOTS     = 24
+-- config for the chaos token sealing picker
+local SEAL_PICKER_SLOTS           = 24
+local SEAL_PICKER_GRID_WIDTH      = 844
+local SEAL_PICKER_GRID_HEIGHT     = 552
+local SEAL_PICKER_GRID_SPACING    = 8
 
 -- track player-specific visibilities
 local actionTrackerVisibility     = {}
@@ -2321,26 +2325,28 @@ end
 
 local function createSealTokenPickerUI()
   local gridChildren = {}
-  for index = 1, SEAL_TOKEN_PICKER_SLOTS do
+  for index = 1, SEAL_PICKER_SLOTS do
     table.insert(gridChildren, {
-      tag = "VerticalLayout",
+      tag = "Panel",
       attributes = {
         id          = "sealTokenPicker_option" .. index,
         color       = "#242424",
         outline     = "#555555",
         outlineSize = "1 1",
-        padding     = "4 4 2 2",
-        spacing     = 2,
         onClick     = "onClick_sealTokenPickerOption"
       },
       children = {
         {
           tag = "Image",
           attributes = {
-            id              = "sealTokenPicker_image" .. index,
-            active          = false,
-            preferredHeight = 82,
-            raycastTarget   = false
+            id            = "sealTokenPicker_image" .. index,
+            active        = false,
+            width         = 96,
+            height        = 96,
+            ignoreLayout  = true,
+            rectAlignment = "UpperCenter",
+            offsetXY      = "0 -5",
+            raycastTarget = false
           }
         },
         {
@@ -2350,10 +2356,15 @@ local function createSealTokenPickerUI()
             active               = false,
             font                 = "font_teutonic-arkham",
             fontSize             = 16,
-            preferredHeight      = 28,
+            width                = 120,
+            height               = 24,
+            ignoreLayout         = true,
+            rectAlignment        = "LowerCenter",
+            offsetXY             = "0 3",
             resizeTextForBestFit = true,
             resizeTextMinSize    = 12,
             resizeTextMaxSize    = 16,
+            alignment            = "MiddleCenter",
             raycastTarget        = false
           }
         }
@@ -2367,7 +2378,7 @@ local function createSealTokenPickerUI()
       id                                   = "sealTokenPicker",
       active                               = false,
       color                                = "black",
-      height                               = 650,
+      height                               = 690,
       width                                = 900,
       padding                              = "12 12 12 12",
       spacing                              = 8,
@@ -2382,10 +2393,10 @@ local function createSealTokenPickerUI()
       {
         tag = "HorizontalLayout",
         attributes = {
-          height         = 40,
+          height         = 56,
           flexibleHeight = 0,
           color          = "black",
-          padding        = "5 5 0 0",
+          padding        = "0 0 0 0",
           spacing        = 8
         },
         children = {
@@ -2395,27 +2406,30 @@ local function createSealTokenPickerUI()
               font           = "font_teutonic-arkham",
               fontSize       = 24,
               alignment      = "MiddleLeft",
-              preferredWidth = 640
+              preferredWidth = 560
             },
             value = "Choose token to seal"
           },
           {
             tag = "Button",
             attributes = {
-              width   = 150,
-              height  = 32,
-              text    = "Undo last seal",
-              onClick = "onClick_releaseSealTokenPicker"
+              width    = 190,
+              height   = 48,
+              fontSize = 24,
+              text     = "Undo last seal",
+              onClick  = "onClick_releaseSealTokenPicker"
             }
           },
           {
             tag = "Button",
             attributes = {
-              width   = 40,
-              height  = 32,
-              icon    = "close",
-              tooltip = "Close",
-              onClick = "onClick_closeSealTokenPicker"
+              width    = 68,
+              height   = 56,
+              fontSize = 36,
+              color    = "#00000000",
+              icon     = "close",
+              tooltip  = "Close",
+              onClick  = "onClick_closeSealTokenPicker"
             }
           }
         }
@@ -2435,12 +2449,12 @@ local function createSealTokenPickerUI()
         tag = "GridLayout",
         attributes = {
           id              = "sealTokenPicker_grid",
-          width           = 844,
-          height          = 510,
+          width           = SEAL_PICKER_GRID_WIDTH,
+          height          = SEAL_PICKER_GRID_HEIGHT,
           flexibleHeight  = 1,
-          cellSize        = "130 120",
-          spacing         = "8 8",
-          childAlignment  = "MiddleCenter",
+          cellSize        = "132 132",
+          spacing         = SEAL_PICKER_GRID_SPACING .. " " .. SEAL_PICKER_GRID_SPACING,
+          childAlignment  = "UpperCenter",
           constraint      = "FixedColumnCount",
           constraintCount = 6
         },
@@ -2456,7 +2470,7 @@ local function closeSealTokenPicker()
 end
 
 local function setSealTokenPickerOptions(options)
-  for index = 1, SEAL_TOKEN_PICKER_SLOTS do
+  for index = 1, SEAL_PICKER_SLOTS do
     local optionName = options[index]
     local imageName  = optionName and ("token-" .. namesToIds[optionName])
     local active     = optionName ~= nil
@@ -2474,7 +2488,7 @@ function openSealTokenPicker(params)
   if #params.options == 0 then
     return false
   end
-  if #params.options > SEAL_TOKEN_PICKER_SLOTS then
+  if #params.options > SEAL_PICKER_SLOTS then
     return false
   end
   if getObjectFromGUID(params.cardGuid) == nil then
@@ -2499,7 +2513,7 @@ function updateSealTokenPickerOptions(params)
   if #params.options == 0 then
     closeSealTokenPicker()
     return
-  elseif #params.options > SEAL_TOKEN_PICKER_SLOTS then
+  elseif #params.options > SEAL_PICKER_SLOTS then
     return
   end
 
