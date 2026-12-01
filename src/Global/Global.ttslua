@@ -35,6 +35,7 @@ local Zones                       = require("playermat/Zones")
 -- wait ids for various functions
 local waitIds                     = {}
 local dynamicTokensPerCard        = {}
+local sealTokenPicker             = {}
 
 local chaosTokens                 = {}
 local chaosTokensLastMatGUID      = nil
@@ -136,6 +137,30 @@ local VALID_MATCOLORS             = {
   Orange = true,
   Green  = true,
   Red    = true
+}
+
+local SEAL_TOKEN_PICKER_SLOT_COUNT = 24
+local SEAL_TOKEN_PICKER_IMAGES     = {
+  ["Elder Sign"]  = "token-blue",
+  ["+1"]          = "token-p1",
+  ["0"]           = "token-0",
+  ["-1"]          = "token-m1",
+  ["-2"]          = "token-m2",
+  ["-3"]          = "token-m3",
+  ["-4"]          = "token-m4",
+  ["-5"]          = "token-m5",
+  ["-6"]          = "token-m6",
+  ["-7"]          = "token-m7",
+  ["-8"]          = "token-m8",
+  ["Skull"]       = "token-skull",
+  ["Cultist"]     = "token-cultist",
+  ["Tablet"]      = "token-tablet",
+  ["Elder Thing"] = "token-elder",
+  ["Auto-fail"]   = "token-red",
+  ["Bless"]       = "token-bless",
+  ["Curse"]       = "token-curse",
+  ["Frost"]       = "token-frost",
+  ["Blood"]       = "token-blood"
 }
 
 -- track player-specific visibilities
@@ -2314,6 +2339,97 @@ end
 
 function onClick_hideUi(_, windowId)
   UI.hide(windowId)
+end
+
+local function closeSealTokenPicker()
+  UI.setAttribute("sealTokenPicker", "active", false)
+  sealTokenPicker = {}
+end
+
+local function setSealTokenPickerOptions(options)
+  for index = 1, SEAL_TOKEN_PICKER_SLOT_COUNT do
+    local optionName = options[index]
+    local imageName = optionName and SEAL_TOKEN_PICKER_IMAGES[optionName]
+    local active = optionName ~= nil
+    local slotId = "sealTokenPicker_option" .. index
+
+    UI.setAttribute(slotId, "active", active)
+    UI.setAttribute("sealTokenPicker_image" .. index, "active", imageName ~= nil)
+    UI.setAttribute("sealTokenPicker_image" .. index, "image", imageName or "")
+    UI.setAttribute("sealTokenPicker_label" .. index, "active", active)
+    UI.setAttribute("sealTokenPicker_label" .. index, "text", optionName or "")
+  end
+end
+
+function openSealTokenPicker(params)
+  if type(params) ~= "table" or not params.cardGuid or not params.playerColor or type(params.options) ~= "table" then
+    return false
+  end
+  if #params.options == 0 then
+    return false
+  end
+  if #params.options > SEAL_TOKEN_PICKER_SLOT_COUNT then
+    closeSealTokenPicker()
+    return false
+  end
+  if getObjectFromGUID(params.cardGuid) == nil then
+    return false
+  end
+
+  sealTokenPicker = {
+    cardGuid    = params.cardGuid,
+    playerColor = params.playerColor,
+    options     = params.options
+  }
+  setSealTokenPickerOptions(params.options)
+  UI.setAttribute("sealTokenPicker", "visibility", params.playerColor)
+  UI.setAttribute("sealTokenPicker", "active", true)
+  return true
+end
+
+function updateSealTokenPickerOptions(params)
+  if type(params) ~= "table" or params.cardGuid ~= sealTokenPicker.cardGuid or type(params.options) ~= "table" then
+    return
+  end
+  if #params.options == 0 then
+    closeSealTokenPicker()
+    return
+  elseif #params.options > SEAL_TOKEN_PICKER_SLOT_COUNT then
+    return
+  end
+
+  sealTokenPicker.options = params.options
+  setSealTokenPickerOptions(params.options)
+end
+
+function onClick_closeSealTokenPicker(player)
+  if player.color == sealTokenPicker.playerColor then
+    closeSealTokenPicker()
+  end
+end
+
+function onClick_sealTokenPickerOption(player, _, id)
+  if player.color ~= sealTokenPicker.playerColor then
+    return
+  end
+
+  local optionIndex = tonumber(string.match(id, "^sealTokenPicker_option(%d+)$"))
+  local tokenName = optionIndex and sealTokenPicker.options[optionIndex]
+  if not tokenName then
+    return
+  end
+
+  local card = getObjectFromGUID(sealTokenPicker.cardGuid)
+  if card == nil then
+    printToColor("The card for this token picker is no longer available.", player.color)
+    closeSealTokenPicker()
+    return
+  end
+
+  card.call("sealTokenFromPicker", {
+    name        = tokenName,
+    playerColor = player.color
+  })
 end
 
 -- toggles the visibility of the respective UI

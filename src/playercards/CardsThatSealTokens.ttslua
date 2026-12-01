@@ -2,6 +2,7 @@
 
 local BlessCurseManagerApi = require("chaosbag/BlessCurseManagerApi")
 local ChaosBagApi          = require("chaosbag/ChaosBagApi")
+local GlobalApi            = require("Global/GlobalApi")
 local PlayermatApi         = require("playermat/PlayermatApi")
 local TokenArrangerApi     = require("tokens/TokenArrangerApi")
 
@@ -118,9 +119,20 @@ local function chooseSealToken(playerColor)
     return
   end
 
-  Player[playerColor].showOptionsDialog("Choose token to seal:", options, 1, function(optionText)
-    sealTokenFromContextMenu(optionText, playerColor)
-  end)
+  if not GlobalApi.showSealTokenPicker(self, playerColor, options) then
+    Player[playerColor].showOptionsDialog("Choose token to seal:", options, 1, function(optionText)
+      sealTokenFromContextMenu(optionText, playerColor)
+    end)
+  end
+end
+
+function sealTokenFromPicker(params)
+  sealTokenFromContextMenu(params.name, params.playerColor)
+
+  if UPDATE_ON_HOVER then
+    readBag()
+    GlobalApi.updateSealTokenPickerOptions(self, getSealTokenOptions())
+  end
 end
 
 function generateContextMenu()

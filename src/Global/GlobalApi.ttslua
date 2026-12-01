@@ -34,6 +34,29 @@ do
     })
   end
 
+  -- opens the visual chaos-token picker for a card
+  ---@param card tts__Object Card that seals the selected token
+  ---@param playerColor string Color of the player opening the picker
+  ---@param options table List of eligible token names
+  ---@return boolean: True if the picker opened, false if it cannot display the options
+  function GlobalApi.showSealTokenPicker(card, playerColor, options)
+    return Global.call("openSealTokenPicker", {
+      cardGuid    = card.getGUID(),
+      playerColor = playerColor,
+      options     = options
+    })
+  end
+
+  -- refreshes the token choices in the currently open picker
+  ---@param card tts__Object Card that owns the picker
+  ---@param options table List of eligible token names
+  function GlobalApi.updateSealTokenPickerOptions(card, options)
+    Global.call("updateSealTokenPickerOptions", {
+      cardGuid = card.getGUID(),
+      options  = options
+    })
+  end
+
   -- Fades out an XML element and its children
   ---@param id string ID of the XML element
   ---@param owner? tts__Object Object that owns the XML (or nil if Global)
