@@ -148,6 +148,7 @@ function releaseLastTokenFromPicker(playerColor)
   if token then
     token.UI.setXml("")
   end
+
   if not putTokenAway(guid) then
     updateSave()
     printToColor("Could not release the last sealed token.", playerColor)
@@ -164,7 +165,6 @@ function releaseLastTokenFromPicker(playerColor)
 end
 
 function generateContextMenu()
-  ---@diagnostic disable-next-line: undefined-global
   if hideSealingContextMenu then return end
 
   self.addContextMenuItem("Release one token", releaseOneToken)
@@ -202,7 +202,7 @@ function generateContextMenu()
   -- main context menu options to seal tokens
   local sealOptions = getSealTokenOptions()
   if #sealOptions > 3 then
-    self.addContextMenuItem("Seal token...", chooseSealToken, KEEP_OPEN)
+    self.addContextMenuItem("Seal token...", chooseSealToken)
   else
     for _, name in ipairs(sealOptions) do
       local label = SHOW_MULTI_SEAL and "Seal " .. SHOW_MULTI_SEAL .. " " .. name or "Seal " .. name

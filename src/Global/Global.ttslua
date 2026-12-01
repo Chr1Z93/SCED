@@ -141,9 +141,6 @@ local VALID_MATCOLORS             = {
 
 -- config for the chaos token sealing picker
 local SEAL_PICKER_SLOTS           = 24
-local SEAL_PICKER_GRID_WIDTH      = 844
-local SEAL_PICKER_GRID_HEIGHT     = 552
-local SEAL_PICKER_GRID_SPACING    = 8
 
 -- track player-specific visibilities
 local actionTrackerVisibility     = {}
@@ -2378,7 +2375,7 @@ local function createSealTokenPickerUI()
       id                                   = "sealTokenPicker",
       active                               = false,
       color                                = "black",
-      height                               = 690,
+      height                               = 682,
       width                                = 900,
       padding                              = "12 12 12 12",
       spacing                              = 8,
@@ -2393,7 +2390,7 @@ local function createSealTokenPickerUI()
       {
         tag = "HorizontalLayout",
         attributes = {
-          height         = 56,
+          height         = 80,
           flexibleHeight = 0,
           color          = "black",
           padding        = "0 0 0 0",
@@ -2404,18 +2401,17 @@ local function createSealTokenPickerUI()
             tag = "Text",
             attributes = {
               font           = "font_teutonic-arkham",
-              fontSize       = 24,
+              fontSize       = 45,
               alignment      = "MiddleLeft",
-              preferredWidth = 560
-            },
-            value = "Choose token to seal"
+              preferredWidth = 560,
+              text           = "Choose token to seal"
+            }
           },
           {
             tag = "Button",
             attributes = {
               width    = 190,
-              height   = 48,
-              fontSize = 24,
+              fontSize = 36,
               text     = "Undo last seal",
               onClick  = "onClick_releaseSealTokenPicker"
             }
@@ -2424,7 +2420,6 @@ local function createSealTokenPickerUI()
             tag = "Button",
             attributes = {
               width    = 68,
-              height   = 56,
               fontSize = 36,
               color    = "#00000000",
               icon     = "close",
@@ -2437,23 +2432,23 @@ local function createSealTokenPickerUI()
       {
         tag = "Text",
         attributes = {
-          height         = 24,
+          height         = 50,
           flexibleHeight = 0,
           font           = "font_teutonic-arkham",
-          fontSize       = 16,
-          color          = "#CCCCCC"
-        },
-        value = "Click a token to seal it; use Undo to return the last sealed token to the bag."
+          fontSize       = 22,
+          color          = "#CCCCCC",
+          text           = "Click a token to seal it\nUse Undo to return the last sealed token to the bag."
+        }
       },
       {
         tag = "GridLayout",
         attributes = {
           id              = "sealTokenPicker_grid",
-          width           = SEAL_PICKER_GRID_WIDTH,
-          height          = SEAL_PICKER_GRID_HEIGHT,
+          width           = 844,
+          height          = 552,
           flexibleHeight  = 1,
           cellSize        = "132 132",
-          spacing         = SEAL_PICKER_GRID_SPACING .. " " .. SEAL_PICKER_GRID_SPACING,
+          spacing         = "8 8",
           childAlignment  = "UpperCenter",
           constraint      = "FixedColumnCount",
           constraintCount = 6
@@ -2482,6 +2477,12 @@ local function setSealTokenPickerOptions(options)
     UI.setAttribute("sealTokenPicker_label" .. index, "active", active)
     UI.setAttribute("sealTokenPicker_label" .. index, "text", optionName or "")
   end
+
+  -- adjust height of window and grid
+  local rows   = MathLib.roundUp(#options / 6)
+  local height = 132 * rows + 8 * (rows - 1)
+  UI.setAttribute("sealTokenPicker_grid", "height", height)
+  UI.setAttribute("sealTokenPicker", "height", height + 130)
 end
 
 function openSealTokenPicker(params)

@@ -13,10 +13,19 @@ do
   -- Rounds a number down to a given number of decimal places
   ---@param num number The number to round down
   ---@param numDecimalPlaces? number The number of decimal places to round to (defaults to 0)
-  ---@return number: The number rounded down
+  ---@return number: The rounded down number
   function MathLib.roundDown(num, numDecimalPlaces)
     local mult = 10 ^ (numDecimalPlaces or 0)
     return math.floor(num * mult) / mult
+  end
+
+  -- Rounds a number up to a given number of decimal places
+  ---@param num number The number to round up
+  ---@param numDecimalPlaces? number The number of decimal places to round to (defaults to 0)
+  ---@return number: The rounded up number
+  function MathLib.roundUp(num, numDecimalPlaces)
+    local mult = 10 ^ (numDecimalPlaces or 0)
+    return math.ceil(num * mult) / mult
   end
 
   -- Rounds a number to the nearest multiple of a given base
