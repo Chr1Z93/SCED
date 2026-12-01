@@ -135,6 +135,34 @@ function sealTokenFromPicker(params)
   end
 end
 
+function releaseLastTokenFromPicker(playerColor)
+  if not ChaosBagApi.canTouchChaosTokens() then return end
+
+  local guid = table.remove(sealedTokens)
+  if guid == nil then
+    printToColor("No sealed token(s) found", playerColor)
+    return
+  end
+
+  local token = getObjectFromGUID(guid)
+  if token then
+    token.UI.setXml("")
+  end
+  if not putTokenAway(guid) then
+    updateSave()
+    printToColor("Could not release the last sealed token.", playerColor)
+    return
+  end
+
+  updateSave()
+  printToColor("Released last sealed token", playerColor)
+
+  if UPDATE_ON_HOVER then
+    readBag()
+    GlobalApi.updateSealTokenPickerOptions(self, getSealTokenOptions())
+  end
+end
+
 function generateContextMenu()
   ---@diagnostic disable-next-line: undefined-global
   if hideSealingContextMenu then return end

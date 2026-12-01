@@ -139,29 +139,7 @@ local VALID_MATCOLORS             = {
   Red    = true
 }
 
-local SEAL_TOKEN_PICKER_SLOT_COUNT = 24
-local SEAL_TOKEN_PICKER_IMAGES     = {
-  ["Elder Sign"]  = "token-blue",
-  ["+1"]          = "token-p1",
-  ["0"]           = "token-0",
-  ["-1"]          = "token-m1",
-  ["-2"]          = "token-m2",
-  ["-3"]          = "token-m3",
-  ["-4"]          = "token-m4",
-  ["-5"]          = "token-m5",
-  ["-6"]          = "token-m6",
-  ["-7"]          = "token-m7",
-  ["-8"]          = "token-m8",
-  ["Skull"]       = "token-skull",
-  ["Cultist"]     = "token-cultist",
-  ["Tablet"]      = "token-tablet",
-  ["Elder Thing"] = "token-elder",
-  ["Auto-fail"]   = "token-red",
-  ["Bless"]       = "token-bless",
-  ["Curse"]       = "token-curse",
-  ["Frost"]       = "token-frost",
-  ["Blood"]       = "token-blood"
-}
+local SEAL_TOKEN_PICKER_SLOTS     = 24
 
 -- track player-specific visibilities
 local actionTrackerVisibility     = {}
@@ -2341,17 +2319,148 @@ function onClick_hideUi(_, windowId)
   UI.hide(windowId)
 end
 
+local function createSealTokenPickerUI()
+  local gridChildren = {}
+  for index = 1, SEAL_TOKEN_PICKER_SLOTS do
+    table.insert(gridChildren, {
+      tag = "VerticalLayout",
+      attributes = {
+        id          = "sealTokenPicker_option" .. index,
+        color       = "#242424",
+        outline     = "#555555",
+        outlineSize = "1 1",
+        padding     = "4 4 2 2",
+        spacing     = 2,
+        onClick     = "onClick_sealTokenPickerOption"
+      },
+      children = {
+        {
+          tag = "Image",
+          attributes = {
+            id              = "sealTokenPicker_image" .. index,
+            active          = false,
+            preferredHeight = 82,
+            raycastTarget   = false
+          }
+        },
+        {
+          tag = "Text",
+          attributes = {
+            id                   = "sealTokenPicker_label" .. index,
+            active               = false,
+            font                 = "font_teutonic-arkham",
+            fontSize             = 16,
+            preferredHeight      = 28,
+            resizeTextForBestFit = true,
+            resizeTextMinSize    = 12,
+            resizeTextMaxSize    = 16,
+            raycastTarget        = false
+          }
+        }
+      }
+    })
+  end
+
+  return {
+    tag = "VerticalLayout",
+    attributes = {
+      id                                   = "sealTokenPicker",
+      active                               = false,
+      color                                = "black",
+      height                               = 650,
+      width                                = 900,
+      padding                              = "12 12 12 12",
+      spacing                              = 8,
+      outlineSize                          = "2 2",
+      outline                              = "#303030",
+      rectAlignment                        = "MiddleCenter",
+      allowDragging                        = true,
+      returnToOriginalPositionWhenReleased = false,
+      childForceExpandHeight               = false
+    },
+    children = {
+      {
+        tag = "HorizontalLayout",
+        attributes = {
+          height         = 40,
+          flexibleHeight = 0,
+          color          = "black",
+          padding        = "5 5 0 0",
+          spacing        = 8
+        },
+        children = {
+          {
+            tag = "Text",
+            attributes = {
+              font           = "font_teutonic-arkham",
+              fontSize       = 24,
+              alignment      = "MiddleLeft",
+              preferredWidth = 640
+            },
+            value = "Choose token to seal"
+          },
+          {
+            tag = "Button",
+            attributes = {
+              width   = 150,
+              height  = 32,
+              text    = "Undo last seal",
+              onClick = "onClick_releaseSealTokenPicker"
+            }
+          },
+          {
+            tag = "Button",
+            attributes = {
+              width   = 40,
+              height  = 32,
+              icon    = "close",
+              tooltip = "Close",
+              onClick = "onClick_closeSealTokenPicker"
+            }
+          }
+        }
+      },
+      {
+        tag = "Text",
+        attributes = {
+          height         = 24,
+          flexibleHeight = 0,
+          font           = "font_teutonic-arkham",
+          fontSize       = 16,
+          color          = "#CCCCCC"
+        },
+        value = "Click a token to seal it; use Undo to return the last sealed token to the bag."
+      },
+      {
+        tag = "GridLayout",
+        attributes = {
+          id              = "sealTokenPicker_grid",
+          width           = 844,
+          height          = 510,
+          flexibleHeight  = 1,
+          cellSize        = "130 120",
+          spacing         = "8 8",
+          childAlignment  = "MiddleCenter",
+          constraint      = "FixedColumnCount",
+          constraintCount = 6
+        },
+        children = gridChildren
+      }
+    }
+  }
+end
+
 local function closeSealTokenPicker()
   UI.setAttribute("sealTokenPicker", "active", false)
   sealTokenPicker = {}
 end
 
 local function setSealTokenPickerOptions(options)
-  for index = 1, SEAL_TOKEN_PICKER_SLOT_COUNT do
+  for index = 1, SEAL_TOKEN_PICKER_SLOTS do
     local optionName = options[index]
-    local imageName = optionName and SEAL_TOKEN_PICKER_IMAGES[optionName]
-    local active = optionName ~= nil
-    local slotId = "sealTokenPicker_option" .. index
+    local imageName  = optionName and ("token-" .. namesToIds[optionName])
+    local active     = optionName ~= nil
+    local slotId     = "sealTokenPicker_option" .. index
 
     UI.setAttribute(slotId, "active", active)
     UI.setAttribute("sealTokenPicker_image" .. index, "active", imageName ~= nil)
@@ -2362,14 +2471,10 @@ local function setSealTokenPickerOptions(options)
 end
 
 function openSealTokenPicker(params)
-  if type(params) ~= "table" or not params.cardGuid or not params.playerColor or type(params.options) ~= "table" then
-    return false
-  end
   if #params.options == 0 then
     return false
   end
-  if #params.options > SEAL_TOKEN_PICKER_SLOT_COUNT then
-    closeSealTokenPicker()
+  if #params.options > SEAL_TOKEN_PICKER_SLOTS then
     return false
   end
   if getObjectFromGUID(params.cardGuid) == nil then
@@ -2388,13 +2493,13 @@ function openSealTokenPicker(params)
 end
 
 function updateSealTokenPickerOptions(params)
-  if type(params) ~= "table" or params.cardGuid ~= sealTokenPicker.cardGuid or type(params.options) ~= "table" then
+  if params.cardGuid ~= sealTokenPicker.cardGuid then
     return
   end
   if #params.options == 0 then
     closeSealTokenPicker()
     return
-  elseif #params.options > SEAL_TOKEN_PICKER_SLOT_COUNT then
+  elseif #params.options > SEAL_TOKEN_PICKER_SLOTS then
     return
   end
 
@@ -2430,6 +2535,20 @@ function onClick_sealTokenPickerOption(player, _, id)
     name        = tokenName,
     playerColor = player.color
   })
+end
+
+function onClick_releaseSealTokenPicker(player)
+  if player.color ~= sealTokenPicker.playerColor then
+    return
+  end
+
+  local card = getObjectFromGUID(sealTokenPicker.cardGuid)
+  if card == nil then
+    closeSealTokenPicker()
+    return
+  end
+
+  card.call("releaseLastTokenFromPicker", player.color)
 end
 
 -- toggles the visibility of the respective UI
@@ -3239,6 +3358,7 @@ function createGlobalXml()
   table.insert(globalXml, createChaosTokenSplashUI())
   table.insert(globalXml, ChaosTokenStatsUi.buildXml())
   table.insert(globalXml, createClueSpendingUI())
+  table.insert(globalXml, createSealTokenPickerUI())
   for _, element in ipairs(NavigationOverlayApi.getXml()) do
     table.insert(globalXml, element)
   end
