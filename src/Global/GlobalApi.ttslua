@@ -39,21 +39,33 @@ do
   ---@param playerColor string Color of the player opening the picker
   ---@param options table List of eligible token names
   ---@return boolean: True if the picker opened, false if it cannot display the options
-  function GlobalApi.showSealTokenPicker(card, playerColor, options)
+  function GlobalApi.showSealTokenPicker(card, playerColor, options, tokensInBag)
     return Global.call("openSealTokenPicker", {
       cardGuid    = card.getGUID(),
       playerColor = playerColor,
-      options     = options
+      options     = options,
+      tokensInBag = tokensInBag
     })
   end
 
   -- refreshes the token choices in the currently open picker
   ---@param card tts__Object Card that owns the picker
   ---@param options table List of eligible token names
-  function GlobalApi.updateSealTokenPickerOptions(card, options)
+  function GlobalApi.updateSealTokenPickerOptions(card, options, tokensInBag)
     Global.call("updateSealTokenPickerOptions", {
-      cardGuid = card.getGUID(),
-      options  = options
+      cardGuid    = card.getGUID(),
+      options     = options,
+      tokensInBag = tokensInBag
+    })
+  end
+
+  -- updates availability without changing the visible token choices
+  ---@param card tts__Object Card that owns the picker
+  ---@param tokensInBag table Counts of token names currently in the chaos bag
+  function GlobalApi.updateSealTokenPickerAvailability(card, tokensInBag)
+    Global.call("updateSealTokenPickerAvailability", {
+      cardGuid    = card.getGUID(),
+      tokensInBag = tokensInBag
     })
   end
 

@@ -2404,7 +2404,7 @@ local function createSealTokenPickerUI()
               fontSize       = 45,
               alignment      = "MiddleLeft",
               preferredWidth = 560,
-              text           = "Choose token to seal"
+              text           = "Choose token(s) to seal"
             }
           },
           {
@@ -2437,7 +2437,7 @@ local function createSealTokenPickerUI()
           font           = "font_teutonic-arkham",
           fontSize       = 22,
           color          = "#CCCCCC",
-          text           = "Click a token to seal it\nUse Undo to return the last sealed token to the bag."
+          text           = "Use Undo to return the last sealed token to the bag."
         }
       },
       {
@@ -2464,7 +2464,20 @@ local function closeSealTokenPicker()
   sealTokenPicker = {}
 end
 
-local function setSealTokenPickerOptions(options)
+local function setSealTokenPickerAvailability(tokensInBag)
+  sealTokenPicker.available = {}
+
+  for index, optionName in ipairs(sealTokenPicker.options) do
+    local available = (tokensInBag[optionName] or 0) > 0
+    sealTokenPicker.available[optionName] = available
+
+    UI.setAttribute("sealTokenPicker_option" .. index, "color", available and "#242424" or "#303030")
+    UI.setAttribute("sealTokenPicker_image" .. index, "color", available and "white" or "#666666")
+    UI.setAttribute("sealTokenPicker_label" .. index, "color", available and "white" or "#777777")
+  end
+end
+
+local function setSealTokenPickerOptions(options, tokensInBag)
   for index = 1, SEAL_PICKER_SLOTS do
     local optionName = options[index]
     local imageName  = optionName and ("token-" .. namesToIds[optionName])
@@ -2483,6 +2496,7 @@ local function setSealTokenPickerOptions(options)
   local height = 132 * rows + 8 * (rows - 1)
   UI.setAttribute("sealTokenPicker_grid", "height", height)
   UI.setAttribute("sealTokenPicker", "height", height + 130)
+  setSealTokenPickerAvailability(tokensInBag)
 end
 
 function openSealTokenPicker(params)
@@ -2499,9 +2513,10 @@ function openSealTokenPicker(params)
   sealTokenPicker = {
     cardGuid    = params.cardGuid,
     playerColor = params.playerColor,
-    options     = params.options
+    options     = params.options,
+    available   = {}
   }
-  setSealTokenPickerOptions(params.options)
+  setSealTokenPickerOptions(params.options, params.tokensInBag)
   UI.setAttribute("sealTokenPicker", "visibility", params.playerColor)
   UI.setAttribute("sealTokenPicker", "active", true)
   return true
@@ -2519,7 +2534,15 @@ function updateSealTokenPickerOptions(params)
   end
 
   sealTokenPicker.options = params.options
-  setSealTokenPickerOptions(params.options)
+  setSealTokenPickerOptions(params.options, params.tokensInBag)
+end
+
+function updateSealTokenPickerAvailability(params)
+  if params.cardGuid ~= sealTokenPicker.cardGuid then
+    return
+  end
+
+  setSealTokenPickerAvailability(params.tokensInBag)
 end
 
 function onClick_closeSealTokenPicker(player)
@@ -2535,7 +2558,7 @@ function onClick_sealTokenPickerOption(player, _, id)
 
   local optionIndex = tonumber(string.match(id, "^sealTokenPicker_option(%d+)$"))
   local tokenName = optionIndex and sealTokenPicker.options[optionIndex]
-  if not tokenName then
+  if not tokenName or not sealTokenPicker.available[tokenName] then
     return
   end
 

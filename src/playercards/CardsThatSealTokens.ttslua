@@ -109,9 +109,7 @@ local function chooseSealToken(playerColor)
   self.removeFromPlayerSelection(playerColor)
   if not ChaosBagApi.canTouchChaosTokens() then return end
 
-  if UPDATE_ON_HOVER then
-    readBag()
-  end
+  readBag()
 
   local options = getSealTokenOptions()
   if #options == 0 then
@@ -119,7 +117,7 @@ local function chooseSealToken(playerColor)
     return
   end
 
-  if not GlobalApi.showSealTokenPicker(self, playerColor, options) then
+  if not GlobalApi.showSealTokenPicker(self, playerColor, options, tokensInBag) then
     Player[playerColor].showOptionsDialog("Choose token to seal:", options, 1, function(optionText)
       sealTokenFromContextMenu(optionText, playerColor)
     end)
@@ -129,10 +127,8 @@ end
 function sealTokenFromPicker(params)
   sealTokenFromContextMenu(params.name, params.playerColor)
 
-  if UPDATE_ON_HOVER then
-    readBag()
-    GlobalApi.updateSealTokenPickerOptions(self, getSealTokenOptions())
-  end
+  readBag()
+  GlobalApi.updateSealTokenPickerAvailability(self, tokensInBag)
 end
 
 function releaseLastTokenFromPicker(playerColor)
@@ -158,10 +154,8 @@ function releaseLastTokenFromPicker(playerColor)
   updateSave()
   printToColor("Released last sealed token", playerColor)
 
-  if UPDATE_ON_HOVER then
-    readBag()
-    GlobalApi.updateSealTokenPickerOptions(self, getSealTokenOptions())
-  end
+  readBag()
+  GlobalApi.updateSealTokenPickerAvailability(self, tokensInBag)
 end
 
 function generateContextMenu()
@@ -238,6 +232,7 @@ function onHover()
     readBag()
     self.clearContextMenu()
     generateContextMenu()
+    GlobalApi.updateSealTokenPickerOptions(self, getSealTokenOptions(), tokensInBag)
   end
 end
 
