@@ -60,19 +60,24 @@ function onLoad(savedData)
 end
 
 local function getSealTokenOptions()
-  local options  = {}
-  local included = {}
+  local options        = {}
+  local hasValidTokens = VALID_TOKENS and next(VALID_TOKENS) ~= nil
 
   for _, map in pairs(ID_URL_MAP) do
-    if (VALID_TOKENS and VALID_TOKENS[map.name] ~= nil) or (UPDATE_ON_HOVER and tokensInBag[map.name] and INVALID_TOKENS and not INVALID_TOKENS[map.name]) then
-      if not included[map.name] then
-        included[map.name] = true
-        table.insert(options, map.name)
-      end
+    local isValid      = hasValidTokens and VALID_TOKENS[map.name] ~= nil
+    local isInBag      = tokensInBag[map.name] ~= nil
+    local isNotInvalid = not INVALID_TOKENS or not INVALID_TOKENS[map.name]
+    local isEligible   = isValid or (UPDATE_ON_HOVER and not hasValidTokens and isInBag and isNotInvalid)
+
+    if UPDATE_ON_HOVER then
+      isEligible = isEligible and isInBag and isNotInvalid
+    end
+
+    if isEligible then
+      table.insert(options, map.name)
     end
   end
 
-  table.sort(options)
   return options
 end
 
