@@ -35,7 +35,6 @@ local Zones                       = require("playermat/Zones")
 -- wait ids for various functions
 local waitIds                     = {}
 local dynamicTokensPerCard        = {}
-local sealTokenPicker             = {}
 
 local chaosTokens                 = {}
 local chaosTokensLastMatGUID      = nil
@@ -141,6 +140,7 @@ local VALID_MATCOLORS             = {
 
 -- config for the chaos token sealing picker
 local SEAL_PICKER_SLOTS           = 24
+local sealTokenPicker             = {}
 
 -- track player-specific visibilities
 local actionTrackerVisibility     = {}
@@ -2499,16 +2499,10 @@ local function setSealTokenPickerOptions(options, tokensInBag)
   setSealTokenPickerAvailability(tokensInBag)
 end
 
-function openSealTokenPicker(params)
-  if #params.options == 0 then
-    return false
-  end
-  if #params.options > SEAL_PICKER_SLOTS then
-    return false
-  end
-  if getObjectFromGUID(params.cardGuid) == nil then
-    return false
-  end
+function showSealTokenPicker(params)
+  if #params.options == 0 then return false end
+  if #params.options > SEAL_PICKER_SLOTS then return false end
+  if getObjectFromGUID(params.cardGuid) == nil then return false end
 
   sealTokenPicker = {
     cardGuid    = params.cardGuid,
@@ -2523,13 +2517,11 @@ function openSealTokenPicker(params)
 end
 
 function updateSealTokenPickerOptions(params)
-  if params.cardGuid ~= sealTokenPicker.cardGuid then
-    return
-  end
+  if params.cardGuid ~= sealTokenPicker.cardGuid then return end
+  if #params.options > SEAL_PICKER_SLOTS then return end
+
   if #params.options == 0 then
     closeSealTokenPicker()
-    return
-  elseif #params.options > SEAL_PICKER_SLOTS then
     return
   end
 
@@ -2538,15 +2530,12 @@ function updateSealTokenPickerOptions(params)
 end
 
 function updateSealTokenPickerAvailability(params)
-  if params.cardGuid ~= sealTokenPicker.cardGuid then
-    return
-  end
-
+  if params.cardGuid ~= sealTokenPicker.cardGuid then return end
   setSealTokenPickerAvailability(params.tokensInBag)
 end
 
-function closeSealTokenPickerForCard(params)
-  if params.cardGuid == sealTokenPicker.cardGuid then
+function closeSealTokenPickerForCard(card)
+  if card.getGUID() == sealTokenPicker.cardGuid then
     closeSealTokenPicker()
   end
 end
@@ -2558,15 +2547,11 @@ function onClick_closeSealTokenPicker(player)
 end
 
 function onClick_sealTokenPickerOption(player, _, id)
-  if player.color ~= sealTokenPicker.playerColor then
-    return
-  end
+  if player.color ~= sealTokenPicker.playerColor then return end
 
   local optionIndex = tonumber(string.match(id, "^sealTokenPicker_option(%d+)$"))
-  local tokenName = optionIndex and sealTokenPicker.options[optionIndex]
-  if not tokenName or not sealTokenPicker.available[tokenName] then
-    return
-  end
+  local tokenName   = optionIndex and sealTokenPicker.options[optionIndex]
+  if not tokenName or not sealTokenPicker.available[tokenName] then return end
 
   local card = getObjectFromGUID(sealTokenPicker.cardGuid)
   if card == nil then
@@ -2575,16 +2560,11 @@ function onClick_sealTokenPickerOption(player, _, id)
     return
   end
 
-  card.call("sealTokenFromPicker", {
-    name        = tokenName,
-    playerColor = player.color
-  })
+  card.call("sealTokenFromPicker", { name = tokenName, playerColor = player.color })
 end
 
 function onClick_releaseSealTokenPicker(player)
-  if player.color ~= sealTokenPicker.playerColor then
-    return
-  end
+  if player.color ~= sealTokenPicker.playerColor then return end
 
   local card = getObjectFromGUID(sealTokenPicker.cardGuid)
   if card == nil then

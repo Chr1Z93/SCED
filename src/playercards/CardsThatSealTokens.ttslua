@@ -129,7 +129,7 @@ function sealTokenFromPicker(params)
   sealTokenFromContextMenu(params.name, params.playerColor)
 
   if #sealedTokens > sealedCount and #sealedTokens >= MAX_SEALED then
-    GlobalApi.closeSealTokenPicker(self)
+    GlobalApi.closeSealTokenPickerForCard(self)
     return
   end
 

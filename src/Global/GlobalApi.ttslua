@@ -40,7 +40,7 @@ do
   ---@param options table List of eligible token names
   ---@return boolean: True if the picker opened, false if it cannot display the options
   function GlobalApi.showSealTokenPicker(card, playerColor, options, tokensInBag)
-    return Global.call("openSealTokenPicker", {
+    return Global.call("showSealTokenPicker", {
       cardGuid    = card.getGUID(),
       playerColor = playerColor,
       options     = options,
@@ -71,8 +71,8 @@ do
 
   -- closes the picker belonging to a card
   ---@param card tts__Object Card that owns the picker
-  function GlobalApi.closeSealTokenPicker(card)
-    Global.call("closeSealTokenPickerForCard", { cardGuid = card.getGUID() })
+  function GlobalApi.closeSealTokenPickerForCard(card)
+    Global.call("closeSealTokenPickerForCard", card)
   end
 
   -- Fades out an XML element and its children
