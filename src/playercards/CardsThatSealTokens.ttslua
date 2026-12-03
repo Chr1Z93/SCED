@@ -125,7 +125,13 @@ local function chooseSealToken(playerColor)
 end
 
 function sealTokenFromPicker(params)
+  local sealedCount = #sealedTokens
   sealTokenFromContextMenu(params.name, params.playerColor)
+
+  if #sealedTokens > sealedCount and #sealedTokens >= MAX_SEALED then
+    GlobalApi.closeSealTokenPicker(self)
+    return
+  end
 
   readBag()
   GlobalApi.updateSealTokenPickerAvailability(self, tokensInBag)

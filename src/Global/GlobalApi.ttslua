@@ -69,6 +69,12 @@ do
     })
   end
 
+  -- closes the picker belonging to a card
+  ---@param card tts__Object Card that owns the picker
+  function GlobalApi.closeSealTokenPicker(card)
+    Global.call("closeSealTokenPickerForCard", { cardGuid = card.getGUID() })
+  end
+
   -- Fades out an XML element and its children
   ---@param id string ID of the XML element
   ---@param owner? tts__Object Object that owns the XML (or nil if Global)

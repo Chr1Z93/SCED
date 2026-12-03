@@ -2545,6 +2545,12 @@ function updateSealTokenPickerAvailability(params)
   setSealTokenPickerAvailability(params.tokensInBag)
 end
 
+function closeSealTokenPickerForCard(params)
+  if params.cardGuid == sealTokenPicker.cardGuid then
+    closeSealTokenPicker()
+  end
+end
+
 function onClick_closeSealTokenPicker(player)
   if player.color == sealTokenPicker.playerColor then
     closeSealTokenPicker()
