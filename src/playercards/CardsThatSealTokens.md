@@ -2,7 +2,7 @@
 
 This file provides options for cards to seal tokens in their context menu. All cards are automatically given the option to release a single token (e.g., for "Hallow" and "A Watchful Peace") and to release all sealed tokens (e.g., when a card leaves play).
 
-When more than three token types are eligible to be sealed, the context menu shows one **Seal token...** entry that opens a token-choice dialog instead of listing each type separately. The dialog refreshes bag contents first when `UPDATE_ON_HOVER` is enabled. `KEEP_OPEN` also applies to the grouped menu entry.
+When more than three token types are eligible to be sealed, the context menu shows one **Seal token...** entry that opens a visual token picker instead of listing each type separately. If there are more than 24 eligible token types, the library falls back to the standard token-choice dialog.
 
 **Note:** The options below must be set on the card before this file is `require`d.
 
@@ -54,7 +54,7 @@ SHOW_MULTI_RETURN = 3
 
 ### `SHOW_MULTI_SEAL`
 * **Type:** `number`
-* **Description:** Enables a context menu entry to seal multiple tokens at once, up to the number specified.
+* **Description:** Enables a context menu entry to seal the specified number of copies of the selected token at once.
 * **Example:** `Holy Spear` uses this to seal two bless tokens at once.
 ```lua
 SHOW_MULTI_SEAL = 2

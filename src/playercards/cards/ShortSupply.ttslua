@@ -7,12 +7,9 @@ end
 -- called by context menu entry
 function shortSupply(playerColor)
   Player[playerColor].clearSelectedObjects()
-  local matColor = PlayermatApi.getMatColorByPosition(self.getPosition())
-
-  -- get draw deck and discard position
+  local matColor        = PlayermatApi.getMatColorByPosition(self.getPosition())
   local deckAreaObjects = PlayermatApi.getDeckAreaObjects(matColor)
-  local drawDeck = deckAreaObjects.draw
-  local discardPos = PlayermatApi.getDiscardPosition(matColor)
+  local discardPos      = PlayermatApi.getDiscardPosition(matColor)
 
   -- error handling
   if discardPos == nil then
@@ -20,6 +17,7 @@ function shortSupply(playerColor)
     return
   end
 
+  local drawDeck = deckAreaObjects.draw
   if drawDeck == nil then
     broadcastToColor("Deck not found!", playerColor, "Yellow")
     return

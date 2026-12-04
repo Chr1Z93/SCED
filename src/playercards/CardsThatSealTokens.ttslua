@@ -2,12 +2,13 @@
 
 local BlessCurseManagerApi = require("chaosbag/BlessCurseManagerApi")
 local ChaosBagApi          = require("chaosbag/ChaosBagApi")
+local GlobalApi            = require("Global/GlobalApi")
 local PlayermatApi         = require("playermat/PlayermatApi")
 local TokenArrangerApi     = require("tokens/TokenArrangerApi")
 
 sealedTokens               = {}
+tokensInBag                = {}
 local ID_URL_MAP           = {}
-local tokensInBag          = {}
 
 -- XML background color for each token for label when stacked
 local TOKEN_COLOR          = {
@@ -59,19 +60,24 @@ function onLoad(savedData)
 end
 
 local function getSealTokenOptions()
-  local options  = {}
-  local included = {}
+  local options        = {}
+  local hasValidTokens = VALID_TOKENS and next(VALID_TOKENS) ~= nil
 
   for _, map in pairs(ID_URL_MAP) do
-    if (VALID_TOKENS and VALID_TOKENS[map.name] ~= nil) or (UPDATE_ON_HOVER and tokensInBag[map.name] and INVALID_TOKENS and not INVALID_TOKENS[map.name]) then
-      if not included[map.name] then
-        included[map.name] = true
-        table.insert(options, map.name)
-      end
+    local isValid      = hasValidTokens and VALID_TOKENS[map.name] ~= nil
+    local isInBag      = tokensInBag[map.name] ~= nil
+    local isNotInvalid = not INVALID_TOKENS or not INVALID_TOKENS[map.name]
+    local isEligible   = isValid or (UPDATE_ON_HOVER and not hasValidTokens and isInBag and isNotInvalid)
+
+    if UPDATE_ON_HOVER then
+      isEligible = isEligible and isInBag and isNotInvalid
+    end
+
+    if isEligible then
+      table.insert(options, map.name)
     end
   end
 
-  table.sort(options)
   return options
 end
 
@@ -108,9 +114,7 @@ local function chooseSealToken(playerColor)
   self.removeFromPlayerSelection(playerColor)
   if not ChaosBagApi.canTouchChaosTokens() then return end
 
-  if UPDATE_ON_HOVER then
-    readBag()
-  end
+  readBag()
 
   local options = getSealTokenOptions()
   if #options == 0 then
@@ -118,13 +122,54 @@ local function chooseSealToken(playerColor)
     return
   end
 
-  Player[playerColor].showOptionsDialog("Choose token to seal:", options, 1, function(optionText)
-    sealTokenFromContextMenu(optionText, playerColor)
-  end)
+  if not GlobalApi.showSealTokenPicker(self, playerColor, options, tokensInBag, sealedTokens) then
+    Player[playerColor].showOptionsDialog("Choose token to seal:", options, 1, function(optionText)
+      sealTokenFromContextMenu(optionText, playerColor)
+    end)
+  end
+end
+
+function sealTokenFromPicker(params)
+  local sealedCount = #sealedTokens
+  sealTokenFromContextMenu(params.name, params.playerColor)
+
+  if #sealedTokens > sealedCount and #sealedTokens >= MAX_SEALED then
+    GlobalApi.closeSealTokenPickerForCard(self)
+    return
+  end
+
+  readBag()
+  GlobalApi.updateSealTokenPickerAvailability(self, tokensInBag, sealedTokens)
+end
+
+function releaseLastTokenFromPicker(playerColor)
+  if not ChaosBagApi.canTouchChaosTokens() then return end
+
+  local guid = table.remove(sealedTokens)
+  if guid == nil then
+    printToColor("No sealed token(s) found", playerColor)
+    return
+  end
+
+  local token = getObjectFromGUID(guid)
+  if token then
+    token.UI.setXml("")
+  end
+
+  if not putTokenAway(guid) then
+    updateSave()
+    printToColor("Could not release the last sealed token.", playerColor)
+    return
+  end
+
+  updateSave()
+  printToColor("Released last sealed token", playerColor)
+
+  readBag()
+  GlobalApi.updateSealTokenPickerOptions(self, getSealTokenOptions(), tokensInBag, sealedTokens)
 end
 
 function generateContextMenu()
-  ---@diagnostic disable-next-line: undefined-global
   if hideSealingContextMenu then return end
 
   self.addContextMenuItem("Release one token", releaseOneToken)
@@ -162,7 +207,7 @@ function generateContextMenu()
   -- main context menu options to seal tokens
   local sealOptions = getSealTokenOptions()
   if #sealOptions > 3 then
-    self.addContextMenuItem("Seal token...", chooseSealToken, KEEP_OPEN)
+    self.addContextMenuItem("Seal token...", chooseSealToken)
   else
     for _, name in ipairs(sealOptions) do
       local label = SHOW_MULTI_SEAL and "Seal " .. SHOW_MULTI_SEAL .. " " .. name or "Seal " .. name
@@ -171,13 +216,14 @@ function generateContextMenu()
       end, KEEP_OPEN)
     end
   end
+
+  if generateContextMenu2 then generateContextMenu2() end
 end
 
 -- generates a list of chaos tokens that is in the chaos bag
 function readBag()
   local chaosbag = ChaosBagApi.findChaosBag()
-  tokensInBag = {}
-
+  tokensInBag    = {}
   for _, token in ipairs(chaosbag.getObjects()) do
     tokensInBag[token.name] = (tokensInBag[token.name] or 0) + 1
   end
@@ -198,6 +244,7 @@ function onHover()
     readBag()
     self.clearContextMenu()
     generateContextMenu()
+    GlobalApi.updateSealTokenPickerOptions(self, getSealTokenOptions(), tokensInBag, sealedTokens)
   end
 end
 
