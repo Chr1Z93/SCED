@@ -25,6 +25,9 @@
   "LuaScriptState_path": "TokenArranger.022907.luascriptstate",
   "Name": "Custom_Tile",
   "Nickname": "Token Arranger",
+  "Tags": [
+    "TokenArranger"
+  ],
   "Transform": {
     "posX": -16,
     "posY": 1.481,

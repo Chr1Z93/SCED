@@ -11,14 +11,14 @@ local updated
 local state
 
 local xmlData          = {
-  Action = { color = "#6D202CE6", onClick = "addExtraAction" },
+  Action    = { color = "#6D202CE6", onClick = "addExtraAction" },
   ElderSign = { color = "#50A8CEE6", onClick = "elderSignAbility" }
 }
 
 function updateSave()
   self.script_state = JSON.encode({
     isHelperEnabled = isHelperEnabled,
-    state = state
+    state           = state
   })
 end
 
@@ -26,30 +26,29 @@ function onLoad(savedData)
   self.addTag("DoInUpkeep")
   if savedData and savedData ~= "" then
     local loadedData = JSON.decode(savedData)
-    isHelperEnabled = loadedData.isHelperEnabled
-    state = loadedData.state
-  else
-    state = { Action = true, ElderSign = true }
+    isHelperEnabled  = loadedData.isHelperEnabled
+    state            = loadedData.state
   end
+  state = state or { Action = true, ElderSign = true }
+
   if isHelperEnabled then updateDisplay() end
 end
 
 function initialize()
-  setUiState(state)
-  updated = true
+  updateUi()
 end
 
 function addExtraAction()
   if not updated then return end
-  updated = false
+  updated        = false
 
   local position = self.getPosition()
   local matColor = PlayermatApi.getMatColorByPosition(position)
-  local mat = GUIDReferenceApi.getObjectByOwnerAndType(matColor, "Playermat")
+  local mat      = GUIDReferenceApi.getObjectByOwnerAndType(matColor, "Playermat")
   local rotation = mat.getRotation()
 
   -- find empty action token slots by checking snap points
-  local snaps = mat.getSnapPoints()
+  local snaps    = mat.getSnapPoints()
 
   -- get first empty slot in the top row (so the second empty slot because of the ability token)
   local emptyPos = position -- default to card position
@@ -66,13 +65,19 @@ function addExtraAction()
     end
   end
 
-  local callbackName = "updateUniversalActionAbilityToken"
+  local callbackName   = "updateUniversalActionAbilityToken"
   local callbackParams = { class = "Survivor", symbol = "Survivor" }
-  TokenManagerApi.spawnToken(emptyPos + Vector(0, 0.7, 0), "universalActionAbility", rotation, callbackName,
-    callbackParams, nil, "Temporary")
+  TokenManagerApi.spawnToken(
+    emptyPos + Vector(0, 0.7, 0),
+    "universalActionAbility",
+    rotation,
+    callbackName,
+    callbackParams,
+    nil,
+    "Temporary"
+  )
   state = { Action = false, ElderSign = true }
-  setUiState(state)
-  Wait.frames(function() updated = true end, 3)
+  updateUi()
   updateSave()
 end
 
@@ -91,8 +96,8 @@ function elderSignAbility()
   end
 end
 
-function setUiState(params)
-  for buttonId, onState in pairs(params) do
+function updateUi()
+  for buttonId, onState in pairs(state) do
     if onState then
       self.UI.setAttribute(buttonId, "color", xmlData[buttonId].color)
       self.UI.setAttribute(buttonId, "onClick", xmlData[buttonId].onClick)
@@ -103,6 +108,7 @@ function setUiState(params)
       self.UI.setAttribute(buttonId, "textColor", "#A0A0A0")
     end
   end
+  updated = true
 end
 
 function errorMessage(_, _, triggeringButton)
@@ -113,7 +119,6 @@ end
 
 function doInUpkeep()
   state = { Action = true, ElderSign = true }
-  setUiState(state)
-  updated = true
+  updateUi()
   updateSave()
 end

@@ -1,7 +1,7 @@
 VALID_TOKENS = {
-  ["Skull"] = true,
-  ["Cultist"] = true,
-  ["Tablet"] = true,
+  ["Skull"]       = true,
+  ["Cultist"]     = true,
+  ["Tablet"]      = true,
   ["Elder Thing"] = true,
 }
 

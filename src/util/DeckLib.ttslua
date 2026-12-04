@@ -53,13 +53,18 @@ do
   ---@param scale? table Scale for the deck (defaults to the scale of the first card)
   ---@return table Data to spawn a new deck
   function DeckLib.generateDeckData(cardList, position, rotation, scale)
-    position          = position or Vector(-30.24, 1.6, 0)
-    rotation          = rotation or Vector(0, 270, 180)
-    scale             = scale or Vector(
+    position = position or Vector(-30.24, 1.6, 0)
+    rotation = rotation or Vector(0, 270, 180)
+    scale    = scale or Vector(
       cardList[1].Transform.scaleX,
       cardList[1].Transform.scaleY,
       cardList[1].Transform.scaleZ
     )
+
+    if cardList[1].SidewaysCard then
+      rotation = Vector(rotation) - Vector(0, 90, 0)
+    end
+
     local newDeckData = {
       Name             = "Deck",
       ContainedObjects = {},

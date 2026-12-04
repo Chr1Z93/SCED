@@ -139,6 +139,10 @@ local VALID_MATCOLORS             = {
   Red    = true
 }
 
+-- config for the chaos token sealing picker
+local SEAL_PICKER_SLOTS           = 24
+local sealTokenPicker             = {}
+
 -- track player-specific visibilities
 local actionTrackerVisibility     = {}
 local phaseTrackerVisibility      = {}
@@ -2317,6 +2321,237 @@ function onClick_hideUi(_, windowId)
   UI.hide(windowId)
 end
 
+local function createSealTokenPickerUI()
+  local gridChildren = {}
+  for index = 1, SEAL_PICKER_SLOTS do
+    table.insert(gridChildren, {
+      tag = "Image",
+      attributes = {
+        id      = "sealTokenPicker_image" .. index,
+        onClick = "onClick_sealTokenPickerOption"
+      }
+    })
+  end
+
+  return {
+    tag = "VerticalLayout",
+    attributes = {
+      id                                   = "sealTokenPicker",
+      active                               = false,
+      color                                = "black",
+      width                                = 720,
+      padding                              = "12 12 12 6",
+      spacing                              = 20,
+      outlineSize                          = "2 2",
+      outline                              = "#303030",
+      allowDragging                        = true,
+      returnToOriginalPositionWhenReleased = false,
+      childForceExpandHeight               = false
+    },
+    children = {
+      {
+        tag = "HorizontalLayout",
+        attributes = {
+          preferredHeight = 100,
+          padding         = "0 0 0 0",
+          spacing         = 8
+        },
+        children = {
+          {
+            tag = "Text",
+            attributes = {
+              font                 = "font_teutonic-arkham",
+              resizeTextForBestFit = true,
+              resizeTextMaxSize    = 100,
+              alignment            = "MiddleLeft",
+              preferredWidth       = 560,
+              text                 = "Choose tokens to seal"
+            }
+          },
+          {
+            tag = "Button",
+            attributes = {
+              preferredWidth       = 200,
+              resizeTextForBestFit = true,
+              resizeTextMaxSize    = 30,
+              text                 = "Unseal Last",
+              onClick              = "onClick_releaseSealTokenPicker"
+            }
+          },
+          {
+            tag = "Button",
+            attributes = {
+              preferredWidth = 100,
+              color          = "#00000000",
+              icon           = "close",
+              tooltip        = "Close",
+              onClick        = "onClick_closeSealTokenPicker"
+            }
+          }
+        }
+      },
+      {
+        tag = "Text",
+        attributes = {
+          preferredHeight      = 60,
+          resizeTextForBestFit = true,
+          resizeTextMaxSize    = 40,
+          font                 = "font_teutonic-arkham",
+          color                = "#CCCCCC",
+          text                 = "Unseal returns the last token to the bag."
+        }
+      },
+      {
+        tag = "GridLayout",
+        attributes = {
+          id              = "sealTokenPicker_grid",
+          cellSize        = "100 100",
+          spacing         = "16 16",
+          childAlignment  = "UpperCenter",
+          constraint      = "FixedColumnCount",
+          constraintCount = 6
+        },
+        children = gridChildren
+      },
+      {
+        tag = "Text",
+        attributes = {
+          preferredHeight      = 60,
+          resizeTextForBestFit = true,
+          resizeTextMaxSize    = 50,
+          id                   = "sealTokenPicker_sealedTokens",
+          font                 = "font_teutonic-arkham",
+          color                = "#CCCCCC",
+          alignment            = "MiddleCenter",
+          text                 = "Sealed: none"
+        }
+      }
+    }
+  }
+end
+
+local function closeSealTokenPicker()
+  UI.setAttribute("sealTokenPicker", "active", false)
+  sealTokenPicker = {}
+end
+
+local function setSealTokenPickerSealedTokens(sealedTokenGuids)
+  local tokenNames = {}
+
+  for _, guid in ipairs(sealedTokenGuids or {}) do
+    local token = getObjectFromGUID(guid)
+    if token then
+      table.insert(tokenNames, token.getName())
+    end
+  end
+
+  local text = "Sealed: " .. (#tokenNames > 0 and table.concat(tokenNames, ", ") or "none")
+  UI.setAttribute("sealTokenPicker_sealedTokens", "text", text)
+end
+
+local function setSealTokenPickerAvailability(tokensInBag, sealedTokenGuids)
+  sealTokenPicker.available = {}
+
+  for index, optionName in ipairs(sealTokenPicker.options) do
+    local available = (tokensInBag[optionName] or 0) > 0
+    sealTokenPicker.available[optionName] = available
+    UI.setAttribute("sealTokenPicker_image" .. index, "color", available and "white" or "#666666")
+  end
+
+  setSealTokenPickerSealedTokens(sealedTokenGuids)
+end
+
+local function setSealTokenPickerOptions(options, tokensInBag, sealedTokenGuids)
+  for index = 1, SEAL_PICKER_SLOTS do
+    local optionName = options[index]
+    local imageName  = optionName and ("token-" .. namesToIds[optionName])
+    UI.setAttribute("sealTokenPicker_image" .. index, "active", imageName ~= nil)
+    UI.setAttribute("sealTokenPicker_image" .. index, "image", imageName or "")
+  end
+
+  -- adjust height of window and grid
+  local rows   = MathLib.roundUp(#options / 6)
+  local height = 100 * rows + 16 * (rows - 1)
+  UI.setAttribute("sealTokenPicker", "height", height + 165)
+  setSealTokenPickerAvailability(tokensInBag, sealedTokenGuids)
+end
+
+function showSealTokenPicker(params)
+  if #params.options == 0 then return false end
+  if #params.options > SEAL_PICKER_SLOTS then return false end
+  if getObjectFromGUID(params.cardGuid) == nil then return false end
+
+  sealTokenPicker = {
+    cardGuid    = params.cardGuid,
+    playerColor = params.playerColor,
+    options     = params.options,
+    available   = {}
+  }
+  setSealTokenPickerOptions(params.options, params.tokensInBag, params.sealedTokenGuids)
+  UI.setAttribute("sealTokenPicker", "visibility", params.playerColor)
+  UI.setAttribute("sealTokenPicker", "active", true)
+  return true
+end
+
+function updateSealTokenPickerOptions(params)
+  if params.cardGuid ~= sealTokenPicker.cardGuid then return end
+  if #params.options > SEAL_PICKER_SLOTS then return end
+
+  if #params.options == 0 then
+    closeSealTokenPicker()
+    return
+  end
+
+  sealTokenPicker.options = params.options
+  setSealTokenPickerOptions(params.options, params.tokensInBag, params.sealedTokenGuids)
+end
+
+function updateSealTokenPickerAvailability(params)
+  if params.cardGuid ~= sealTokenPicker.cardGuid then return end
+  setSealTokenPickerAvailability(params.tokensInBag, params.sealedTokenGuids)
+end
+
+function closeSealTokenPickerForCard(card)
+  if card.getGUID() == sealTokenPicker.cardGuid then
+    closeSealTokenPicker()
+  end
+end
+
+function onClick_closeSealTokenPicker(player)
+  if player.color == sealTokenPicker.playerColor then
+    closeSealTokenPicker()
+  end
+end
+
+function onClick_sealTokenPickerOption(player, _, id)
+  if player.color ~= sealTokenPicker.playerColor then return end
+
+  local optionIndex = tonumber(string.match(id, "^sealTokenPicker_image(%d+)$"))
+  local tokenName   = optionIndex and sealTokenPicker.options[optionIndex]
+  if not tokenName or not sealTokenPicker.available[tokenName] then return end
+
+  local card = getObjectFromGUID(sealTokenPicker.cardGuid)
+  if card == nil then
+    printToColor("The card for this token picker is no longer available.", player.color)
+    closeSealTokenPicker()
+    return
+  end
+
+  card.call("sealTokenFromPicker", { name = tokenName, playerColor = player.color })
+end
+
+function onClick_releaseSealTokenPicker(player)
+  if player.color ~= sealTokenPicker.playerColor then return end
+
+  local card = getObjectFromGUID(sealTokenPicker.cardGuid)
+  if card == nil then
+    closeSealTokenPicker()
+    return
+  end
+
+  card.call("releaseLastTokenFromPicker", player.color)
+end
+
 -- toggles the visibility of the respective UI
 ---@param player tts__Player Player that triggered this
 ---@param windowId string Name of the UI to toggle
@@ -3129,6 +3364,7 @@ function createGlobalXml()
   table.insert(globalXml, createChaosTokenSplashUI())
   table.insert(globalXml, ChaosTokenStatsUi.buildXml())
   table.insert(globalXml, createClueSpendingUI())
+  table.insert(globalXml, createSealTokenPickerUI())
   for _, element in ipairs(NavigationOverlayApi.getXml()) do
     table.insert(globalXml, element)
   end

@@ -841,6 +841,10 @@ function setConnectionDrawState(state)
   rebuildConnectionList()
   drawBaseConnections()
   updateSave()
+
+  if state == false then
+    self.setVectorLines({})
+  end
 end
 
 -- called by the option panel to edit the location connection color

@@ -34,6 +34,53 @@ do
     })
   end
 
+  -- opens the visual chaos-token picker for a card
+  ---@param card tts__Object Card that seals the selected token
+  ---@param playerColor string Color of the player opening the picker
+  ---@param options table List of eligible token names
+  ---@param sealedTokenGuids table GUIDs of tokens currently sealed on the card
+  ---@return boolean: True if the picker opened, false if it cannot display the options
+  function GlobalApi.showSealTokenPicker(card, playerColor, options, tokensInBag, sealedTokenGuids)
+    return Global.call("showSealTokenPicker", {
+      cardGuid         = card.getGUID(),
+      playerColor      = playerColor,
+      options          = options,
+      tokensInBag      = tokensInBag,
+      sealedTokenGuids = sealedTokenGuids
+    })
+  end
+
+  -- refreshes the token choices in the currently open picker
+  ---@param card tts__Object Card that owns the picker
+  ---@param options table List of eligible token names
+  ---@param sealedTokenGuids table GUIDs of tokens currently sealed on the card
+  function GlobalApi.updateSealTokenPickerOptions(card, options, tokensInBag, sealedTokenGuids)
+    Global.call("updateSealTokenPickerOptions", {
+      cardGuid         = card.getGUID(),
+      options          = options,
+      tokensInBag      = tokensInBag,
+      sealedTokenGuids = sealedTokenGuids
+    })
+  end
+
+  -- updates availability without changing the visible token choices
+  ---@param card tts__Object Card that owns the picker
+  ---@param tokensInBag table Counts of token names currently in the chaos bag
+  ---@param sealedTokenGuids table GUIDs of tokens currently sealed on the card
+  function GlobalApi.updateSealTokenPickerAvailability(card, tokensInBag, sealedTokenGuids)
+    Global.call("updateSealTokenPickerAvailability", {
+      cardGuid         = card.getGUID(),
+      tokensInBag      = tokensInBag,
+      sealedTokenGuids = sealedTokenGuids
+    })
+  end
+
+  -- closes the picker belonging to a card
+  ---@param card tts__Object Card that owns the picker
+  function GlobalApi.closeSealTokenPickerForCard(card)
+    Global.call("closeSealTokenPickerForCard", card)
+  end
+
   -- Fades out an XML element and its children
   ---@param id string ID of the XML element
   ---@param owner? tts__Object Object that owns the XML (or nil if Global)

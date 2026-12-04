@@ -124,30 +124,13 @@ do
     end
 
     -- For multiple cards construct a deck and spawn that
-    local dataList     = {}
-    local sidewaysDeck = true
+    local dataList = {}
     for _, spawnCard in ipairs(cardList) do
       table.insert(dataList, spawnCard.data)
-
-      -- set sidewaysDeck to false if any card is not a sideways card
-      sidewaysDeck = (sidewaysDeck and spawnCard.data.SidewaysCard)
     end
 
-    if sidewaysDeck then
-      rot = Vector(rot) - Vector(0, 90, 0)
-    end
-
-    local deck = DeckLib.generateDeckData(dataList, pos, rot)
-
-    -- set the alt view angle for sideways decks
-    if sidewaysDeck then
-      deck.AltLookAngle = { x = 0, y = 180, z = 90 }
-    end
-
-    return spawnObjectData({
-      data              = deck,
-      callback_function = callback
-    })
+    local deckData = DeckLib.generateDeckData(dataList, pos, rot)
+    return spawnObjectData({ data = deckData, callback_function = callback })
   end
 
   -- Comparison function used to sort the cards in a deck in alphabetical order.

@@ -84,7 +84,7 @@ function onLoad(savedData)
   createButtonsAndInputs()
 
   -- maybe trigger layout() to draw percentage buttons
-  local objList = getObjectsWithTag("tempToken")
+  local objList = getObjectsWithAllTags({ "tempToken", self.getGUID() })
   if #objList > 0 then
     Wait.time(layout, 0.5)
   end
@@ -160,17 +160,17 @@ function loadDefaultValues()
   -- 1st value: token modifiers for sorting
   -- 2nd value: order for equivalent tokens (starts at 2 because of "+1" token)
   tokenPrecedence = {
-    ["Elder Sign"]  = {  100,  2 },
-    ["Skull"]       = {   -1,  3 },
-    ["Cultist"]     = {   -2,  4 },
-    ["Tablet"]      = {   -3,  5 },
-    ["Elder Thing"] = {   -4,  6 },
-    ["Auto-fail"]   = { -100,  7 },
-    ["Bless"]       = {  110,  8 },
-    ["Curse"]       = { -110,  9 },
+    ["Elder Sign"]  = { 100, 2 },
+    ["Skull"]       = { -1, 3 },
+    ["Cultist"]     = { -2, 4 },
+    ["Tablet"]      = { -3, 5 },
+    ["Elder Thing"] = { -4, 6 },
+    ["Auto-fail"]   = { -100, 7 },
+    ["Bless"]       = { 110, 8 },
+    ["Curse"]       = { -110, 9 },
     ["Frost"]       = { -105, 10 },
     ["Blood"]       = { -108, 11 },
-    [""]            = {    0, 12 }
+    [""]            = { 0, 12 }
   }
   updateSave()
 end
@@ -240,7 +240,7 @@ end
 
 -- deletes previously placed tokens
 function deleteCopiedTokens()
-  for _, token in ipairs(getObjectsWithTag("tempToken")) do
+  for _, token in ipairs(getObjectsWithAllTags({ "tempToken", self.getGUID() })) do
     token.destruct()
   end
 
@@ -370,7 +370,7 @@ function layout(_, _, isRightClick)
   local yRot = self.getRotation().y
   local data = {}
   for i, objData in ipairs(rawData) do
-    objData["Tags"] = { "tempToken" }
+    objData["Tags"] = { "tempToken", self.getGUID() }
 
     -- remove GUID to avoid issues for high latency clients
     objData["GUID"] = nil

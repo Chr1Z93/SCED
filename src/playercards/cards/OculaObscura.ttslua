@@ -1,6 +1,6 @@
-VALID_TOKENS = {
+VALID_TOKENS    = {
   ["+1"] = true,
-  ["0"] = true,
+  ["0"]  = true,
   ["-1"] = true,
   ["-2"] = true,
   ["-3"] = true,
@@ -11,9 +11,9 @@ VALID_TOKENS = {
   ["-8"] = true
 }
 
-MAX_SEALED = 1
-RESOLVE_TOKEN = true
-hasXML = true
+MAX_SEALED      = 1
+RESOLVE_TOKEN   = true
+hasXML          = true
 isHelperEnabled = false
 
 require("playercards/CardsThatSealTokens")
@@ -23,14 +23,14 @@ local ChaosBagApi = require("chaosbag/ChaosBagApi")
 function getSaveData()
   return {
     isHelperEnabled = isHelperEnabled,
-    loopId = loopId
+    loopId          = loopId
   }
 end
 
 function onLoad2(loadedData)
   if loadedData then
     isHelperEnabled = loadedData.isHelperEnabled or false
-    loopId = loadedData.loopId
+    loopId          = loadedData.loopId
   end
 
   createHelperXML()
@@ -41,20 +41,20 @@ function createHelperXML()
   local xmlTable = { {
     tag = "Button",
     attributes = {
-      active = "false",
-      id = "Helper",
-      height = 360,
-      width = 1400,
-      rotation = "0 0 180",
-      scale = "0.1 0.1 1",
-      position = "0 130 -40",
-      padding = "50 50 50 50",
-      font = "font_teutonic-arkham",
-      fontSize = 250,
-      onClick = "triggerXMLTokenLabelCreation",
-      color = "#77674DE6",
+      active    = "false",
+      id        = "Helper",
+      height    = 360,
+      width     = 1400,
+      rotation  = "0 0 180",
+      scale     = "0.1 0.1 1",
+      position  = "0 130 -40",
+      padding   = "50 50 50 50",
+      font      = "font_teutonic-arkham",
+      fontSize  = 250,
+      onClick   = "triggerXMLTokenLabelCreation",
+      color     = "#77674DE6",
       textColor = "White",
-      text = "Seal Token"
+      text      = "Seal Token"
     },
   } }
   self.UI.setXmlTable(xmlTable)
@@ -62,7 +62,7 @@ end
 
 function triggerXMLTokenLabelCreation(player)
   local sealedTokens = getSealedTokens()
-  local playerColor = player.color
+  local playerColor  = player.color
   if #sealedTokens == 0 then
     local oculaGUID = self.getGUID()
     ChaosBagApi.removeTokenFromPlay("seal", VALID_TOKENS, nil, nil, nil, oculaGUID, playerColor)
