@@ -7,8 +7,8 @@ local PlayermatApi         = require("playermat/PlayermatApi")
 local TokenArrangerApi     = require("tokens/TokenArrangerApi")
 
 sealedTokens               = {}
+tokensInBag                = {}
 local ID_URL_MAP           = {}
-local tokensInBag          = {}
 
 -- XML background color for each token for label when stacked
 local TOKEN_COLOR          = {
@@ -216,13 +216,14 @@ function generateContextMenu()
       end, KEEP_OPEN)
     end
   end
+
+  if generateContextMenu2 then generateContextMenu2() end
 end
 
 -- generates a list of chaos tokens that is in the chaos bag
 function readBag()
   local chaosbag = ChaosBagApi.findChaosBag()
-  tokensInBag = {}
-
+  tokensInBag    = {}
   for _, token in ipairs(chaosbag.getObjects()) do
     tokensInBag[token.name] = (tokensInBag[token.name] or 0) + 1
   end

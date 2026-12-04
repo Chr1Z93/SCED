@@ -1,10 +1,51 @@
-VALID_TOKENS = {}
-INVALID_TOKENS = {
+VALID_TOKENS    = {}
+INVALID_TOKENS  = {
   ["Auto-fail"] = true
 }
 
 UPDATE_ON_HOVER = true
-KEEP_OPEN = true
-MAX_SEALED = 3
+KEEP_OPEN       = true
+MAX_SEALED      = 3
+
+function generateContextMenu2()
+  self.addContextMenuItem("Smart Seal", smartSeal)
+end
 
 require("playercards/CardsThatSealTokens")
+
+local function getCount(name)
+  return tokensInBag[name] or 0
+end
+
+function smartSeal(playerColor)
+  -- stop if something is already sealed here
+  if #sealedTokens > 0 then
+    broadcastToColor("There's already something sealed here!", playerColor, "Red")
+    return
+  end
+
+  -- check if at least 3 positive tokens exist
+  if getCount("Bless") + getCount("0") + getCount("+1") + getCount("Elder Sign") < 3 then
+    broadcastToColor("There aren't enough tokens for smart sealing!", playerColor, "Red")
+    return
+  end
+
+  -- seal up to 3 tokens by priority (Bless > 0 > +1 > Elder Sign)
+  local count = 0
+  for _, name in ipairs({ "Bless", "0", "+1", "Elder Sign" }) do
+    local available = getCount(name)
+    local toSeal    = math.min(available, 3 - count)
+
+    for _ = 1, toSeal do
+      sealToken(name, playerColor)
+      count = count + 1
+    end
+
+    if count == 3 then
+      broadcastToColor("Smart Seal completed.", playerColor, "Green")
+      return
+    end
+  end
+
+  broadcastToColor("Smart Seal couldn't be completed!", playerColor, "Red")
+end
