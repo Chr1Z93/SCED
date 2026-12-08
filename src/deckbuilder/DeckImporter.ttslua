@@ -167,7 +167,7 @@ function makeDeckIdFields()
   iParams.alignment      = 3 -- Center
   iParams.color          = FIELD_COLOR
   iParams.font_color     = { 0, 0, 0 }
-  iParams.validation     = 4 -- alphanumeric (to support arkham.build IDs)
+  iParams.validation     = 1 -- no validation (to support IDs with dashes)
 
   -- White
   iParams.input_function = "whiteDeckChanged"

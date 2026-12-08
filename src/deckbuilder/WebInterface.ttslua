@@ -436,12 +436,12 @@ do
       table.insert(deckUri, configuration.arkhambuild_published_deck)
     end
 
-    -- special handling for Whimsical
-    if configuration.maybe_enforce_ArkhamDB and string.sub(deckId, 1, 1) == "0" and #deckId ~= 15 then
+    -- check for Yujian API
+    if #deckId == 36 then
       deckUri = {
-        configuration.ArkhamDB_api_uri,
-        configuration.ArkhamDB_private_deck,
-        deckId
+        configuration.yujian_api_uri,
+        deckId,
+        configuration.yujian_suffix
       }
     end
 
