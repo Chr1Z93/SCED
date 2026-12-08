@@ -30,11 +30,13 @@
   <Row preferredHeight="30">
     <Cell>
       <Text id="countBless"
+        alignment="MiddleCenter"
         fontSize="25"
         text="0 + 0"/>
     </Cell>
     <Cell>
       <Text id="countCurse"
+        alignment="MiddleCenter"
         fontSize="25"
         text="0 + 0"/>
     </Cell>
