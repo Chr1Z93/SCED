@@ -3,6 +3,7 @@ do
   local GlobalApi          = require("Global/GlobalApi")
   local PlayAreaApi        = require("playarea/PlayAreaApi")
   local PlayermatApi       = require("playermat/PlayermatApi")
+  local TableLib           = require("util/TableLib")
   local TabooList          = require("deckbuilder/TabooList")
   local WebRequestLib      = require("util/WebRequestLib")
 
@@ -253,8 +254,17 @@ do
   local function checkTaboos(tabooId, slots, deckMeta, matColor)
     if not tabooId or not TabooList[tabooId] then return end
 
+    local tabooCards = {}
+
+    -- assume FAQ 2.5 to be active if later taboo list is chosen
+    if tabooId < 11 then
+      tabooCards = TabooList[tabooId].cards
+    else
+      tabooCards = TableLib.merge(TabooList[10].cards, TabooList[tabooId].cards)
+    end
+
     -- handle regular deck
-    for cardId, _ in pairs(TabooList[tabooId].cards) do
+    for cardId, _ in pairs(tabooCards) do
       if slots[cardId] ~= nil then
         -- Make sure there's a taboo version of the card before we replace it
         -- SCED only maintains the most recent taboo cards. If a deck is using
