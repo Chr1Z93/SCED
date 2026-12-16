@@ -14,7 +14,7 @@ jobs:
       contents: write
       actions: read
     steps:
-      - uses: actions/checkout@v6.0.2
+      - uses: actions/checkout@v7.0.1
 
       - name: Make TTSModManager executable
         run: chmod +x .vscode/bin/TTSModManager
@@ -42,13 +42,13 @@ jobs:
         shell: bash
 
       - name: Upload built mod
-        uses: actions/upload-artifact@v7.0.1
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: TTSMod
           path: ./${{ env.filename }}
 
       - name: Add built mod to release
-        uses: softprops/action-gh-release@v3.0.0
+        uses: softprops/action-gh-release@v3.0.5
         if: startsWith(github.ref, 'refs/tags/')
         with:
           files: ${{ env.filename }}

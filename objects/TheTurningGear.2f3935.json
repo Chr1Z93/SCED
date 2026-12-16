@@ -6,19 +6,19 @@
     "r": 0.39216
   },
   "CustomMesh": {
-    "DiffuseURL": "https://steamusercontent-a.akamaihd.net/ugc/17342867013126019534/9C0DFD8DFD953F999D3360F2C3B86BF0979A48FB/",
+    "DiffuseURL": "https://steamusercontent-a.akamaihd.net/ugc/9924356833481543002/41D025C43834D0E0F28BF4CB6D68A0FD295ADD47/",
     "MaterialIndex": 3,
     "MeshURL": "https://steamusercontent-a.akamaihd.net/ugc/62583916778515333/9F0BE0C211BE3BD1725B4B855F5D3C9C0D020394/",
     "TypeIndex": 0
   },
-  "Description": "by TheBeard",
-  "GMNotes": "{\"filename\":\"when_the_world_screamed\"}",
+  "Description": "by Olivia Juliet",
+  "GMNotes": "{\"filename\":\"turning_gear\"}",
   "GUID": "2f3935",
   "Hands": false,
   "HideWhenFaceDown": false,
   "LuaScript": "require(\"core/DownloadBox\")",
   "Name": "Custom_Model",
-  "Nickname": "When the World Screamed",
+  "Nickname": "The Turning Gear",
   "Transform": {
     "posX": 40,
     "posY": 1.481,
