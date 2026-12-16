@@ -423,6 +423,37 @@ end
 -- Wendy's Menu (context menu for cards on hotkey press)
 ---------------------------------------------------------
 
+function onObjectSpawn(obj)
+  if not obj.hasTag("BlurseMenu") then return end
+
+  addBlurseMenu(obj, obj.hasTag("NoCurse"))
+end
+
+function addBlurseMenu(obj, noCurse)
+  local tokenTypes = { "Bless" }
+  if not noCurse then
+    table.insert(tokenTypes, "Curse")
+  end
+
+  for _, tokenType in ipairs(tokenTypes) do
+    obj.addContextMenuItem("Seal " .. tokenType, function(col) sealToken(tokenType, col, obj) end, true)
+    obj.addContextMenuItem("Release " .. tokenType, function(col) releaseToken(tokenType, col, obj) end)
+    obj.addContextMenuItem("Resolve " .. tokenType, function(col) resolveToken(tokenType, col, obj) end)
+  end
+
+  obj.addTag("BlurseMenu")
+  obj.addTag("CardThatSeals")
+
+  if noCurse then
+    obj.addTag("NoCurse")
+  else
+    obj.removeTag("NoCurse")
+  end
+
+  sealedTokenGuids[obj.getGUID()] = {}
+  updateSave()
+end
+
 function addBlurseSealingMenu(parameters)
   local playerColor   = parameters.playerColor
   local hoveredObject = parameters.hoveredObject
@@ -431,35 +462,13 @@ function addBlurseSealingMenu(parameters)
   if hoveredObject == nil or hoveredObject.type ~= "Card" then
     broadcastToColor("Right-click seal options can only be added to cards.", playerColor)
     return
-  elseif hoveredObject.hasTag("CardThatSeals") or hoveredObject.getVar("MENU_ADDED") == true then
+  elseif hoveredObject.hasTag("CardThatSeals") or hoveredObject.hasTag("BlurseMenu") then
     broadcastToColor("This card already has a sealing context menu.", playerColor)
     return
   end
 
-  local tokenTypes = { "Bless" }
-  if not noCurse then
-    table.insert(tokenTypes, "Curse")
-  end
-
-  for _, tokenType in ipairs(tokenTypes) do
-    hoveredObject.addContextMenuItem("Seal " .. tokenType, function(color)
-      sealToken(tokenType, color, hoveredObject)
-    end, true)
-
-    hoveredObject.addContextMenuItem("Release " .. tokenType, function(color)
-      releaseToken(tokenType, color, hoveredObject)
-    end)
-
-    hoveredObject.addContextMenuItem("Resolve " .. tokenType, function(color)
-      resolveToken(tokenType, color, hoveredObject)
-    end)
-  end
-
-  broadcastToColor("Right-click seal options added to " .. hoveredObject.getName(), playerColor)
-  hoveredObject.setVar("MENU_ADDED", true)
-  hoveredObject.addTag("CardThatSeals")
-  sealedTokenGuids[hoveredObject.getGUID()] = {}
-  updateSave()
+  addBlurseMenu(hoveredObject, noCurse)
+  broadcastToColor("Right-click seal options added to " .. hoveredObject.getName() .. ".", playerColor)
 end
 
 function sealToken(type, playerColor, hoveredObject)
@@ -569,11 +578,16 @@ end
 
 function actualUpdateStackSize(parentGuid)
   local tokenGuids = sealedTokenGuids[parentGuid]
-  if #tokenGuids <= 1 then return end
+  if #tokenGuids == 0 then return end
 
   -- get topmost sealed token
   local topToken = getObjectFromGUID(tokenGuids[#tokenGuids])
   if topToken == nil then return end
+
+  if #tokenGuids == 1 then
+    topToken.UI.setXml("")
+    return
+  end
 
   topToken.UI.setXmlTable({ {
     tag = "Panel",
