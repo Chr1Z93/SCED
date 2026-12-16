@@ -37,5 +37,9 @@ do
     return getDeckImporter().call("loadDecks")
   end
 
+  function DeckImporterApi.markPlayerCards()
+    return getDeckImporter.call("markPlayerCards")
+  end
+
   return DeckImporterApi
 end
