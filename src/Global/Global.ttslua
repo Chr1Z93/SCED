@@ -778,7 +778,13 @@ function onObjectSpawn(obj)
   if obj.hasTag("ShuffleMe") then
     obj.shuffle()
     obj.removeTag("ShuffleMe")
-    printToAll(obj.getName() .. " was shuffled.")
+
+    local name = obj.getName()
+    if name == "" then
+      name = "Unnamed Object (GUID: " .. obj.getGUID() .. ")"
+    end
+
+    printToAll("'" .. name .. "' was shuffled.")
   end
 
   maybeAddDecalToChaosToken(obj)
