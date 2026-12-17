@@ -1,0 +1,11 @@
+{
+  "id": "13093a-t",
+  "type": "Asset",
+  "class": "Neutral",
+  "level": 0,
+  "traits": "Condition. Blight.",
+  "permanent": true,
+  "startsInPlay": true,
+  "encounterSet": "Blood Money",
+  "cycle": "Children of Blood"
+}

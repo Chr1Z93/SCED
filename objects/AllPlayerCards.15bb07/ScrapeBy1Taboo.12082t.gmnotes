@@ -1,0 +1,10 @@
+{
+  "id": "12082-t",
+  "type": "Event",
+  "class": "Survivor",
+  "cost": 1,
+  "level": 1,
+  "traits": "Fortune.",
+  "wildIcons": 1,
+  "cycle": "Core 2026"
+}
