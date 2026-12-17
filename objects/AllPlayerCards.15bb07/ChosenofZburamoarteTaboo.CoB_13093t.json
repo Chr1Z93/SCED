@@ -1,0 +1,30 @@
+{
+  "CardID": 100,
+  "CustomDeck": {
+    "1": {
+      "BackIsHidden": true,
+      "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/18349390826484284351/FCC23F0C60FC1EFB6421E2479AE990A95EFCB4FD/",
+      "FaceURL": "https://steamusercontent-a.akamaihd.net/ugc/13006474668593475596/D840A4C00711F9106FEE14692DE7E58E4E8AEFC7/",
+      "NumHeight": 1,
+      "NumWidth": 1,
+      "Type": 0,
+      "UniqueBack": true
+    }
+  },
+  "Description": "Fighting the Hunger",
+  "GMNotes_path": "AllPlayerCards.15bb07/ChosenofZburamoarteTaboo.CoB_13093t.gmnotes",
+  "GUID": "CoB_13093t",
+  "LuaScript": "require(\"playercards/cards/ChosenofZburamoarte\")",
+  "Name": "Card",
+  "Nickname": "Chosen of Zburamoarte (Taboo)",
+  "Tags": [
+    "Asset",
+    "PlayerCard"
+  ],
+  "Transform": {
+    "rotY": 270,
+    "scaleX": 1,
+    "scaleY": 1,
+    "scaleZ": 1
+  }
+}

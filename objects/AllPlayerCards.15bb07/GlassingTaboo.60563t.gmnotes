@@ -1,0 +1,12 @@
+{
+  "id": "60563-t",
+  "type": "Event",
+  "class": "Survivor",
+  "cost": 2,
+  "level": 0,
+  "traits": "Insight. Trap.",
+  "intellectIcons": 1,
+  "agilityIcons": 1,
+  "wildIcons": 1,
+  "cycle": "Starters 2026"
+}

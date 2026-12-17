@@ -1,0 +1,28 @@
+{
+  "CardID": 100,
+  "CustomDeck": {
+    "1": {
+      "BackIsHidden": true,
+      "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940352139/A2D42E7E5C43D045D72CE5CFC907E4F886C8C690/",
+      "FaceURL": "https://steamusercontent-a.akamaihd.net/ugc/16249619691714844506/02B4A7E5D9A18250FFE7EBE842438C05173FC176/",
+      "NumHeight": 1,
+      "NumWidth": 1,
+      "Type": 0
+    }
+  },
+  "Description": "Wealthy Benefactor",
+  "GMNotes_path": "AllPlayerCards.15bb07/MarcusSengstacke2Taboo.60375t.gmnotes",
+  "GUID": "60375t",
+  "Name": "Card",
+  "Nickname": "Marcus Sengstacke (2) (Taboo)",
+  "Tags": [
+    "Asset",
+    "PlayerCard"
+  ],
+  "Transform": {
+    "rotY": 270,
+    "scaleX": 1,
+    "scaleY": 1,
+    "scaleZ": 1
+  }
+}

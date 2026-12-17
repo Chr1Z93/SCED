@@ -3,16 +3,32 @@ local ChaosBagApi = require("chaosbag/ChaosBagApi")
 VALID_TOKENS      = { ["Blood"] = true }
 INVALID_TOKENS    = {}
 KEEP_OPEN         = true
-MAX_SEALED        = 5
+MAX_SEALED        = 3
 
 function onLoad2()
   self.addContextMenuItem("Add 5 Blood", function()
-    local state = ChaosBagApi.getChaosBagState()
-    for i = 1, 5 do
+    local state      = ChaosBagApi.getChaosBagState()
+    local bloodCount = 0
+    for _, token in ipairs(state) do
+      if token == "blood" then
+        bloodCount = bloodCount + 1
+      end
+    end
+
+    local tokensToAdd = math.min(5, math.max(0, 12 - bloodCount))
+    for i = 1, tokensToAdd do
       table.insert(state, "blood")
     end
+
     ChaosBagApi.setChaosBagState(state)
-    broadcastToAll("Added 5 Blood tokens")
+
+    if tokensToAdd == 1 then
+      broadcastToAll("Added 1 Blood token")
+    elseif tokensToAdd > 0 then
+      broadcastToAll("Added " .. tokensToAdd .. " Blood tokens")
+    else
+      broadcastToAll("Blood token limit reached")
+    end
   end)
 end
 

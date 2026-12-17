@@ -425,7 +425,7 @@ function doUpkeep(player, clickType)
         if cardMetadata.id == "08031" then
           -- detect Forced Learning to handle card drawing accordingly
           forcedLearning = true
-        elseif cardMetadata.id == "60362" or cardMetadata.id == "60375" then
+        elseif cardMetadata.id == "60362" or cardMetadata.id == "60375" or cardMetadata.id == "60362-t" or cardMetadata.id == "60375-t" then
           -- Marcus Sengstacke adds 1 resource
           marcusSengstacke = true
         end
