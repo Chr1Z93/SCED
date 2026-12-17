@@ -35,6 +35,16 @@ local privateDeck               = true
 local loadNewestDeck            = true
 local standalone                = false
 
+-- for stopping multiple collisions of the same object
+local collisionTable            = {}
+
+local VALID_MATCOLORS           = {
+  White  = true,
+  Orange = true,
+  Green  = true,
+  Red    = true
+}
+
 function onSave() return JSON.encode(getUiState()) end
 
 function onLoad(savedData)
@@ -76,7 +86,29 @@ function markPlayerCards()
       end
     end
   end
-  broadcastToAll("Marked all player cards.")
+  broadcastToAll("Marked all player cards near playermats with placed investigators.")
+end
+
+function onCollisionEnter(collisionInfo)
+  local object = collisionInfo.collision_object
+
+  -- early exit for better performance
+  if object.type ~= "Card" then return end
+
+  -- only continue if card didn't already collide
+  if collisionTable[object] ~= nil then return end
+  collisionTable[object] = true
+  Wait.frames(function() collisionTable[object] = nil end, 1)
+
+  local memo = object.getMemo()
+  if not VALID_MATCOLORS[memo] then return end
+
+  local name = object.getName()
+  if name == "" then name = "Unnamed Card (GUID: " .. object.getGUID() .. ")" end
+
+  local playerColor = PlayermatApi.getPlayerColor(memo)
+  local playerName  = GlobalApi.getColoredName(playerColor)
+  printToAll(name .. " is owned by " .. playerName .. ".")
 end
 
 -- Returns a table with the full state of the UI, including options and deck IDs.
