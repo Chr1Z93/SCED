@@ -1,0 +1,12 @@
+{
+  "id": "60375-t",
+  "type": "Asset",
+  "slot": "Ally",
+  "class": "Rogue",
+  "cost": 2,
+  "level": 2,
+  "traits": "Ally. Patron.",
+  "willpowerIcons": 1,
+  "intellectIcons": 1,
+  "cycle": "Starters 2026"
+}

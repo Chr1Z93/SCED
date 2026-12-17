@@ -1,0 +1,26 @@
+{
+  "CardID": 100,
+  "CustomDeck": {
+    "1": {
+      "BackIsHidden": true,
+      "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/2342503777940352139/A2D42E7E5C43D045D72CE5CFC907E4F886C8C690/",
+      "FaceURL": "https://steamusercontent-a.akamaihd.net/ugc/14667814586878796272/72E30E3CF90C3C2C0DDE9938FB6022C4A87DB93E/",
+      "NumHeight": 1,
+      "NumWidth": 1,
+      "Type": 0
+    }
+  },
+  "GMNotes_path": "AllPlayerCards.15bb07/OuttheDoor1Taboo.60373t.gmnotes",
+  "GUID": "60373t",
+  "Name": "Card",
+  "Nickname": "Out the Door (1) (Taboo)",
+  "Tags": [
+    "PlayerCard"
+  ],
+  "Transform": {
+    "rotY": 270,
+    "scaleX": 1,
+    "scaleY": 1,
+    "scaleZ": 1
+  }
+}
