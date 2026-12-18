@@ -38,6 +38,9 @@ local dynamicTokensPerCard        = {}
 
 local chaosTokens                 = {}
 local chaosTokensLastMatGUID      = nil
+local TOKEN_SPLASH_FADE_TIME      = 1
+local tokenSplashVisible          = false
+local tokenSplashHideUntil        = 0
 local namesToIds
 
 -- chaos token stat tracking (intentionally global!)
@@ -1301,22 +1304,18 @@ function drawChaosToken(params)
   return token
 end
 
+local function hideTokenSplash(duration)
+  tokenSplashVisible   = false
+  tokenSplashHideUntil = Time.time + duration
+  UI.setAttribute("CTS_main", "animationDuration", duration)
+  UI.hide("CTS_main")
+end
+
 -- splash drawn chaos token(s)
 ---@param matColor? string Color of the mat that is drawing (nil to hide the splash screen)
 function tokenSplash(matColor)
-  if matColor == nil then
-    -- Check if it is already hidden
-    local active = UI.getAttribute("CTS_main", "active")
-    if active == false or active == "false" or active == "False" then return end
-  else
-    -- Work out the visibility from the settings
-    local visibility = getTokenSplashVisibility(matColor)
-    if visibility == "" then return end
-    UI.setAttribute("CTS_main", "visibility", visibility)
-  end
-
-  local initialDelay = 0.5
-  local fadeTime     = 1
+  local initialDelay = tokenSplashVisible and 0 or 0.5
+  local fadeTime     = TOKEN_SPLASH_FADE_TIME
   local screenTime   = 1
 
   if waitIds["hideChaosSplash"] then
@@ -1334,14 +1333,23 @@ function tokenSplash(matColor)
     waitIds["updateChaosSplash"] = nil
   end
 
-  -- keep current state when hiding
-  stopXmlFade(matColor == nil)
+  if matColor == nil and waitIds["startTokenSplash"] then
+    Wait.stop(waitIds["startTokenSplash"])
+    waitIds["startTokenSplash"] = nil
+  end
 
-  -- quick fade-out
-  if matColor == nil then
-    waitIds["hideChaosSplash"] = Wait.time(function()
-      fadeXml({ id = "CTS_main", direction = "out", time = fadeTime / 3 })
-    end, 0.02)
+  local visibility = matColor and getTokenSplashVisibility(matColor)
+  if not visibility or visibility == "" then
+    if tokenSplashVisible then
+      waitIds["hideChaosSplash"] = Wait.time(function() hideTokenSplash(fadeTime / 3) end, 0.02)
+    end
+    return
+  end
+
+  -- Let the previous native fade-out finish before replacing its contents.
+  local remaining = tokenSplashHideUntil - Time.time
+  if remaining > 0 then
+    waitIds["startTokenSplash"] = Wait.time(function() tokenSplash(matColor) end, remaining)
     return
   end
 
@@ -1359,15 +1367,10 @@ function tokenSplash(matColor)
     end
   end
 
-  UI.setAttribute("CTS_main", "active", false)
-  UI.setAttribute("CTS_modifier", "active", false)
-  UI.setAttribute("CTS_description", "active", false)
-
   -- calculate container width
   local elementWidth   = 200
   local elementSpacing = 20
   local containerWidth = elementWidth * #tokenNames + elementSpacing * (#tokenNames - 1)
-  UI.setAttribute("CTS_image_container", "width", containerWidth)
 
   local leftEdgePositionX = -containerWidth / 2
 
@@ -1377,6 +1380,9 @@ function tokenSplash(matColor)
 
   -- update the XML
   waitIds["updateChaosSplash"] = Wait.frames(function()
+    UI.setAttribute("CTS_main", "visibility", visibility)
+    UI.setAttribute("CTS_image_container", "width", containerWidth)
+
     for i = 1, 5 do
       local tokenName          = tokenNames[i]
       local tokenReference     = tokenReferences[i]
@@ -1475,14 +1481,17 @@ function tokenSplash(matColor)
 
     XmlLib.setAttributes("CTS_description", descriptionAttributes)
 
-    -- fade it in after changes have been applied
-    waitIds["showChaosSplash"] = Wait.time(function()
-      fadeXml({ id = "CTS_main", direction = "in", time = fadeTime })
-    end, initialDelay)
+    -- Additional draws update the visible splash without restarting its fade-in.
+    if not tokenSplashVisible then
+      waitIds["showChaosSplash"] = Wait.time(function()
+        tokenSplashVisible = true
+        UI.setAttribute("CTS_main", "animationDuration", fadeTime)
+        UI.show("CTS_main")
+      end, initialDelay)
+    end
 
-    -- fade it out after a delay
     waitIds["hideChaosSplash"] = Wait.time(function()
-      fadeXml({ id = "CTS_main", direction = "out", time = fadeTime })
+      hideTokenSplash(fadeTime)
     end, initialDelay + fadeTime + screenTime)
   end, 5)
 end
@@ -3732,7 +3741,13 @@ function createChaosTokenSplashUI()
   -- create the main panel that holds the splash screen elements
   local mainPanelXml = {
     tag        = "Panel",
-    attributes = { id = "CTS_main", active = "false" },
+    attributes = {
+      id                = "CTS_main",
+      active            = "false",
+      showAnimation     = "FadeIn",
+      hideAnimation     = "FadeOut",
+      animationDuration = TOKEN_SPLASH_FADE_TIME
+    },
     children   = {}
   }
 
