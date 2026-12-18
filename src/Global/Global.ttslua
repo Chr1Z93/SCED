@@ -1302,7 +1302,7 @@ function drawChaosToken(params)
   return token
 end
 
--- Cache the attributes actually sent to the splash, not the token names.
+-- cache XML attributes to reduce XML updates
 local function setSplashAttribute(id, key, value)
   local cached = tokenSplashAttributes[id] or {}
   if cached[key] == value then return end
