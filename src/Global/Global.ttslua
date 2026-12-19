@@ -1323,13 +1323,80 @@ local function setSplashAttributes(id, attributes)
   end
 end
 
+-- Splash images and text are white, with a black outline on text.
+local splashColors = {}
+local splashOutlines = {}
+local splashFade = { images = {}, texts = {} }
+local OUTLINE_STEPS = 10
+
+local function setSplashAlpha(fade, alpha)
+  local byte = math.floor(alpha * 255 + 0.5)
+  if fade.byte == byte then return end
+  fade.byte = byte
+
+  local color = splashColors[byte]
+  if not color then
+    color = byte == 255 and "#FFFFFF" or string.format("#FFFFFF%02X", byte)
+    splashColors[byte] = color
+  end
+  for _, id in ipairs(fade.images) do UI.setAttribute(id, "color", color) end
+  if #fade.texts == 0 then return end
+
+  -- Updating the outline is expensive. Keep the text smooth and step only the outline.
+  local level = math.floor(byte * OUTLINE_STEPS / 255 + 0.5)
+  local outline
+  if level ~= fade.level then
+    fade.level = level
+    outline = splashOutlines[level]
+    if not outline then
+      local black = ColorLib.colorToHex(Color.fromString("black")):sub(1, 7)
+      local opacity = math.floor(level * 255 / OUTLINE_STEPS + 0.5)
+      outline = opacity == 255 and black or black .. string.format("%02X", opacity)
+      splashOutlines[level] = outline
+    end
+  end
+
+  for _, id in ipairs(fade.texts) do
+    UI.setAttribute(id, "color", color)
+    if outline then UI.setAttribute(id, "outline", outline) end
+  end
+end
+
+local function fadeTokenSplash(show, duration)
+  local fade = splashFade
+  local start = (fade.byte or 255) / 255
+  -- A new draw or an early return supersedes the running coroutine.
+  local animation = {}
+  fade.animation = animation
+  if show then
+    setSplashAlpha(fade, 0)
+    UI.setAttribute("CTS_main", "active", true)
+  end
+
+  CoroutineLib.start(function()
+    local timeStep = 0.015
+    local elapsed = 0
+    while elapsed < duration do
+      if animation ~= fade.animation then return end
+      local progress = elapsed / duration
+      setSplashAlpha(fade, show and progress or start * (1 - progress))
+      CoroutineLib.yieldSeconds(timeStep)
+      elapsed = elapsed + timeStep
+    end
+    if animation ~= fade.animation then return end
+    if not show then UI.setAttribute("CTS_main", "active", false) end
+    setSplashAlpha(fade, 1)
+  end)
+end
+
 -- splash drawn chaos token(s)
 ---@param matColor? string Color of the mat that is drawing (nil to hide the splash screen)
 function tokenSplash(matColor)
   if matColor == nil then
-    -- Check if it is already hidden
-    local active = UI.getAttribute("CTS_main", "active")
-    if active == false or active == "false" or active == "False" then return end
+    if waitIds["startTokenSplash"] then
+      Wait.stop(waitIds["startTokenSplash"])
+      waitIds["startTokenSplash"] = nil
+    end
   else
     -- Work out the visibility from the settings
     local visibility = getTokenSplashVisibility(matColor)
@@ -1356,14 +1423,15 @@ function tokenSplash(matColor)
     waitIds["updateChaosSplash"] = nil
   end
 
-  -- keep current state when hiding
-  stopXmlFade(matColor == nil)
+  splashFade.animation = nil
 
   -- quick fade-out
   if matColor == nil then
+    local active = UI.getAttribute("CTS_main", "active")
+    if active == false or active == "false" or active == "False" then return end
     tokenSplashAttributes = {}
     waitIds["hideChaosSplash"] = Wait.time(function()
-      fadeXml({ id = "CTS_main", direction = "out", time = fadeTime / 3 })
+      fadeTokenSplash(false, fadeTime / 3)
     end, 0.02)
     return
   end
@@ -1400,6 +1468,7 @@ function tokenSplash(matColor)
 
   -- update the XML
   waitIds["updateChaosSplash"] = Wait.frames(function()
+    splashFade = { images = {}, texts = {} }
     for i = 1, math.max(#tokenNames, tokenSplashSlotCount) do
       local tokenName          = tokenNames[i]
       local tokenReference     = tokenReferences[i]
@@ -1463,6 +1532,10 @@ function tokenSplash(matColor)
         end
       end
 
+      if imageAttributes.active then table.insert(splashFade.images, "CTS_image" .. i) end
+      if crossAttributes.active then table.insert(splashFade.images, "CTS_image_cross" .. i) end
+      if modifierAttributes.text ~= "" then table.insert(splashFade.texts, "CTS_modifier" .. i) end
+
       -- apply changes
       setSplashAttributes("CTS_image" .. i, imageAttributes)
       setSplashAttributes("CTS_image_cross" .. i, crossAttributes)
@@ -1498,16 +1571,17 @@ function tokenSplash(matColor)
       descriptionAttributes.color    = "#FFFFFFFF"
     end
 
+    if descriptionAttributes.text ~= "" then table.insert(splashFade.texts, "CTS_description") end
     setSplashAttributes("CTS_description", descriptionAttributes)
 
     -- fade it in after changes have been applied
     waitIds["showChaosSplash"] = Wait.time(function()
-      fadeXml({ id = "CTS_main", direction = "in", time = fadeTime })
+      fadeTokenSplash(true, fadeTime)
     end, initialDelay)
 
     -- fade it out after a delay
     waitIds["hideChaosSplash"] = Wait.time(function()
-      fadeXml({ id = "CTS_main", direction = "out", time = fadeTime })
+      fadeTokenSplash(false, fadeTime)
     end, initialDelay + fadeTime + screenTime)
   end, 5)
 end
