@@ -1324,50 +1324,52 @@ local function setSplashAttributes(id, attributes)
 end
 
 -- Splash images and text are white, with a black outline on text.
-local splashColors = {}
+local splashColors   = {}
 local splashOutlines = {}
-local splashFade = { images = {}, texts = {} }
-local OUTLINE_STEPS = 10
+local splashFade     = { images = {}, texts = {} }
+local OUTLINE_STEPS  = 10
 
 local function setSplashAlpha(fade, alpha)
   local byte = math.floor(alpha * 255 + 0.5)
   if fade.byte == byte then return end
   fade.byte = byte
 
-  local color = splashColors[byte]
-  if not color then
-    color = byte == 255 and "#FFFFFF" or string.format("#FFFFFF%02X", byte)
-    splashColors[byte] = color
+  splashColors[byte] = splashColors[byte] or string.format("#FFFFFF%02X", byte)
+  local splashColor = splashColors[byte]
+  for _, id in ipairs(fade.images) do
+    UI.setAttribute(id, "color", splashColor)
   end
-  for _, id in ipairs(fade.images) do UI.setAttribute(id, "color", color) end
+
   if #fade.texts == 0 then return end
 
   -- Updating the outline is expensive. Keep the text smooth and step only the outline.
   local level = math.floor(byte * OUTLINE_STEPS / 255 + 0.5)
-  local outline
+  local splashOutline
   if level ~= fade.level then
-    fade.level = level
-    outline = splashOutlines[level]
-    if not outline then
-      local black = ColorLib.colorToHex(Color.fromString("black")):sub(1, 7)
-      local opacity = math.floor(level * 255 / OUTLINE_STEPS + 0.5)
-      outline = opacity == 255 and black or black .. string.format("%02X", opacity)
-      splashOutlines[level] = outline
+    fade.level    = level
+    splashOutline = splashOutlines[level]
+    if not splashOutline then
+      local opacity         = math.floor(level * 255 / OUTLINE_STEPS + 0.5)
+      splashOutline         = "#000000" .. string.format("%02X", opacity)
+      splashOutlines[level] = splashOutline
     end
   end
 
   for _, id in ipairs(fade.texts) do
-    UI.setAttribute(id, "color", color)
-    if outline then UI.setAttribute(id, "outline", outline) end
+    UI.setAttribute(id, "color", splashColor)
+    if splashOutline then
+      UI.setAttribute(id, "outline", splashOutline)
+    end
   end
 end
 
 local function fadeTokenSplash(show, duration)
-  local fade = splashFade
-  local start = (fade.byte or 255) / 255
+  local fade      = splashFade
+  local start     = (fade.byte or 255) / 255
+
   -- A new draw or an early return supersedes the running coroutine.
   local animation = {}
-  fade.animation = animation
+  fade.animation  = animation
   if show then
     setSplashAlpha(fade, 0)
     UI.setAttribute("CTS_main", "active", true)
@@ -1375,7 +1377,7 @@ local function fadeTokenSplash(show, duration)
 
   CoroutineLib.start(function()
     local timeStep = 0.015
-    local elapsed = 0
+    local elapsed  = 0
     while elapsed < duration do
       if animation ~= fade.animation then return end
       local progress = elapsed / duration
