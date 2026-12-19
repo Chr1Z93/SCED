@@ -38,6 +38,7 @@ local dynamicTokensPerCard        = {}
 
 local chaosTokens                 = {}
 local chaosTokensLastMatGUID      = nil
+local tokenSplashSlotCount        = 0
 local tokenSplashAttributes       = {}
 local namesToIds
 
@@ -1399,7 +1400,7 @@ function tokenSplash(matColor)
 
   -- update the XML
   waitIds["updateChaosSplash"] = Wait.frames(function()
-    for i = 1, 5 do
+    for i = 1, math.max(#tokenNames, tokenSplashSlotCount) do
       local tokenName          = tokenNames[i]
       local tokenReference     = tokenReferences[i]
 
@@ -1467,6 +1468,8 @@ function tokenSplash(matColor)
       setSplashAttributes("CTS_image_cross" .. i, crossAttributes)
       setSplashAttributes("CTS_modifier" .. i, modifierAttributes)
     end
+
+    tokenSplashSlotCount = #tokenNames
 
     -- determine if scenario card reference data should be shown
     local descriptionAttributes = { active = false, text = "" }
