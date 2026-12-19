@@ -38,6 +38,7 @@ local dynamicTokensPerCard        = {}
 
 local chaosTokens                 = {}
 local chaosTokensLastMatGUID      = nil
+local tokenSplashAttributes       = {}
 local namesToIds
 
 -- chaos token stat tracking (intentionally global!)
@@ -1301,6 +1302,26 @@ function drawChaosToken(params)
   return token
 end
 
+-- cache XML attributes to reduce XML updates
+local function setSplashAttribute(id, key, value)
+  local cached = tokenSplashAttributes[id] or {}
+  if cached[key] == value then return end
+  UI.setAttribute(id, key, value)
+  cached[key] = value
+  tokenSplashAttributes[id] = cached
+end
+
+local function setSplashAttributes(id, attributes)
+  local cached = tokenSplashAttributes[id] or {}
+  for key, value in pairs(attributes) do
+    if cached[key] ~= value then
+      UI.setAttributes(id, attributes)
+      tokenSplashAttributes[id] = attributes
+      return
+    end
+  end
+end
+
 -- splash drawn chaos token(s)
 ---@param matColor? string Color of the mat that is drawing (nil to hide the splash screen)
 function tokenSplash(matColor)
@@ -1312,7 +1333,7 @@ function tokenSplash(matColor)
     -- Work out the visibility from the settings
     local visibility = getTokenSplashVisibility(matColor)
     if visibility == "" then return end
-    UI.setAttribute("CTS_main", "visibility", visibility)
+    setSplashAttribute("CTS_main", "visibility", visibility)
   end
 
   local initialDelay = 0.5
@@ -1339,6 +1360,7 @@ function tokenSplash(matColor)
 
   -- quick fade-out
   if matColor == nil then
+    tokenSplashAttributes = {}
     waitIds["hideChaosSplash"] = Wait.time(function()
       fadeXml({ id = "CTS_main", direction = "out", time = fadeTime / 3 })
     end, 0.02)
@@ -1361,13 +1383,13 @@ function tokenSplash(matColor)
 
   UI.setAttribute("CTS_main", "active", false)
   UI.setAttribute("CTS_modifier", "active", false)
-  UI.setAttribute("CTS_description", "active", false)
+  setSplashAttribute("CTS_description", "active", false)
 
   -- calculate container width
   local elementWidth   = 200
   local elementSpacing = 20
   local containerWidth = elementWidth * #tokenNames + elementSpacing * (#tokenNames - 1)
-  UI.setAttribute("CTS_image_container", "width", containerWidth)
+  setSplashAttribute("CTS_image_container", "width", containerWidth)
 
   local leftEdgePositionX = -containerWidth / 2
 
@@ -1441,9 +1463,9 @@ function tokenSplash(matColor)
       end
 
       -- apply changes
-      UI.setAttributes("CTS_image" .. i, imageAttributes)
-      UI.setAttributes("CTS_image_cross" .. i, crossAttributes)
-      UI.setAttributes("CTS_modifier" .. i, modifierAttributes)
+      setSplashAttributes("CTS_image" .. i, imageAttributes)
+      setSplashAttributes("CTS_image_cross" .. i, crossAttributes)
+      setSplashAttributes("CTS_modifier" .. i, modifierAttributes)
     end
 
     -- determine if scenario card reference data should be shown
@@ -1473,7 +1495,7 @@ function tokenSplash(matColor)
       descriptionAttributes.color    = "#FFFFFFFF"
     end
 
-    XmlLib.setAttributes("CTS_description", descriptionAttributes)
+    setSplashAttributes("CTS_description", descriptionAttributes)
 
     -- fade it in after changes have been applied
     waitIds["showChaosSplash"] = Wait.time(function()
@@ -4188,6 +4210,7 @@ function updateGlobalXml(newXml)
     end
   end
 
+  tokenSplashAttributes = {}
   UI.setXmlTable(newXml)
 end
 
