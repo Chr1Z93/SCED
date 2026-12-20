@@ -2158,7 +2158,7 @@ end
 ---@param number? number Number of clues to remove (defaults to all)
 function removeClues(number)
   searchForClueDoom(number or 999)
-  if ownedObjects.ClickableClueCounter then
+  if ownedObjects.ClickableClueCounter ~= nil then
     if number then
       ownedObjects.ClickableClueCounter.call("modifyValue", number * -1)
     else
