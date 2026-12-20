@@ -3734,9 +3734,10 @@ function createOptionPanelXml()
                   {
                     tag        = "Text",
                     attributes = {
-                      id       = "OP_Header",
-                      font     = "font_teutonic-arkham",
-                      fontSize = 35
+                      id        = "OP_Header",
+                      font      = "font_teutonic-arkham",
+                      fontSize  = 35,
+                      alignment = "MiddleLeft"
                     }
                   }
                 }
