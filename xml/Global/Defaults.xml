@@ -27,7 +27,8 @@
     padding="5 0 0 0"/>
   <Text class="group-header"
     fontSize="28"
-    font="font_teutonic-arkham"/>
+    font="font_teutonic-arkham"
+    alignment="MiddleLeft"/>
   <Row class="option-text"
     preferredHeight="50"
     tooltipPosition="Left"
@@ -52,7 +53,8 @@
     padding="10 0 0 0"/>
   <Text class="option-header"
     fontSize="22"
-    font="font_teutonic-arkham"/>
+    font="font_teutonic-arkham"
+    alignment="MiddleLeft"/>
   <Panel class="doubleColumn-wrapper"
     padding="0 17 3 3"/>
   <Button class="optionToggle"
