@@ -110,7 +110,8 @@ do
           end
         end
 
-        if not replaced then
+        -- Replacements prepared before the first spawn still use the panel's rotation.
+        if not replaced or cardList[1].replacedBeforeSpawn then
           rot = Vector(rot) - Vector(0, 90, 0)
         end
       end

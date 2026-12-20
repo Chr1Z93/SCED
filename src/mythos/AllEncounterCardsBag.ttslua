@@ -2,6 +2,7 @@ require("core/Constants")
 
 local CardSpawner        = require("playercards/CardSpawner")
 local CoroutineLib       = require("util/CoroutineLib")
+local TableLib           = require("util/TableLib")
 
 local cardIdIndex        = {}
 local itemIdIndex        = {}
@@ -191,6 +192,33 @@ end
 function getCardById(params)
   if not isIndexReady() then return {} end
   return cardIdIndex[params.id]
+end
+
+-- Only request full card data for IDs present in both bags.
+function getReplacementIds(ids)
+  local matches = {}
+  if not indexingDone then return matches end
+  for _, id in ipairs(ids) do
+    if cardIdIndex[id] then matches[id] = true end
+  end
+  return matches
+end
+
+function prepareCardReplacements(cards)
+  local replacements = {}
+  for id, data in pairs(cards) do
+    local entry = cardIdIndex[id]
+    -- Before the first spawn TTS hasn't filled in the original card's face-down default.
+    if data.HideWhenFaceDown == nil and data.CustomDeck then
+      local _, sheet = next(data.CustomDeck)
+      if sheet then data.HideWhenFaceDown = not sheet.UniqueBack end
+    end
+    -- processCard can change the replacement's deck sheet. Keep the index pristine.
+    if entry and updateOriginalItemData(data, TableLib.copy(entry.data)) then
+      replacements[id] = data
+    end
+  end
+  return replacements
 end
 
 function getItemById(params)

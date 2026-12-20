@@ -21,6 +21,7 @@
 -- }
 -- See BondedBag.ttslua for an example
 do
+  local EncounterBagApi   = require("mythos/AllEncounterCardsBagApi")
   local AllCardsBagApi    = require("playercards/AllCardsBagApi")
   local CardSpawner       = require("playercards/CardSpawner")
 
@@ -90,6 +91,7 @@ do
       end
     end
     if spawnSpec.spread then
+      EncounterBagApi.prepareSpread(cardsToSpawn)
       CardSpawner.spawnCardSpread(
         cardsToSpawn,
         spawnSpec.globalPos,

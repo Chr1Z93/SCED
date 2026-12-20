@@ -1,0 +1,34 @@
+do
+  local AllEncounterCardsBagApi = {}
+  local GUIDReferenceApi        = require("core/GUIDReferenceApi")
+
+  -- Apply encounter translations before spawning so the panel tracks the final objects.
+  function AllEncounterCardsBagApi.prepareSpread(cards)
+    if #cards == 0 then return end
+    local bag = GUIDReferenceApi.getObjectByOwnerAndType("Mythos", "AllEncounterCardsBag")
+    if not bag then return end
+
+    local ids = {}
+    for _, card in ipairs(cards) do
+      table.insert(ids, card.metadata.id)
+    end
+    local matches = bag.call("getReplacementIds", ids)
+    if not matches or not next(matches) then return end
+
+    local originals = {}
+    for _, card in ipairs(cards) do
+      local id = card.metadata.id
+      if matches[id] then originals[id] = card.data end
+    end
+    local replacements = bag.call("prepareCardReplacements", originals) or {}
+    for _, card in ipairs(cards) do
+      local data = replacements[card.metadata.id]
+      if data then
+        card.data = data
+        card.replacedBeforeSpawn = true
+      end
+    end
+  end
+
+  return AllEncounterCardsBagApi
+end
