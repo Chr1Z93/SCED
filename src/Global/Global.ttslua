@@ -1709,7 +1709,7 @@ function handleStatTrackerClick(player, clickType, _)
 
   ChaosTokenStatsUi.setChaosStatScopeFromClick(player, clickType)
   ChaosTokenStatsUi.renderChaosStatTrackerUi()
-  onClick_showUi(nil, "chaosStatTrackerWindow")
+  changeWindowVisibilityForColor(player.color, "chaosStatTrackerWindow", true)
 
   local mostAutoFails, mostElderSigns = "Nobody", "Nobody"
   local maxAutoFails, maxElderSigns   = 0, 0
@@ -1822,16 +1822,21 @@ function outputRandomMessage(playerColor, list, msgColor)
   printToAll(list[math.random(#list)]:gsub("<Name>", playerName):gsub("<Day>", os.date("%A")), msgColor)
 end
 
+function onClick_closeChaosTokenStats(player)
+  changeWindowVisibilityForColor(player.color, "chaosStatTrackerWindow", false)
+end
+
 function resetChaosTokenStatTracker(player)
   player.showConfirmDialog("Are you sure you want to reset the Chaos Token stats?",
     function()
       resetChaosTokenStats()
-      UI.setAttribute("chaosStatTrackerWindow", "active", false)
     end
   )
 end
 
 function resetChaosTokenStats()
+  UI.setAttribute("chaosStatTrackerWindow", "active", false)
+  UI.setAttribute("chaosStatTrackerWindow", "visibility", "")
   printToAll("Chaos Token stats have been reset.")
   tokenDrawingStats = {}
   lastDrawnTokens   = {}
