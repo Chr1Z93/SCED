@@ -553,7 +553,7 @@ do
                 text                 = i18nApi.getStrById("CT_button_close"),
                 resizeTextForBestFit = true,
                 resizeTextMaxSize    = 30,
-                onClick              = "onClick_hideUi(chaosStatTrackerWindow)",
+                onClick              = "onClick_closeChaosTokenStats",
                 font                 = fontName,
                 color                = "#888888",
                 preferredWidth       = 100,

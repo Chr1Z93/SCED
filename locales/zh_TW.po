@@ -390,6 +390,14 @@ msgstr "纍積"
 msgid "OP_tokenArrangerOdds_full"
 msgstr "完整"
 
+# Option: Open Token Stats Individually
+msgid "OP_individualTokenStats"
+msgstr "個別開啟標記統計"
+
+# Tooltip: Open Token Stats Individually
+msgid "OP_individualTokenStats_tooltip"
+msgstr "只有開啟混亂標記統計視窗的玩家能看到該視窗。篩選條件和聊天訊息仍然共用。"
+
 # Option: Token Stats Reset Mode
 msgid "OP_tokenStatsResetMode"
 msgstr "混亂標記統計重置模式"

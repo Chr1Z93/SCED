@@ -402,6 +402,14 @@ msgstr "Narastający"
 msgid "OP_tokenArrangerOdds_full"
 msgstr "Pełny"
 
+# Option: Open Token Stats Individually
+msgid "OP_individualTokenStats"
+msgstr "Otwieraj statystyki indywidualnie"
+
+# Tooltip: Open Token Stats Individually
+msgid "OP_individualTokenStats_tooltip"
+msgstr "Okno statystyk żetonów chaosu widzi tylko osoba, która je otworzyła. Filtry i wiadomości na czacie pozostają wspólne."
+
 # Option: Token Stats Reset Mode
 msgid "OP_tokenStatsResetMode"
 msgstr "Tryb resetowania statystyk żetonów"

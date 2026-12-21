@@ -402,6 +402,14 @@ msgstr "Acumulativo"
 msgid "OP_tokenArrangerOdds_full"
 msgstr "Completo"
 
+# Option: Open Token Stats Individually
+msgid "OP_individualTokenStats"
+msgstr "Abrir estadísticas individualmente"
+
+# Tooltip: Open Token Stats Individually
+msgid "OP_individualTokenStats_tooltip"
+msgstr "Solo quien abre la ventana de estadísticas de fichas de caos la ve. Los filtros y los mensajes de chat se comparten."
+
 # Option: Token Stats Reset Mode
 msgid "OP_tokenStatsResetMode"
 msgstr "Modo de reinicio de estadísticas de fichas"

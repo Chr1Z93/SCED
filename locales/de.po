@@ -402,6 +402,14 @@ msgstr "Kumulativ"
 msgid "OP_tokenArrangerOdds_full"
 msgstr "Vollständig"
 
+# Option: Open Token Stats Individually
+msgid "OP_individualTokenStats"
+msgstr "Token-Statistik einzeln öffnen"
+
+# Tooltip: Open Token Stats Individually
+msgid "OP_individualTokenStats_tooltip"
+msgstr "Nur wer die Chaosmarker-Statistik öffnet, sieht das Fenster. Filter und Chatnachrichten bleiben für alle gleich."
+
 # Option: Token Stats Reset Mode
 msgid "OP_tokenStatsResetMode"
 msgstr "Token Statistik Reset Modus"
