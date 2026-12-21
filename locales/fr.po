@@ -405,14 +405,6 @@ msgstr "Cumulatif"
 msgid "OP_tokenArrangerOdds_full"
 msgstr "Complet"
 
-# Option: Open Token Stats Individually
-msgid "OP_individualTokenStats"
-msgstr "Ouverture individuelle des statistiques"
-
-# Tooltip: Open Token Stats Individually
-msgid "OP_individualTokenStats_tooltip"
-msgstr "Seule la personne qui ouvre la fenêtre des statistiques des pions Chaos la voit. Les filtres et les messages du chat restent partagés."
-
 # Option: Token Stats Reset Mode
 msgid "OP_tokenStatsResetMode"
 msgstr "Mode de réinitialisation des statistiques des jetons"

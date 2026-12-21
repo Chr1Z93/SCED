@@ -401,14 +401,6 @@ msgstr "Накопительный"
 msgid "OP_tokenArrangerOdds_full"
 msgstr "Полный"
 
-# Option: Open Token Stats Individually
-msgid "OP_individualTokenStats"
-msgstr "Открывать статистику индивидуально"
-
-# Tooltip: Open Token Stats Individually
-msgid "OP_individualTokenStats_tooltip"
-msgstr "Окно статистики жетонов хаоса видит только тот, кто его открыл. Фильтры и сообщения в чате остаются общими."
-
 # Option: Token Stats Reset Mode
 msgid "OP_tokenStatsResetMode"
 msgstr "Режим сброса статистики жетонов"

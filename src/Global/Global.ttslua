@@ -1709,11 +1709,7 @@ function handleStatTrackerClick(player, clickType, _)
 
   ChaosTokenStatsUi.setChaosStatScopeFromClick(player, clickType)
   ChaosTokenStatsUi.renderChaosStatTrackerUi()
-  if optionPanel.individualTokenStats then
-    changeWindowVisibilityForColor(player.color, "chaosStatTrackerWindow", true)
-  else
-    onClick_showUi(nil, "chaosStatTrackerWindow")
-  end
+  changeWindowVisibilityForColor(player.color, "chaosStatTrackerWindow", true)
 
   local mostAutoFails, mostElderSigns = "Nobody", "Nobody"
   local maxAutoFails, maxElderSigns   = 0, 0
@@ -1827,16 +1823,7 @@ function outputRandomMessage(playerColor, list, msgColor)
 end
 
 function onClick_closeChaosTokenStats(player)
-  if optionPanel.individualTokenStats then
-    changeWindowVisibilityForColor(player.color, "chaosStatTrackerWindow", false)
-  else
-    onClick_hideUi(nil, "chaosStatTrackerWindow")
-  end
-end
-
-local function clearChaosTokenStatsViewers()
-  UI.setAttribute("chaosStatTrackerWindow", "active", false)
-  UI.setAttribute("chaosStatTrackerWindow", "visibility", "")
+  changeWindowVisibilityForColor(player.color, "chaosStatTrackerWindow", false)
 end
 
 function resetChaosTokenStatTracker(player)
@@ -1848,7 +1835,8 @@ function resetChaosTokenStatTracker(player)
 end
 
 function resetChaosTokenStats()
-  clearChaosTokenStatsViewers()
+  UI.setAttribute("chaosStatTrackerWindow", "active", false)
+  UI.setAttribute("chaosStatTrackerWindow", "visibility", "")
   printToAll("Chaos Token stats have been reset.")
   tokenDrawingStats = {}
   lastDrawnTokens   = {}
@@ -3504,7 +3492,6 @@ function createOptionPanelXml()
         { id = "enableCardHelpers",         type = "toggle" },
         { id = "makeDamageHorrorClickable", type = "toggle" },
         { id = "showOneDamageHorror",       type = "toggle" },
-        { id = "individualTokenStats",      type = "toggle" },
         {
           id      = "tokenStatsResetMode",
           type    = "dropdown",
@@ -5030,10 +5017,6 @@ end
 function applyOptionPanelChange(id, state)
   optionPanel[id] = state
 
-  if id == "individualTokenStats" then
-    clearChaosTokenStatsViewers()
-  end
-
   -- option: Snap tags
   if id == "useSnapTags" then
     PlayermatApi.setLimitSnapsByType(state, "All")
@@ -5273,7 +5256,6 @@ function onClick_defaultSettings()
     enableCardHelpers         = true,
     enableCounterLogging      = true,
     highlightMinicards        = false,
-    individualTokenStats      = false,
     makeDamageHorrorClickable = true,
     playAreaConnectionColor   = { a = 1, b = 0.4, g = 0.4, r = 0.4 },
     playAreaConnections       = true,

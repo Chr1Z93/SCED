@@ -390,14 +390,6 @@ msgstr "누적 확률"
 msgid "OP_tokenArrangerOdds_full"
 msgstr "기본/누적 확률"
 
-# Option: Open Token Stats Individually
-msgid "OP_individualTokenStats"
-msgstr "토큰 통계 개별 열기"
-
-# Tooltip: Open Token Stats Individually
-msgid "OP_individualTokenStats_tooltip"
-msgstr "혼돈 토큰 통계 창은 창을 연 플레이어에게만 표시됩니다. 필터와 채팅 메시지는 계속 공유됩니다."
-
 # Option: Token Stats Reset Mode
 msgid "OP_tokenStatsResetMode"
 msgstr "혼돈 토큰 통계 초기화 모드"

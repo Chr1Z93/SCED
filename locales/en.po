@@ -346,14 +346,6 @@ msgstr "Cumulative"
 msgid "OP_tokenArrangerOdds_full"
 msgstr "Full"
 
-# Option: Open Token Stats Individually
-msgid "OP_individualTokenStats"
-msgstr "Open Token Stats Individually"
-
-# Tooltip: Open Token Stats Individually
-msgid "OP_individualTokenStats_tooltip"
-msgstr "Only players who open the Chaos Token Stats window see it. Filters and chat messages remain shared."
-
 # Option: Token Stats Reset Mode
 msgid "OP_tokenStatsResetMode"
 msgstr "Token Stats Reset Mode"
