@@ -11,9 +11,9 @@ from pathlib import Path
 
 # Third-Party Libraries
 try:
-    import pyautogui
+    import keyboard
 except ImportError:
-    pyautogui = None
+    keyboard = None
 
 try:
     import pygetwindow
@@ -100,7 +100,7 @@ def load_savegame_in_TTS():
     """Attempts to focus TTS and send the hotkey for loading."""
     if PLATFORM == "Windows":
         # Check if the required Windows libraries are available
-        if pygetwindow is None or pyautogui is None:
+        if pygetwindow is None or keyboard is None:
             print(
                 "Info: 'pygetwindow' or 'pyautogui' not installed. Cannot automatically load the savegame in TTS."
             )
@@ -120,7 +120,7 @@ def load_savegame_in_TTS():
                 time.sleep(0.5)  # Give the OS time to switch focus
 
                 # Requires setup in TTS (Example Autoexec.cfg: bind f13 load ArkhamSCE)
-                pyautogui.hotkey(HOTKEY)
+                keyboard.send(HOTKEY)
                 break  # Found the exact window, so stop searching
 
     elif PLATFORM == "Darwin":
