@@ -17,7 +17,8 @@ do
   ---@param rot tts__Vector table for the orientation of the spawned cards (global)
   ---@param sort? boolean True if this list of cards should be sorted before spawning
   ---@param callback? function Callback to be called after the card/deck spawns.
-  function CardSpawner.spawnCards(cardList, pos, rot, sort, callback)
+  ---@param keepGUID? boolean True if the GUID should not be cleared
+  function CardSpawner.spawnCards(cardList, pos, rot, sort, callback, keepGUID)
     if sort then
       table.sort(cardList, CardSpawner.cardComparator)
     end
@@ -27,8 +28,10 @@ do
     local investigatorCards = {}
 
     for _, card in ipairs(cardList) do
-      -- remove GUIDs from card data
-      card.data.GUID = nil
+      if not keepGUID then
+        -- remove GUIDs from card data
+        card.data.GUID = nil
+      end
 
       if card.metadata.type == "Investigator" then
         table.insert(investigatorCards, card)

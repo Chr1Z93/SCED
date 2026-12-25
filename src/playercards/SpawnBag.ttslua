@@ -128,8 +128,8 @@ do
   function internal.deleteSpawned()
     for guid, _ in pairs(placedObjectGuids) do
       local obj = getObjectFromGUID(guid)
-      if (obj ~= nil) then
-        if (internal.isInRecallZone(obj)) then
+      if obj ~= nil then
+        if internal.isInRecallZone(obj) then
           obj.destruct()
         end
         placedObjectGuids[guid] = nil
@@ -142,8 +142,8 @@ do
     local trash = spawnObjectData({ data = RECALL_BAG, position = self.getPosition() })
     for guid, _ in pairs(placedObjectGuids) do
       local obj = getObjectFromGUID(guid)
-      if (obj ~= nil) then
-        if (internal.isInRecallZone(obj)) then
+      if obj ~= nil then
+        if internal.isInRecallZone(obj) then
           trash.putObject(obj)
         end
         placedObjectGuids[guid] = nil
@@ -215,9 +215,7 @@ do
   -- Checks to see if the given object is in the current recall zone. If there isn't a recall zone,
   -- will return true so that everything can be easily cleaned up.
   function internal.isInRecallZone(obj)
-    if (recallZone == nil) then
-      return true
-    end
+    if recallZone == nil then return true end
     local pos = obj.getPosition()
     return (pos.x < recallZone.upperLeft.x and pos.x > recallZone.lowerRight.x
       and pos.z < recallZone.upperLeft.z and pos.z > recallZone.lowerRight.z)

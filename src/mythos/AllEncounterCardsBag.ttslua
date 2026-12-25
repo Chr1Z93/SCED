@@ -35,11 +35,11 @@ local function addReplacedTag(objectData)
   table.insert(objectData.Tags, "Replaced")
 end
 
-local function maybeUpdateMemoryBagState(rotationDelta, isMemoryBag, objData, bagScriptState)
+local function maybeUpdateMemoryBag(rotationDelta, isMemoryBag, objData, bagState)
   local guid = objData.GUID
-  if rotationDelta ~= 0 and isMemoryBag and guid and guid ~= "" and bagScriptState.ml[guid] then
-    bagScriptState.ml[guid].rot   = bagScriptState.ml[guid].rot or {}
-    bagScriptState.ml[guid].rot.y = (bagScriptState.ml[guid].rot.y or 0) + rotationDelta
+  if rotationDelta ~= 0 and isMemoryBag and guid and guid ~= "" and bagState.ml[guid] then
+    bagState.ml[guid].rot   = bagState.ml[guid].rot or {}
+    bagState.ml[guid].rot.y = (bagState.ml[guid].rot.y or 0) + rotationDelta
     return true
   end
   return false
@@ -279,11 +279,11 @@ function handleSpawnedCard(card)
       local objData = card.getData()
       local wasUpdated, rotationDelta = updateOriginalItemData(objData, cardData.data)
       if wasUpdated then
-        local pos = card.getPosition()
-        local rot = card.getRotation() + Vector(0, rotationDelta, 0)
+        local pos      = card.getPosition()
+        local rot      = card.getRotation() + Vector(0, rotationDelta, 0)
         local cardList = { { data = objData, metadata = md } }
         card.destruct()
-        CardSpawner.spawnCards(cardList, pos, rot, false)
+        CardSpawner.spawnCards(cardList, pos, rot, false, nil, true)
       end
     end
   end, 1)
@@ -329,9 +329,9 @@ function updateBagData(bagData)
     changedSomething = true
   end
 
-  local bagScriptState     = JSON.decode(bagData.LuaScriptState) or {}
-  local isMemoryBag        = type(bagScriptState) == "table" and bagScriptState.ml ~= nil
-  local scriptStateChanged = false
+  local bagState     = JSON.decode(bagData.LuaScriptState) or {}
+  local isMemoryBag  = type(bagState) == "table" and bagState.ml ~= nil
+  local stateChanged = false
 
   for _, objData in ipairs(bagData.ContainedObjects or {}) do
     if objData.Name == "Bag" or objData.Name == "Custom_Model_Bag" then
@@ -347,8 +347,8 @@ function updateBagData(bagData)
         if cardData then
           local wasUpdated, rotationDelta = updateOriginalItemData(objData, cardData.data)
           if wasUpdated then
-            changedSomething   = true
-            scriptStateChanged = maybeUpdateMemoryBagState(rotationDelta, isMemoryBag, objData, bagScriptState) or scriptStateChanged
+            changedSomething = true
+            stateChanged     = maybeUpdateMemoryBag(rotationDelta, isMemoryBag, objData, bagState) or stateChanged
           end
         end
       end
@@ -356,8 +356,8 @@ function updateBagData(bagData)
       addReplacedTag(objData)
       local wasUpdated, rotationDelta = updateDeckData(objData)
       if wasUpdated then
-        changedSomething   = true
-        scriptStateChanged = maybeUpdateMemoryBagState(rotationDelta, isMemoryBag, objData, bagScriptState) or scriptStateChanged
+        changedSomething = true
+        stateChanged     = maybeUpdateMemoryBag(rotationDelta, isMemoryBag, objData, bagState) or stateChanged
       end
     else
       local md = JSON.decode(objData.GMNotes) or {}
@@ -371,8 +371,8 @@ function updateBagData(bagData)
     end
   end
 
-  if scriptStateChanged then
-    bagData.LuaScriptState = JSON.encode(bagScriptState)
+  if stateChanged then
+    bagData.LuaScriptState = JSON.encode(bagState)
   end
 
   return changedSomething
@@ -426,19 +426,19 @@ function updateDeckData(deckData)
 
   -- Reserve all existing CustomDeck IDs
   local usedIds = {}
-  local maxId = 0
+  local maxId   = 0
 
   for customDeckId in pairs(deckData.CustomDeck or {}) do
-    local id = tonumber(customDeckId)
+    local id    = tonumber(customDeckId)
     usedIds[id] = true
-    maxId = math.max(maxId, id)
+    maxId       = math.max(maxId, id)
   end
 
   for _, objData in ipairs(deckData.ContainedObjects) do
     for customDeckId in pairs(objData.CustomDeck or {}) do
-      local id = tonumber(customDeckId)
+      local id    = tonumber(customDeckId)
       usedIds[id] = true
-      maxId = math.max(maxId, id)
+      maxId       = math.max(maxId, id)
     end
   end
 
@@ -463,9 +463,9 @@ function updateDeckData(deckData)
       local existingData = newCustomDeck[customDeckId]
       if existingData and not sameFaceAndBack(existingData, customDeckData) then
         -- This ID is already assigned to a different definition
-        local newId = getNextCustomDeckId()
-        customDeckId = tostring(newId)
-        objData.CardID = newId * 100 + (objData.CardID % 100)
+        local newId        = getNextCustomDeckId()
+        customDeckId       = tostring(newId)
+        objData.CardID     = newId * 100 + (objData.CardID % 100)
         objData.CustomDeck = { [customDeckId] = customDeckData }
       end
 
