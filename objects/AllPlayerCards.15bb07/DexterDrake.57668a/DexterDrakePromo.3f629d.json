@@ -11,11 +11,10 @@
       "UniqueBack": true
     }
   },
-  "Description": "Promo version",
-  "GMNotes_path": "AllPlayerCards.15bb07/DexterDrake.57668a/DexterDrake.3f629d.gmnotes",
+  "GMNotes_path": "AllPlayerCards.15bb07/DexterDrake.57668a/DexterDrakePromo.3f629d.gmnotes",
   "GUID": "3f629d",
   "Name": "Card",
-  "Nickname": "Dexter Drake",
+  "Nickname": "Dexter Drake (Promo)",
   "Tags": [
     "Minicard"
   ],

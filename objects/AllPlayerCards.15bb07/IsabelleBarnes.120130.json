@@ -1,5 +1,6 @@
 {
   "CardID": 12013000,
+  "ContainedObjects_path": "IsabelleBarnes.120130",
   "CustomDeck": {
     "120130": {
       "BackIsHidden": true,
@@ -15,13 +16,16 @@
   "GUID": "120130",
   "Name": "Card",
   "Nickname": "Isabelle Barnes",
+  "States_path": {
+    "2": "IsabelleBarnesPromo.120130p"
+  },
   "Tags": [
-    "MiniCard"
+    "Minicard"
   ],
   "Transform": {
     "rotY": 270,
-    "scaleX": 1,
+    "scaleX": 0.6,
     "scaleY": 1,
-    "scaleZ": 1
+    "scaleZ": 0.6
   }
 }

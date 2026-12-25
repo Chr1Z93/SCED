@@ -1,5 +1,5 @@
 {
-  "CardID": 587101,
+  "CardID": 587103,
   "CustomDeck": {
     "5871": {
       "BackIsHidden": true,
@@ -11,10 +11,10 @@
       "UniqueBack": true
     }
   },
-  "GMNotes_path": "AllPlayerCards.15bb07/DaisyWalker.bce6a5/DaisyWalker.5fa10d.gmnotes",
-  "GUID": "5fa10d",
+  "GMNotes_path": "AllPlayerCards.15bb07/AgnesBaker.e53693/AgnesBakerRevisedCore.8c997c.gmnotes",
+  "GUID": "8c997c",
   "Name": "Card",
-  "Nickname": "Daisy Walker",
+  "Nickname": "Agnes Baker (Revised Core)",
   "Snap": false,
   "Tags": [
     "Minicard"

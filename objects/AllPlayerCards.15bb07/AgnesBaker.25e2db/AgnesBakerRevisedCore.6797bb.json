@@ -1,5 +1,5 @@
 {
-  "CardID": 587404,
+  "CardID": 587403,
   "CustomDeck": {
     "5874": {
       "BackIsHidden": true,
@@ -13,20 +13,19 @@
   },
   "CustomUIAssets": [
     {
-      "Name": "font_teutonic-arkham",
+      "Name": "font_arkhamicons",
       "Type": 1,
-      "URL": "https://steamusercontent-a.akamaihd.net/ugc/2027213118467703445/89328E273B4C5180BF491516CE998DE3C604E162/"
+      "URL": "https://steamusercontent-a.akamaihd.net/ugc/16577956848173876106/49B31DA9BD35FC54A6B33926EA220FBBB2CAD038/"
     }
   ],
-  "Description": "The Urchin",
-  "GMNotes_path": "AllPlayerCards.15bb07/WendyAdams.fc1d17/WendyAdams.11bcb3.gmnotes",
-  "GUID": "11bcb3",
-  "LuaScript": "require(\"playercards/cards/WendyAdams\")",
+  "Description": "The Waitress",
+  "GMNotes_path": "AllPlayerCards.15bb07/AgnesBaker.25e2db/AgnesBakerRevisedCore.6797bb.gmnotes",
+  "GUID": "6797bb",
+  "LuaScript": "require(\"playercards/CardsWithPhaseButtons\")",
   "Name": "Card",
-  "Nickname": "Wendy Adams",
+  "Nickname": "Agnes Baker (Revised Core)",
   "SidewaysCard": true,
   "Tags": [
-    "CardWithHelper",
     "Investigator",
     "PlayerCard"
   ],

@@ -1,5 +1,5 @@
 {
-  "CardID": 587104,
+  "CardID": 587101,
   "CustomDeck": {
     "5871": {
       "BackIsHidden": true,
@@ -11,10 +11,10 @@
       "UniqueBack": true
     }
   },
-  "GMNotes_path": "AllPlayerCards.15bb07/WendyAdams.15e40d/WendyAdams.9b1e1f.gmnotes",
-  "GUID": "9b1e1f",
+  "GMNotes_path": "AllPlayerCards.15bb07/DaisyWalker.bce6a5/DaisyWalkerRevisedCore.5fa10d.gmnotes",
+  "GUID": "5fa10d",
   "Name": "Card",
-  "Nickname": "Wendy Adams",
+  "Nickname": "Daisy Walker (Revised Core)",
   "Snap": false,
   "Tags": [
     "Minicard"

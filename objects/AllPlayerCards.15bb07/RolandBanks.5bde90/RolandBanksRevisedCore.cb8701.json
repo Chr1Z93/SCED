@@ -1,5 +1,5 @@
 {
-  "CardID": 587102,
+  "CardID": 587100,
   "CustomDeck": {
     "5871": {
       "BackIsHidden": true,
@@ -11,10 +11,10 @@
       "UniqueBack": true
     }
   },
-  "GMNotes_path": "AllPlayerCards.15bb07/SkidsOToole.6b00ec/SkidsOToole.02463b.gmnotes",
-  "GUID": "02463b",
+  "GMNotes_path": "AllPlayerCards.15bb07/RolandBanks.5bde90/RolandBanksRevisedCore.cb8701.gmnotes",
+  "GUID": "cb8701",
   "Name": "Card",
-  "Nickname": "\"Skids\" O'Toole",
+  "Nickname": "Roland Banks (Revised Core)",
   "Snap": false,
   "Tags": [
     "Minicard"

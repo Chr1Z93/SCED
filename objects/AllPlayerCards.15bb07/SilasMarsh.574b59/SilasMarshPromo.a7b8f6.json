@@ -1,7 +1,7 @@
 {
-  "CardID": 273410,
+  "CardID": 272508,
   "CustomDeck": {
-    "2734": {
+    "2725": {
       "BackIsHidden": true,
       "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/1011562618093846975/4726098952C64103F2C211D202FFDD40D9D988BB/",
       "FaceURL": "https://steamusercontent-a.akamaihd.net/ugc/775107869050066760/0DE2BD4589CC8C2F3D26C2900A17ED7A6483062F/",
@@ -11,11 +11,10 @@
       "UniqueBack": true
     }
   },
-  "Description": "Promo version",
-  "GMNotes_path": "AllPlayerCards.15bb07/JennyBarnes.48b174/JennyBarnes.703327.gmnotes",
-  "GUID": "703327",
+  "GMNotes_path": "AllPlayerCards.15bb07/SilasMarsh.574b59/SilasMarshPromo.a7b8f6.gmnotes",
+  "GUID": "a7b8f6",
   "Name": "Card",
-  "Nickname": "Jenny Barnes",
+  "Nickname": "Silas Marsh (Promo)",
   "Tags": [
     "Minicard"
   ],

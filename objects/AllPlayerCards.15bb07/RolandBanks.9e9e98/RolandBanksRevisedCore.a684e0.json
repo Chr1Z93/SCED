@@ -1,5 +1,5 @@
 {
-  "CardID": 587402,
+  "CardID": 587400,
   "CustomDeck": {
     "5874": {
       "BackIsHidden": true,
@@ -11,11 +11,11 @@
       "UniqueBack": true
     }
   },
-  "Description": "The Ex-Con",
-  "GMNotes_path": "AllPlayerCards.15bb07/SkidsOToole.9015b4/SkidsOToole.a41f81.gmnotes",
-  "GUID": "a41f81",
+  "Description": "The Fed",
+  "GMNotes_path": "AllPlayerCards.15bb07/RolandBanks.9e9e98/RolandBanksRevisedCore.a684e0.gmnotes",
+  "GUID": "a684e0",
   "Name": "Card",
-  "Nickname": "\"Skids\" O'Toole",
+  "Nickname": "Roland Banks (Revised Core)",
   "SidewaysCard": true,
   "Tags": [
     "Investigator",

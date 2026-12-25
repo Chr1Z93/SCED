@@ -1,0 +1,27 @@
+{
+  "CardID": 100,
+  "CustomDeck": {
+    "1": {
+      "BackIsHidden": true,
+      "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/16258009530518798342/9FFAAE5399562EFFE963C8DE26ACE1CFF49FB423/",
+      "FaceURL": "https://steamusercontent-a.akamaihd.net/ugc/16546232479160707026/08205B73640F9502E4F6759DFBAE20B032400E1F/",
+      "NumHeight": 1,
+      "NumWidth": 1,
+      "Type": 0,
+      "UniqueBack": true
+    }
+  },
+  "GMNotes": "{\n  \"id\": \"12013-m\",\n  \"type\": \"Minicard\"\n}",
+  "GUID": "120130p",
+  "Name": "Card",
+  "Nickname": "Isabelle Barnes (Promo)",
+  "Tags": [
+    "Minicard"
+  ],
+  "Transform": {
+    "rotY": 270,
+    "scaleX": 0.6,
+    "scaleY": 1,
+    "scaleZ": 0.6
+  }
+}

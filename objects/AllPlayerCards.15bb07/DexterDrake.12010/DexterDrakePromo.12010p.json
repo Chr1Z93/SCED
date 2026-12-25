@@ -1,0 +1,30 @@
+{
+  "CardID": 100,
+  "CustomDeck": {
+    "1": {
+      "BackIsHidden": true,
+      "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/9615040050651714324/45A152B6A5F133E5B11EF0C78BF9D5DF04C4B06B/",
+      "FaceURL": "https://steamusercontent-a.akamaihd.net/ugc/10847617889531209257/FDCAE5964E40328DA594564A99DC115387A7570C/",
+      "NumHeight": 1,
+      "NumWidth": 1,
+      "Type": 0,
+      "UniqueBack": true
+    }
+  },
+  "Description": "The Magician",
+  "GMNotes_path": "AllPlayerCards.15bb07/DexterDrake.12010/DexterDrakePromo.12010p.gmnotes",
+  "GUID": "12010p",
+  "Name": "Card",
+  "Nickname": "Dexter Drake (Promo)",
+  "SidewaysCard": true,
+  "Tags": [
+    "Investigator",
+    "PlayerCard"
+  ],
+  "Transform": {
+    "rotY": 270,
+    "scaleX": 1.15,
+    "scaleY": 1,
+    "scaleZ": 1.15
+  }
+}

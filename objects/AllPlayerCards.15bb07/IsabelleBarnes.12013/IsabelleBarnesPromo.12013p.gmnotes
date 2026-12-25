@@ -1,0 +1,25 @@
+{
+  "id": "12013",
+  "type": "Investigator",
+  "class": "Survivor",
+  "traits": "Chosen. Hunter.",
+  "willpowerIcons": 4,
+  "intellectIcons": 2,
+  "combatIcons": 3,
+  "agilityIcons": 3,
+  "elderSignEffect": {
+    "description": "+1. If you succeed, heal 1 horror.",
+    "modifier": 1
+  },
+  "health": 5,
+  "sanity": 9,
+  "cycle": "Promo",
+  "extraToken": "FreeTrigger",
+  "starterDeck": "5852597",
+  "signatures": [
+    {
+      "12014": 1,
+      "12015": 1
+    }
+  ]
+}

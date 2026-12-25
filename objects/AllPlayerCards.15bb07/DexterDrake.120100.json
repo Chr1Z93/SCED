@@ -1,5 +1,6 @@
 {
   "CardID": 12010000,
+  "ContainedObjects_path": "DexterDrake.120100",
   "CustomDeck": {
     "120100": {
       "BackIsHidden": true,
@@ -15,13 +16,16 @@
   "GUID": "120100",
   "Name": "Card",
   "Nickname": "Dexter Drake",
+  "States_path": {
+    "2": "DexterDrakePromo.120100p"
+  },
   "Tags": [
-    "MiniCard"
+    "Minicard"
   ],
   "Transform": {
     "rotY": 270,
-    "scaleX": 1,
+    "scaleX": 0.6,
     "scaleY": 1,
-    "scaleZ": 1
+    "scaleZ": 0.6
   }
 }

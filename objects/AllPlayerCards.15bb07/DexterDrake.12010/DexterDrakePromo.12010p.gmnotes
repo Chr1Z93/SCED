@@ -1,0 +1,25 @@
+{
+  "id": "12010",
+  "type": "Investigator",
+  "class": "Mystic",
+  "traits": "Performer. Sorcerer.",
+  "willpowerIcons": 5,
+  "intellectIcons": 2,
+  "combatIcons": 2,
+  "agilityIcons": 3,
+  "elderSignEffect": {
+    "description": "+1. You may return a non-story asset at your location to its owner's hand.",
+    "modifier": 1
+  },
+  "health": 6,
+  "sanity": 8,
+  "cycle": "Promo",
+  "extraToken": "Reaction",
+  "starterDeck": "5852594",
+  "signatures": [
+    {
+      "12011": 1,
+      "12012": 1
+    }
+  ]
+}

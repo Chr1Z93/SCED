@@ -1,0 +1,30 @@
+{
+  "CardID": 100,
+  "CustomDeck": {
+    "1": {
+      "BackIsHidden": true,
+      "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/15706606396923411368/6D47FCE809BA8B4A108B5F90E481D529A888F26B/",
+      "FaceURL": "https://steamusercontent-a.akamaihd.net/ugc/13063106793211154771/87CE6B312F6EEE848ED088E82E3CFF8DDEC92614/",
+      "NumHeight": 1,
+      "NumWidth": 1,
+      "Type": 0,
+      "UniqueBack": true
+    }
+  },
+  "Description": "The Returned",
+  "GMNotes_path": "AllPlayerCards.15bb07/IsabelleBarnes.12013/IsabelleBarnesPromo.12013p.gmnotes",
+  "GUID": "12013p",
+  "Name": "Card",
+  "Nickname": "Isabelle Barnes (Promo)",
+  "SidewaysCard": true,
+  "Tags": [
+    "Investigator",
+    "PlayerCard"
+  ],
+  "Transform": {
+    "rotY": 270,
+    "scaleX": 1.15,
+    "scaleY": 1,
+    "scaleZ": 1.15
+  }
+}

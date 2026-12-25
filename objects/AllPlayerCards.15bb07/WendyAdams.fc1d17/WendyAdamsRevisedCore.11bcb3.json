@@ -1,5 +1,5 @@
 {
-  "CardID": 587401,
+  "CardID": 587404,
   "CustomDeck": {
     "5874": {
       "BackIsHidden": true,
@@ -11,13 +11,22 @@
       "UniqueBack": true
     }
   },
-  "Description": "The Librarian",
-  "GMNotes_path": "AllPlayerCards.15bb07/DaisyWalker.6938eb/DaisyWalker.ac7047.gmnotes",
-  "GUID": "ac7047",
+  "CustomUIAssets": [
+    {
+      "Name": "font_teutonic-arkham",
+      "Type": 1,
+      "URL": "https://steamusercontent-a.akamaihd.net/ugc/2027213118467703445/89328E273B4C5180BF491516CE998DE3C604E162/"
+    }
+  ],
+  "Description": "The Urchin",
+  "GMNotes_path": "AllPlayerCards.15bb07/WendyAdams.fc1d17/WendyAdamsRevisedCore.11bcb3.gmnotes",
+  "GUID": "11bcb3",
+  "LuaScript": "require(\"playercards/cards/WendyAdams\")",
   "Name": "Card",
-  "Nickname": "Daisy Walker",
+  "Nickname": "Wendy Adams (Revised Core)",
   "SidewaysCard": true,
   "Tags": [
+    "CardWithHelper",
     "Investigator",
     "PlayerCard"
   ],

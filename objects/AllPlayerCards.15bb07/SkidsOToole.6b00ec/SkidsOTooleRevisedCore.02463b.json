@@ -1,5 +1,5 @@
 {
-  "CardID": 587103,
+  "CardID": 587102,
   "CustomDeck": {
     "5871": {
       "BackIsHidden": true,
@@ -11,10 +11,10 @@
       "UniqueBack": true
     }
   },
-  "GMNotes_path": "AllPlayerCards.15bb07/AgnesBaker.e53693/AgnesBaker.8c997c.gmnotes",
-  "GUID": "8c997c",
+  "GMNotes_path": "AllPlayerCards.15bb07/SkidsOToole.6b00ec/SkidsOTooleRevisedCore.02463b.gmnotes",
+  "GUID": "02463b",
   "Name": "Card",
-  "Nickname": "Agnes Baker",
+  "Nickname": "\"Skids\" O'Toole (Revised Core)",
   "Snap": false,
   "Tags": [
     "Minicard"

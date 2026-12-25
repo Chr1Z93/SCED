@@ -1,5 +1,6 @@
 {
   "CardID": 1201300,
+  "ContainedObjects_path": "IsabelleBarnes.12013",
   "CustomDeck": {
     "12013": {
       "BackIsHidden": true,
@@ -17,6 +18,9 @@
   "Name": "Card",
   "Nickname": "Isabelle Barnes",
   "SidewaysCard": true,
+  "States_path": {
+    "2": "IsabelleBarnesPromo.12013p"
+  },
   "Tags": [
     "Investigator",
     "PlayerCard"

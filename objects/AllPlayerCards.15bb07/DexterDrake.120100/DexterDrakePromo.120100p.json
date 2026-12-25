@@ -1,0 +1,27 @@
+{
+  "CardID": 100,
+  "CustomDeck": {
+    "1": {
+      "BackIsHidden": true,
+      "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/11168237465797157275/F893D22EFE465A7B02E46F8F959E49901F070662/",
+      "FaceURL": "https://steamusercontent-a.akamaihd.net/ugc/14250181360129302523/91E14BF77E695A281206DBC52F92CA1683A3601F/",
+      "NumHeight": 1,
+      "NumWidth": 1,
+      "Type": 0,
+      "UniqueBack": true
+    }
+  },
+  "GMNotes": "{\n  \"id\": \"12010-m\",\n  \"type\": \"Minicard\"\n}",
+  "GUID": "120100p",
+  "Name": "Card",
+  "Nickname": "Dexter Drake (Promo)",
+  "Tags": [
+    "Minicard"
+  ],
+  "Transform": {
+    "rotY": 270,
+    "scaleX": 0.6,
+    "scaleY": 1,
+    "scaleZ": 0.6
+  }
+}

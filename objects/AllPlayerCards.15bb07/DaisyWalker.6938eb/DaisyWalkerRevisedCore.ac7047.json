@@ -1,5 +1,5 @@
 {
-  "CardID": 587403,
+  "CardID": 587401,
   "CustomDeck": {
     "5874": {
       "BackIsHidden": true,
@@ -11,19 +11,11 @@
       "UniqueBack": true
     }
   },
-  "CustomUIAssets": [
-    {
-      "Name": "font_arkhamicons",
-      "Type": 1,
-      "URL": "https://steamusercontent-a.akamaihd.net/ugc/16577956848173876106/49B31DA9BD35FC54A6B33926EA220FBBB2CAD038/"
-    }
-  ],
-  "Description": "The Waitress",
-  "GMNotes_path": "AllPlayerCards.15bb07/AgnesBaker.25e2db/AgnesBaker.6797bb.gmnotes",
-  "GUID": "6797bb",
-  "LuaScript": "require(\"playercards/CardsWithPhaseButtons\")",
+  "Description": "The Librarian",
+  "GMNotes_path": "AllPlayerCards.15bb07/DaisyWalker.6938eb/DaisyWalkerRevisedCore.ac7047.gmnotes",
+  "GUID": "ac7047",
   "Name": "Card",
-  "Nickname": "Agnes Baker",
+  "Nickname": "Daisy Walker (Revised Core)",
   "SidewaysCard": true,
   "Tags": [
     "Investigator",

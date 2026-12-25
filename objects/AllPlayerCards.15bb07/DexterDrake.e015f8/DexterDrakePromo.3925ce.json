@@ -12,10 +12,10 @@
     }
   },
   "Description": "The Magician",
-  "GMNotes_path": "AllPlayerCards.15bb07/DexterDrake.e015f8/DexterDrakepromoversion.3925ce.gmnotes",
+  "GMNotes_path": "AllPlayerCards.15bb07/DexterDrake.e015f8/DexterDrakePromo.3925ce.gmnotes",
   "GUID": "3925ce",
   "Name": "Card",
-  "Nickname": "Dexter Drake (promo version)",
+  "Nickname": "Dexter Drake (Promo)",
   "SidewaysCard": true,
   "Tags": [
     "Investigator",

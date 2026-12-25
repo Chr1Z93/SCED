@@ -1,7 +1,7 @@
 {
-  "CardID": 272607,
+  "CardID": 273306,
   "CustomDeck": {
-    "2726": {
+    "2733": {
       "BackIsHidden": true,
       "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/1011562618093846975/4726098952C64103F2C211D202FFDD40D9D988BB/",
       "FaceURL": "https://steamusercontent-a.akamaihd.net/ugc/775107869050066760/0DE2BD4589CC8C2F3D26C2900A17ED7A6483062F/",
@@ -11,10 +11,10 @@
       "UniqueBack": true
     }
   },
-  "GMNotes_path": "AllPlayerCards.15bb07/NormanWithers.a5d9bb/NormanWitherspromoversion.9e2c64.gmnotes",
-  "GUID": "9e2c64",
+  "GMNotes_path": "AllPlayerCards.15bb07/CarolynFern.30614e/CarolynFernPromo.9b07a5.gmnotes",
+  "GUID": "9b07a5",
   "Name": "Card",
-  "Nickname": "Norman Withers (promo version)",
+  "Nickname": "Carolyn Fern (Promo)",
   "Tags": [
     "Minicard"
   ],

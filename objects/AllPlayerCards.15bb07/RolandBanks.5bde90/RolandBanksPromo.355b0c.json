@@ -1,7 +1,7 @@
 {
-  "CardID": 273306,
+  "CardID": 535809,
   "CustomDeck": {
-    "2733": {
+    "5358": {
       "BackIsHidden": true,
       "BackURL": "https://steamusercontent-a.akamaihd.net/ugc/1011562618093846975/4726098952C64103F2C211D202FFDD40D9D988BB/",
       "FaceURL": "https://steamusercontent-a.akamaihd.net/ugc/775107869050066760/0DE2BD4589CC8C2F3D26C2900A17ED7A6483062F/",
@@ -12,10 +12,10 @@
     }
   },
   "Description": "Promo version",
-  "GMNotes_path": "AllPlayerCards.15bb07/CarolynFern.30614e/CarolynFern.9b07a5.gmnotes",
-  "GUID": "9b07a5",
+  "GMNotes_path": "AllPlayerCards.15bb07/RolandBanks.5bde90/RolandBanksPromo.355b0c.gmnotes",
+  "GUID": "355b0c",
   "Name": "Card",
-  "Nickname": "Carolyn Fern",
+  "Nickname": "Roland Banks (Promo)",
   "Tags": [
     "Minicard"
   ],

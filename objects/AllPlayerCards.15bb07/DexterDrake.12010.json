@@ -1,5 +1,6 @@
 {
   "CardID": 1201000,
+  "ContainedObjects_path": "DexterDrake.12010",
   "CustomDeck": {
     "12010": {
       "BackIsHidden": true,
@@ -17,6 +18,9 @@
   "Name": "Card",
   "Nickname": "Dexter Drake",
   "SidewaysCard": true,
+  "States_path": {
+    "2": "DexterDrakePromo.12010p"
+  },
   "Tags": [
     "Investigator",
     "PlayerCard"
