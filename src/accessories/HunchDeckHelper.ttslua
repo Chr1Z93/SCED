@@ -5,7 +5,7 @@ local REVEALED_CARD_POS = Vector(3.5, 0.25, 0)
 
 function onLoad()
   createButtons()
-  updateCountLabel()
+  delayedUpdate()
   self.addContextMenuItem('Reset Helper', resetHelper)
 end
 
@@ -13,22 +13,33 @@ function onObjectLeaveContainer(container, object)
   if container ~= self then return end
 
   if object.type == "Card" then
-    updateCountLabel()
+    delayedUpdate()
   end
 end
 
-function onObjectEnterContainer(container, object)
-  if container ~= self then return end
+function onHover()
+  delayedUpdate()
+end
 
+function tryObjectEnter(object)
   if object.type == "Deck" then
     if validateDeck(object) then
-      splitDeck()
+      local pos = self.getPosition()
+      for i = 1, #object.getObjects() do
+        local card = object.takeObject({ position = pos + Vector(0, 0.1 * i, 0), smooth = false })
+        self.putObject(card)
+      end
     end
   elseif object.type == "Card" then
-    updateCountLabel()
-  else
-    broadcastToAll("The 'Hunch Deck Helper' is meant to be used for cards.", "White")
+    delayedUpdate()
+    return true
   end
+  return false
+end
+
+function delayedUpdate()
+  if waitId then Wait.stop(waitId) end
+  waitId = Wait.frames(updateCountLabel, 20)
 end
 
 function updateCountLabel()
@@ -44,6 +55,8 @@ function updateCountLabel()
 end
 
 function validateDeck(deck)
+  if deck == nil then return end
+
   if deck.getQuantity() ~= 11 then
     print("Hunch Deck Helper: Deck must include exactly 11 cards.")
     return false
@@ -124,26 +137,6 @@ function createButtons()
     height         = 400,
     font_size      = 230
   })
-end
-
-function splitDeck()
-  local data = self.getData()
-  local newContainedObjects = {}
-
-  for _, objData in ipairs(data.ContainedObjects) do
-    if objData["Name"] == "Card" or objData["Name"] == "CardCustom" then
-      table.insert(newContainedObjects, objData)
-    elseif objData["Name"] == "Deck" then
-      for _, cardData in ipairs(objData.ContainedObjects) do
-        table.insert(newContainedObjects, cardData)
-      end
-    end
-  end
-
-  TableLib.shuffle(newContainedObjects)
-  data.ContainedObjects = newContainedObjects
-  self.destruct()
-  spawnObjectData({ data = data })
 end
 
 function getRevealedCard()
