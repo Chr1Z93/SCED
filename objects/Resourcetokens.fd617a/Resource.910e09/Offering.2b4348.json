@@ -9,7 +9,7 @@
       "MergeDistancePixels": 10,
       "Stackable": false,
       "StandUp": false,
-      "Thickness": 0.3
+      "Thickness": 0.05
     },
     "ImageScalar": 1,
     "ImageSecondaryURL": "",
@@ -26,7 +26,7 @@
   "Transform": {
     "rotY": 270,
     "scaleX": 0.17,
-    "scaleY": 0.17,
+    "scaleY": 1,
     "scaleZ": 0.17
   }
 }
