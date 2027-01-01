@@ -3002,7 +3002,7 @@ function downloadCustomCycle(cycleId)
       end
     end
   end
-  print("Requested content couldn't be found in library (ID: " .. cycleId .. ").", "Orange")
+  printToAll("Requested content couldn't be found in library (ID: " .. cycleId .. ").", "Orange")
   return false
 end
 
